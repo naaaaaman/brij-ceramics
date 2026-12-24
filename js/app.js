@@ -1,0 +1,898 @@
+/**
+ * BRIJ CERAMIC — Pure Vanilla JavaScript Application
+ * No React · No Three.js · No Backend · Compatible with Vite & VS Code Live Server
+ */
+
+import {
+  BRIJ_CATEGORIES,
+  BRIJ_PRODUCTS,
+  BRIJ_FACTORY_GALLERY,
+  BRIJ_MACHINES,
+  BRIJ_CONTACT
+} from "./products.js";
+
+/* --------------------------------------------------------------------------
+   STATE
+   -------------------------------------------------------------------------- */
+let activeCategorySlug = BRIJ_CATEGORIES[0].slug;
+let industryFilterSlug = "all";
+let industryQuery = "";
+let categoryQuery = "";
+let currentModalList = [];
+let currentModalIndex = 0;
+let currentGalleryList = BRIJ_FACTORY_GALLERY;
+let currentGalleryIndex = 0;
+
+function getAllProducts() {
+  return BRIJ_PRODUCTS;
+}
+
+function getCategoryBySlug(slug) {
+  return BRIJ_CATEGORIES.find((c) => c.slug === slug) || BRIJ_CATEGORIES[0];
+}
+
+function getProductsByCategory(slug) {
+  return getAllProducts().filter((p) => p.category === slug);
+}
+
+/* --------------------------------------------------------------------------
+   SAFE HELPERS (Avoid raw HTML injection of untrusted user input)
+   -------------------------------------------------------------------------- */
+function escapeAttr(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function createEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function createFallbackPlaceholder(title, label = "BRIJ CERAMIC") {
+  const wrap = createEl("div", "img-fallback");
+  wrap.innerHTML = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 3h8l1 5c1.5 1.8 2 4 2 6.5A5.5 5.5 0 0 1 13.5 20h-3A5.5 5.5 0 0 1 5 14.5c0-2.5.5-4.7 2-6.5L8 3z"></path>
+      <path d="M9 3v3"></path>
+      <path d="M15 3v3"></path>
+    </svg>
+  `;
+  wrap.appendChild(createEl("div", "img-fallback-title", title));
+  wrap.appendChild(createEl("div", "img-fallback-sub", label));
+  return wrap;
+}
+
+function wireImageResilience(img, container, fallbackTitle, fallbackLabel) {
+  const onLoad = () => {
+    img.classList.add("is-loaded");
+  };
+  const onError = () => {
+    if (container.querySelector(".img-fallback")) return;
+    img.style.display = "none";
+    container.appendChild(createFallbackPlaceholder(fallbackTitle, fallbackLabel));
+  };
+  img.addEventListener("load", onLoad, { once: true });
+  img.addEventListener("error", onError, { once: true });
+  if (img.complete) {
+    if (img.naturalWidth > 0) onLoad();
+    else onError();
+  }
+}
+
+function buildWhatsAppUrl(message) {
+  return `https://wa.me/${BRIJ_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/* --------------------------------------------------------------------------
+   ROUTING (Hash-based routing compatible with Vite & VS Code Live Server)
+   Routes: #home | #industry-products | #collections | #category/:slug | #about | #contact
+   -------------------------------------------------------------------------- */
+function parseRouteFromHash() {
+  const raw = (window.location.hash || "#home").replace(/^#\/?/, "").trim();
+  if (!raw || raw === "home") return { view: "home" };
+  if (raw === "industry-products") return { view: "industry-products" };
+  if (raw === "collections") return { view: "collections" };
+  if (raw === "about") return { view: "about" };
+  if (raw === "contact") return { view: "contact" };
+  if (raw.startsWith("category/")) {
+    const slug = raw.slice("category/".length);
+    const exists = BRIJ_CATEGORIES.some((c) => c.slug === slug);
+    if (exists) return { view: "category", slug };
+    return { view: "collections" };
+  }
+  return { view: "home" };
+}
+
+function navigateTo(hash) {
+  const target = hash.startsWith("#") ? hash : `#${hash}`;
+  if (window.location.hash === target) {
+    applyRoute();
+  } else {
+    window.location.hash = target;
+  }
+  closeMobileDrawer();
+}
+
+function applyRoute() {
+  const route = parseRouteFromHash();
+
+  document.querySelectorAll(".view-section").forEach((sec) => {
+    sec.classList.remove("is-active");
+  });
+
+  const viewEl = document.getElementById(`view-${route.view}`);
+  if (viewEl) viewEl.classList.add("is-active");
+
+  // Highlight active nav link
+  const navKey = route.view === "category" ? "collections" : route.view;
+  document.querySelectorAll(".nav-link, .mobile-nav-link").forEach((link) => {
+    link.classList.toggle("is-active", link.dataset.route === navKey);
+  });
+
+  if (route.view === "category") {
+    activeCategorySlug = route.slug;
+    categoryQuery = "";
+    const catSearch = document.getElementById("catSearch");
+    if (catSearch) catSearch.value = "";
+    renderCategoryView(route.slug);
+  } else if (route.view === "industry-products") {
+    renderIndustryView();
+  } else if (route.view === "collections") {
+    renderCollectionsCategoryGrid();
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE NAVIGATION DRAWER
+   -------------------------------------------------------------------------- */
+function openMobileDrawer() {
+  const drawer = document.getElementById("mobileNavDrawer");
+  const btn = document.getElementById("mobileMenuOpen");
+  drawer.classList.add("is-open");
+  drawer.setAttribute("aria-hidden", "false");
+  btn.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMobileDrawer() {
+  const drawer = document.getElementById("mobileNavDrawer");
+  const btn = document.getElementById("mobileMenuOpen");
+  if (!drawer) return;
+  drawer.classList.remove("is-open");
+  drawer.setAttribute("aria-hidden", "true");
+  btn.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCT CARD BUILDER (Uniform 4:3, Lazy Load, Error Placeholder, No Price/Cart)
+   -------------------------------------------------------------------------- */
+function createProductCard(product, listRef, indexInList) {
+  const card = createEl("article", "product-card");
+
+  const mediaBtn = createEl("button", "product-media-btn");
+  mediaBtn.type = "button";
+  mediaBtn.setAttribute("aria-label", `Preview ${product.name}`);
+
+  const img = document.createElement("img");
+  img.src = product.imageUrl;
+  img.alt = `${product.name} — ${product.categoryName} by BRIJ CERAMIC`;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  mediaBtn.appendChild(img);
+  wireImageResilience(img, mediaBtn, product.name, product.categoryName);
+
+  mediaBtn.addEventListener("click", () => openProductModal(listRef, indexInList));
+
+  const body = createEl("div", "product-body");
+  const meta = createEl("div", "product-meta");
+  meta.appendChild(createEl("span", "", product.categoryName));
+  meta.appendChild(createEl("span", "", "·"));
+  meta.appendChild(createEl("span", "", product.finish));
+
+  const title = createEl("h3", "product-name", product.name);
+  const desc = createEl("p", "product-desc", product.description);
+
+  const footer = createEl("div", "product-card-footer");
+  const viewBtn = createEl("button", "view-product-btn");
+  viewBtn.type = "button";
+  viewBtn.innerHTML = `View Product <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+  viewBtn.addEventListener("click", () => openProductModal(listRef, indexInList));
+
+  const sku = createEl("span", "product-sku", product.sku);
+
+  footer.append(viewBtn, sku);
+  body.append(meta, title, desc, footer);
+  card.append(mediaBtn, body);
+  return card;
+}
+
+/* --------------------------------------------------------------------------
+   HOME VIEW RENDERING
+   -------------------------------------------------------------------------- */
+function renderHomeHeroAndFeatures() {
+  // Update dynamic counts
+  const total = getAllProducts().length;
+  const heroCount = document.getElementById("heroProductCount");
+  const homeAllCount = document.getElementById("homeAllCount");
+  const indTotalCount = document.getElementById("indTotalCount");
+  if (heroCount) heroCount.textContent = `${total}+`;
+  if (homeAllCount) homeAllCount.textContent = String(total);
+  if (indTotalCount) indTotalCount.textContent = String(total);
+
+  // Hero floating highlight cards over the full-bleed luxury ceramics background photo
+  const heroGrid = document.getElementById("heroVisualGrid");
+  if (heroGrid) {
+    heroGrid.innerHTML = "";
+    const highlights = [];
+
+    const craftPhoto = BRIJ_FACTORY_GALLERY[0];
+    if (craftPhoto) {
+      highlights.push({
+        href: "#about",
+        label: "Khurja Heritage",
+        title: "Handcrafted Excellence",
+        sub: craftPhoto.title,
+        imageUrl: craftPhoto.imageUrl,
+        alt: craftPhoto.title
+      });
+    }
+
+    const teaPick = getProductsByCategory("tea-sets")[2];
+    if (teaPick) {
+      highlights.push({
+        href: "#category/tea-sets",
+        label: "Tea Sets",
+        title: teaPick.name,
+        sub: teaPick.finish,
+        imageUrl: teaPick.imageUrl,
+        alt: teaPick.name
+      });
+    }
+
+    const decorPick = getProductsByCategory("decoration-items")[0];
+    if (decorPick) {
+      highlights.push({
+        href: "#category/decoration-items",
+        label: "Decoration Items",
+        title: decorPick.name,
+        sub: decorPick.finish,
+        imageUrl: decorPick.imageUrl,
+        alt: decorPick.name
+      });
+    }
+
+    highlights.forEach((item) => {
+      const card = createEl("a", "hero-chip");
+      card.href = item.href;
+
+      const thumb = createEl("div", "hero-chip-thumb");
+      const img = document.createElement("img");
+      img.src = item.imageUrl;
+      img.alt = item.alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      thumb.appendChild(img);
+      wireImageResilience(img, thumb, item.title, item.label);
+
+      const copy = createEl("div", "hero-chip-copy");
+      copy.appendChild(createEl("div", "hero-frame-label", item.label));
+      copy.appendChild(createEl("div", "hero-frame-title", item.title));
+      if (item.sub) copy.appendChild(createEl("div", "hero-frame-sub", item.sub));
+
+      card.append(thumb, copy);
+      heroGrid.appendChild(card);
+    });
+  }
+
+  // Factory split feature images (Home + About)
+  const homeFacImg = document.getElementById("homeFactoryFeatureImg");
+  if (homeFacImg && BRIJ_FACTORY_GALLERY[1]) {
+    homeFacImg.src = BRIJ_FACTORY_GALLERY[1].imageUrl;
+    wireImageResilience(homeFacImg, homeFacImg.parentElement, "BRIJ CERAMIC", "Manufacturing");
+  }
+  const aboutFacImg = document.getElementById("aboutFeatureImg");
+  if (aboutFacImg && BRIJ_MACHINES[0]) {
+    aboutFacImg.src = BRIJ_MACHINES[0].imageUrl;
+    aboutFacImg.alt = BRIJ_MACHINES[0].title;
+    wireImageResilience(aboutFacImg, aboutFacImg.parentElement, BRIJ_MACHINES[0].title, "Ceramic Machinery");
+  }
+
+  // Home 7-Category Bento Grid (1 featured double-width + 6 crisp cards = symmetrical 4-col grid!)
+  const homeCatGrid = document.getElementById("homeCategoryGrid");
+  if (homeCatGrid) {
+    homeCatGrid.innerHTML = "";
+    BRIJ_CATEGORIES.forEach((cat, idx) => {
+      const count = getProductsByCategory(cat.slug).length;
+      const card = createEl("button", idx === 0 ? "category-card category-card--featured" : "category-card");
+      card.type = "button";
+      card.addEventListener("click", () => navigateTo(`#category/${cat.slug}`));
+
+      const media = createEl("div", "category-card-media");
+      const img = document.createElement("img");
+      img.src = cat.heroImg;
+      img.alt = `${cat.name} ceramic collection`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      media.appendChild(img);
+      wireImageResilience(img, media, cat.name, "Collection");
+
+      const body = createEl("div", "category-card-body");
+      body.appendChild(createEl("div", "category-card-meta tabular-nums", `${count} Designs`));
+      body.appendChild(createEl("h3", "category-card-title", cat.name));
+      body.appendChild(createEl("p", "category-card-desc", cat.shortDesc));
+
+      const cta = createEl("span", "category-card-link");
+      cta.innerHTML = `Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+      body.appendChild(cta);
+
+      card.append(media, body);
+      homeCatGrid.appendChild(card);
+    });
+  }
+
+  // Home Featured Product Gallery: 8 curated pieces (1 from each category + 1 signature tea set)
+  const featuredGrid = document.getElementById("homeFeaturedGrid");
+  if (featuredGrid) {
+    featuredGrid.innerHTML = "";
+    const picks = [
+      getProductsByCategory("cups-mugs")[0],
+      getProductsByCategory("tea-sets")[0],
+      getProductsByCategory("plates")[1],
+      getProductsByCategory("bowls")[0],
+      getProductsByCategory("flower-pots")[0],
+      getProductsByCategory("decoration-items")[3],
+      getProductsByCategory("others")[0],
+      getProductsByCategory("tea-sets")[3]
+    ].filter(Boolean);
+    picks.forEach((p, idx) => featuredGrid.appendChild(createProductCard(p, picks, idx)));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COLLECTIONS OVERVIEW (All 7 Categories Grid)
+   -------------------------------------------------------------------------- */
+function renderCollectionsCategoryGrid() {
+  const grid = document.getElementById("collectionsCategoryGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  BRIJ_CATEGORIES.forEach((cat) => {
+    const count = getProductsByCategory(cat.slug).length;
+    const card = createEl("button", "category-card");
+    card.type = "button";
+    card.addEventListener("click", () => navigateTo(`#category/${cat.slug}`));
+
+    const media = createEl("div", "category-card-media");
+    const img = document.createElement("img");
+    img.src = cat.heroImg;
+    img.alt = `${cat.name} by BRIJ CERAMIC`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    media.appendChild(img);
+    wireImageResilience(img, media, cat.name, "BRIJ CERAMIC");
+
+    const body = createEl("div", "category-card-body");
+    body.appendChild(createEl("div", "category-card-meta tabular-nums", `${count} Unique Products`));
+    body.appendChild(createEl("h3", "category-card-title", cat.name));
+    body.appendChild(createEl("p", "category-card-desc", cat.shortDesc));
+
+    const cta = createEl("span", "category-card-link");
+    cta.innerHTML = `Open Gallery <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+    body.appendChild(cta);
+
+    card.append(media, body);
+    grid.appendChild(card);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   INDUSTRY PRODUCTS VIEW (All 147+ items + Filter Tabs + Live Search)
+   -------------------------------------------------------------------------- */
+function renderIndustryView() {
+  const tabsWrap = document.getElementById("industryFilterTabs");
+  if (tabsWrap && tabsWrap.childElementCount === 0) {
+    const allTab = createEl("button", "filter-tab is-active", `All (${getAllProducts().length})`);
+    allTab.type = "button";
+    allTab.dataset.slug = "all";
+    allTab.addEventListener("click", () => {
+      industryFilterSlug = "all";
+      updateIndustryTabs();
+      renderIndustryGrid();
+    });
+    tabsWrap.appendChild(allTab);
+
+    BRIJ_CATEGORIES.forEach((cat) => {
+      const btn = createEl("button", "filter-tab", `${cat.name} (${getProductsByCategory(cat.slug).length})`);
+      btn.type = "button";
+      btn.dataset.slug = cat.slug;
+      btn.addEventListener("click", () => {
+        industryFilterSlug = cat.slug;
+        updateIndustryTabs();
+        renderIndustryGrid();
+      });
+      tabsWrap.appendChild(btn);
+    });
+  } else {
+    updateIndustryTabCounts();
+  }
+  updateIndustryTabs();
+  renderIndustryGrid();
+}
+
+function updateIndustryTabCounts() {
+  const tabs = document.querySelectorAll("#industryFilterTabs .filter-tab");
+  tabs.forEach((btn) => {
+    const slug = btn.dataset.slug;
+    if (slug === "all") btn.textContent = `All (${getAllProducts().length})`;
+    else {
+      const c = getCategoryBySlug(slug);
+      btn.textContent = `${c.name} (${getProductsByCategory(slug).length})`;
+    }
+  });
+}
+
+function updateIndustryTabs() {
+  document.querySelectorAll("#industryFilterTabs .filter-tab").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.slug === industryFilterSlug);
+  });
+}
+
+function renderIndustryGrid() {
+  const grid = document.getElementById("industryProductGrid");
+  const countEl = document.getElementById("industryResultCount");
+  const totalEl = document.getElementById("indTotalCount");
+  if (!grid) return;
+
+  const q = industryQuery.trim().toLowerCase();
+  const list = getAllProducts().filter((p) => {
+    if (industryFilterSlug !== "all" && p.category !== industryFilterSlug) return false;
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.categoryName.toLowerCase().includes(q) ||
+      p.finish.toLowerCase().includes(q) ||
+      p.material.toLowerCase().includes(q) ||
+      p.sku.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q)
+    );
+  });
+
+  if (totalEl) totalEl.textContent = String(getAllProducts().length);
+  if (countEl) countEl.textContent = `Showing ${list.length} ${list.length === 1 ? "product" : "products"}`;
+  grid.innerHTML = "";
+
+  if (!list.length) {
+    const empty = createEl("div", "empty-state");
+    empty.appendChild(createEl("h3", "", "No Matching Designs Found"));
+    empty.appendChild(createEl("p", "", "Try clearing your search term or selecting another category."));
+    const resetBtn = createEl("button", "btn btn--primary", "Show All Products");
+    resetBtn.type = "button";
+    resetBtn.addEventListener("click", () => {
+      industryQuery = "";
+      industryFilterSlug = "all";
+      const s = document.getElementById("industrySearch");
+      if (s) s.value = "";
+      updateIndustryTabs();
+      renderIndustryGrid();
+    });
+    empty.appendChild(resetBtn);
+    grid.appendChild(empty);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  list.forEach((p, idx) => frag.appendChild(createProductCard(p, list, idx)));
+  grid.appendChild(frag);
+}
+
+/* --------------------------------------------------------------------------
+   DEDICATED CATEGORY VIEW (7 Independent Galleries)
+   -------------------------------------------------------------------------- */
+function renderCategoryView(slug) {
+  const cat = getCategoryBySlug(slug);
+  document.getElementById("catBreadcrumbName").textContent = cat.name;
+  document.getElementById("catBannerTitle").textContent = cat.name;
+  document.getElementById("catBannerDesc").textContent = cat.shortDesc;
+
+  const tabsWrap = document.getElementById("catQuickTabs");
+  if (tabsWrap) {
+    tabsWrap.innerHTML = "";
+    BRIJ_CATEGORIES.forEach((c) => {
+      const btn = createEl("button", c.slug === slug ? "filter-tab is-active" : "filter-tab", `${c.name} (${getProductsByCategory(c.slug).length})`);
+      btn.type = "button";
+      btn.addEventListener("click", () => navigateTo(`#category/${c.slug}`));
+      tabsWrap.appendChild(btn);
+    });
+  }
+
+  renderCategoryGrid(slug);
+}
+
+function renderCategoryGrid(slug) {
+  const grid = document.getElementById("categoryProductGrid");
+  const countEl = document.getElementById("catResultCount");
+  if (!grid) return;
+
+  const q = categoryQuery.trim().toLowerCase();
+  const allInCat = getProductsByCategory(slug);
+  const filtered = q
+    ? allInCat.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.finish.toLowerCase().includes(q) ||
+          p.material.toLowerCase().includes(q) ||
+          p.sku.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+      )
+    : allInCat;
+
+  if (countEl) {
+    countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "design" : "designs"}`;
+  }
+  grid.innerHTML = "";
+
+  if (!filtered.length) {
+    const empty = createEl("div", "empty-state");
+    empty.appendChild(createEl("h3", "", "No Designs Match Your Filter"));
+    empty.appendChild(createEl("p", "", "Clear your search filter to view all ceramic designs in this category."));
+    const clearBtn = createEl("button", "btn btn--primary", "Reset Filter");
+    clearBtn.type = "button";
+    clearBtn.addEventListener("click", () => {
+      categoryQuery = "";
+      const s = document.getElementById("catSearch");
+      if (s) s.value = "";
+      renderCategoryGrid(slug);
+    });
+    empty.appendChild(clearBtn);
+    grid.appendChild(empty);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  filtered.forEach((p, idx) => frag.appendChild(createProductCard(p, filtered, idx)));
+  grid.appendChild(frag);
+}
+
+/* --------------------------------------------------------------------------
+   ABOUT US — 5 DIFFERENT CERAMIC INDUSTRY MACHINES GRID
+   -------------------------------------------------------------------------- */
+function renderAboutMachines() {
+  const grid = document.getElementById("aboutMachinesGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+
+  const machinesList = BRIJ_MACHINES.slice(1, 6);
+  machinesList.forEach((item, idx) => {
+    const card = createEl("button", idx === 0 ? "gallery-card machine-card--featured" : "gallery-card");
+    card.type = "button";
+    card.addEventListener("click", () => openGalleryModal(idx, machinesList));
+
+    const media = createEl("div", "gallery-media machine-media");
+    const img = document.createElement("img");
+    img.src = item.imageUrl;
+    img.alt = `${item.title} — ${item.stage}`;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    media.appendChild(img);
+    wireImageResilience(img, media, item.title, item.stage);
+
+    const body = createEl("div", "gallery-body");
+    body.appendChild(createEl("div", "gallery-stage", item.stage));
+    body.appendChild(createEl("h3", "gallery-title", item.title));
+    body.appendChild(createEl("p", "gallery-desc", item.description));
+
+    card.append(media, body);
+    grid.appendChild(card);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCT LIGHTBOX MODAL
+   -------------------------------------------------------------------------- */
+function openProductModal(list, index) {
+  currentModalList = list;
+  currentModalIndex = index;
+  updateProductModalContent();
+  const modal = document.getElementById("productModal");
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeProductModal() {
+  const modal = document.getElementById("productModal");
+  if (!modal.classList.contains("is-open")) return;
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function updateProductModalContent() {
+  const p = currentModalList[currentModalIndex];
+  if (!p) return;
+
+  const wrap = document.getElementById("pmMediaWrap");
+  const existingFallback = wrap.querySelector(".img-fallback");
+  if (existingFallback) existingFallback.remove();
+
+  const img = document.getElementById("pmImg");
+  img.style.display = "block";
+  img.classList.remove("is-loaded");
+  img.src = p.imageUrl;
+  img.alt = `${p.name} — ${p.categoryName}`;
+  wireImageResilience(img, wrap, p.name, p.categoryName);
+
+  document.getElementById("pmKicker").textContent = `${p.categoryName} · ${p.sku}`;
+  document.getElementById("pmTitle").textContent = p.name;
+  document.getElementById("pmDesc").textContent = p.description;
+  document.getElementById("pmCategory").textContent = p.categoryName;
+  document.getElementById("pmSku").textContent = p.sku;
+  document.getElementById("pmFinish").textContent = p.finish;
+  document.getElementById("pmMaterial").textContent = p.material;
+  document.getElementById("pmDimensions").textContent = p.dimensions;
+
+  const waBtn = document.getElementById("pmWhatsAppBtn");
+  waBtn.href = buildWhatsAppUrl(
+    `Hello BRIJ CERAMIC, I would like to enquire about wholesale details for "${p.name}" (${p.sku}, ${p.categoryName}).`
+  );
+
+  const showNav = currentModalList.length > 1;
+  document.getElementById("pmPrev").style.display = showNav ? "inline-flex" : "none";
+  document.getElementById("pmNext").style.display = showNav ? "inline-flex" : "none";
+}
+
+function stepProductModal(delta) {
+  if (!currentModalList.length) return;
+  currentModalIndex = (currentModalIndex + delta + currentModalList.length) % currentModalList.length;
+  updateProductModalContent();
+}
+
+/* --------------------------------------------------------------------------
+   FACTORY GALLERY LIGHTBOX MODAL
+   -------------------------------------------------------------------------- */
+function openGalleryModal(index, listRef = BRIJ_FACTORY_GALLERY) {
+  currentGalleryList = listRef;
+  currentGalleryIndex = index;
+  updateGalleryModalContent();
+  const modal = document.getElementById("galleryModal");
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeGalleryModal() {
+  const modal = document.getElementById("galleryModal");
+  if (!modal.classList.contains("is-open")) return;
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function updateGalleryModalContent() {
+  const item = currentGalleryList[currentGalleryIndex];
+  if (!item) return;
+
+  const wrap = document.getElementById("gmMediaWrap");
+  const oldFallback = wrap.querySelector(".img-fallback");
+  if (oldFallback) oldFallback.remove();
+
+  const img = document.getElementById("gmImg");
+  img.style.display = "block";
+  img.src = item.imageUrl;
+  img.alt = item.title;
+  wireImageResilience(img, wrap, item.title, item.stage);
+
+  document.getElementById("gmStage").textContent = item.stage;
+  document.getElementById("gmTitle").textContent = item.title;
+  document.getElementById("gmDesc").textContent = item.description;
+}
+
+function stepGalleryModal(delta) {
+  if (!currentGalleryList.length) return;
+  currentGalleryIndex = (currentGalleryIndex + delta + currentGalleryList.length) % currentGalleryList.length;
+  updateGalleryModalContent();
+}
+
+/* --------------------------------------------------------------------------
+   CONTACT FORM (Pure Frontend Validation + WhatsApp Handoff Link)
+   -------------------------------------------------------------------------- */
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+  const feedback = document.getElementById("contactFeedback");
+  if (!form || !feedback) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("cfName").value.trim();
+    const company = document.getElementById("cfCompany").value.trim();
+    const phone = document.getElementById("cfPhone").value.trim();
+    const email = document.getElementById("cfEmail").value.trim();
+    const type = document.getElementById("cfType").value;
+    const category = document.getElementById("cfCategory").value;
+    const city = document.getElementById("cfCity").value.trim();
+    const message = document.getElementById("cfMessage").value.trim();
+
+    if (!name || !phone || !message) {
+      feedback.className = "form-feedback is-visible is-error";
+      feedback.textContent = "Please fill in your full name, phone/WhatsApp number, and enquiry message.";
+      return;
+    }
+
+    const summary = `Hello BRIJ CERAMIC,\nEnquiry Type: ${type}\nName: ${name}${company ? ` (${company})` : ""}\nPhone: ${phone}${email ? `\nEmail: ${email}` : ""}${city ? `\nLocation: ${city}` : ""}\nCategory: ${category}\nMessage: ${message}`;
+    const waUrl = buildWhatsAppUrl(summary);
+
+    feedback.className = "form-feedback is-visible is-success";
+    feedback.innerHTML = "";
+    feedback.appendChild(
+      createEl(
+        "div",
+        "",
+        `Thank you, ${name}. Your ${type.toLowerCase()} summary is prepared locally (no backend storage). Continue directly via WhatsApp or copy your enquiry details.`
+      )
+    );
+    const waLink = createEl("a", "btn btn--green btn--sm", "Send This Enquiry on WhatsApp");
+    waLink.href = waUrl;
+    waLink.target = "_blank";
+    waLink.rel = "noopener noreferrer";
+    waLink.style.marginTop = "0.75rem";
+    feedback.appendChild(waLink);
+  });
+
+  form.addEventListener("reset", () => {
+    feedback.className = "form-feedback";
+    feedback.textContent = "";
+  });
+}
+
+/* --------------------------------------------------------------------------
+   POPULATE SHARED NAVIGATION LISTS & SELECT DROPDOWNS
+   -------------------------------------------------------------------------- */
+function populateSharedLists() {
+  const footerCats = document.getElementById("footerCatLinks");
+  const mobileCats = document.getElementById("mobileCatLinks");
+  const cfCatSelect = document.getElementById("cfCategory");
+
+  if (cfCatSelect) {
+    cfCatSelect.innerHTML = "";
+    const optAll = document.createElement("option");
+    optAll.value = "All Ceramic Categories";
+    optAll.textContent = "All Ceramic Categories";
+    cfCatSelect.appendChild(optAll);
+  }
+
+  BRIJ_CATEGORIES.forEach((cat) => {
+    if (footerCats) {
+      const li = document.createElement("li");
+      const a = createEl("a", "", cat.name);
+      a.href = `#category/${cat.slug}`;
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateTo(`#category/${cat.slug}`);
+      });
+      li.appendChild(a);
+      footerCats.appendChild(li);
+    }
+
+    if (mobileCats) {
+      const a = createEl("a", "mobile-cat-link", cat.name);
+      a.href = `#category/${cat.slug}`;
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigateTo(`#category/${cat.slug}`);
+      });
+      mobileCats.appendChild(a);
+    }
+
+    if (cfCatSelect) {
+      const opt = document.createElement("option");
+      opt.value = cat.name;
+      opt.textContent = cat.name;
+      cfCatSelect.appendChild(opt);
+    }
+  });
+
+  const yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+}
+
+/* --------------------------------------------------------------------------
+   BOOT & GLOBAL LISTENERS
+   -------------------------------------------------------------------------- */
+function init() {
+  populateSharedLists();
+  renderHomeHeroAndFeatures();
+  renderCollectionsCategoryGrid();
+  renderAboutMachines();
+  initContactForm();
+
+  // Route clicks on any link with [data-route]
+  document.addEventListener("click", (e) => {
+    const routeTarget = e.target.closest("[data-route]");
+    if (routeTarget) {
+      e.preventDefault();
+      navigateTo(`#${routeTarget.dataset.route}`);
+    }
+  });
+
+  window.addEventListener("hashchange", applyRoute);
+
+  // Mobile drawer
+  document.getElementById("mobileMenuOpen")?.addEventListener("click", openMobileDrawer);
+  document.getElementById("mobileMenuClose")?.addEventListener("click", closeMobileDrawer);
+  document.getElementById("mobileNavDrawer")?.addEventListener("click", (e) => {
+    if (e.target.id === "mobileNavDrawer") closeMobileDrawer();
+  });
+
+  // Search inputs
+  document.getElementById("industrySearch")?.addEventListener("input", (e) => {
+    industryQuery = e.target.value;
+    renderIndustryGrid();
+  });
+  document.getElementById("catSearch")?.addEventListener("input", (e) => {
+    categoryQuery = e.target.value;
+    renderCategoryGrid(activeCategorySlug);
+  });
+
+  // Product modal controls
+  document.getElementById("pmClose")?.addEventListener("click", closeProductModal);
+  document.getElementById("pmPrev")?.addEventListener("click", () => stepProductModal(-1));
+  document.getElementById("pmNext")?.addEventListener("click", () => stepProductModal(1));
+  document.getElementById("productModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "productModal") closeProductModal();
+  });
+  document.getElementById("pmContactBtn")?.addEventListener("click", () => {
+    const p = currentModalList[currentModalIndex];
+    closeProductModal();
+    navigateTo("#contact");
+    if (p) {
+      const catSel = document.getElementById("cfCategory");
+      const msgEl = document.getElementById("cfMessage");
+      if (catSel) catSel.value = p.categoryName;
+      if (msgEl) {
+        msgEl.value = `Enquiry regarding wholesale availability for ${p.name} (${p.sku}, ${p.categoryName}).`;
+      }
+    }
+  });
+
+  // Gallery modal controls
+  document.getElementById("gmClose")?.addEventListener("click", closeGalleryModal);
+  document.getElementById("gmPrev")?.addEventListener("click", () => stepGalleryModal(-1));
+  document.getElementById("gmNext")?.addEventListener("click", () => stepGalleryModal(1));
+  document.getElementById("galleryModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "galleryModal") closeGalleryModal();
+  });
+
+  // Keyboard navigation for modals & drawer
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeProductModal();
+      closeGalleryModal();
+      closeMobileDrawer();
+    }
+    if (document.getElementById("productModal").classList.contains("is-open")) {
+      if (e.key === "ArrowLeft") stepProductModal(-1);
+      if (e.key === "ArrowRight") stepProductModal(1);
+    }
+    if (document.getElementById("galleryModal").classList.contains("is-open")) {
+      if (e.key === "ArrowLeft") stepGalleryModal(-1);
+      if (e.key === "ArrowRight") stepGalleryModal(1);
+    }
+  });
+
+  // Initial route
+  applyRoute();
+}
+
+init();
