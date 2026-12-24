@@ -16,49 +16,49 @@ export const BRIJ_CATEGORIES = [
     "name": "Cups & Mugs",
     "code": "CM",
     "shortDesc": "Fine porcelain and glazed stoneware cups crafted for hospitality suites, boutique cafes, and wholesale collections.",
-    "heroImg": "https://m.media-amazon.com/images/I/6113vi3-j2L.jpg"
+    "heroImg": "https://i.etsystatic.com/19238805/r/il/0e0cc5/1779655278/il_fullxfull.1779655278_lf6d.jpg"
   },
   {
     "slug": "tea-sets",
     "name": "Tea Sets",
     "code": "TS",
     "shortDesc": "Signature ceramic teapots, tea services, and coordinated pouring vessels engineered for luxury dining and gifting.",
-    "heroImg": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYHJlaZmriUJpVH63YjgmqIVdGAlepOCEbOO0CG22FyQMxqkL3YnnwlQyE&s=10"
+    "heroImg": "https://cdn.shopify.com/s/files/1/0643/7119/6054/files/ChatGPT_Image_Dec_1_2025_11_38_45_PM.png?v=1777976693"
   },
   {
     "slug": "plates",
     "name": "Plates",
     "code": "PL",
     "shortDesc": "Architectural dinner plates, charger dishes, and ornate serving platters fired for hotel banquets and retail lines.",
-    "heroImg": "https://openaccess-cdn.clevelandart.org/1998.257/1998.257_web.jpg"
+    "heroImg": "https://fleck.co.in/cdn/shop/files/Fuji_Ceramic_tableware-08.jpg?v=1757866494&width=3840"
   },
   {
     "slug": "bowls",
     "name": "Bowls",
     "code": "BW",
     "shortDesc": "Deep stoneware, celadon, and porcelain serving bowls shaped for fine dining tables, resorts, and home retail.",
-    "heroImg": "https://www.houseofceramics.in/cdn/shop/files/Midnight_Blue_Haven_Serving_Bowl_Set_Set_of_3_4.jpg?v=1788703357&width=533"
+    "heroImg": "https://ceramickitchen.in/cdn/shop/files/ChatGPTImageMay23_2026_01_56_17PM.png?v=1779813446"
   },
   {
     "slug": "flower-pots",
     "name": "Flower Pots",
     "code": "FP",
     "shortDesc": "Architectural cachepots, hexagonal planters, and glazed indoor flower pots built for hotels, villas, and garden centers.",
-    "heroImg": "https://i.etsystatic.com/23530730/r/il/a19d4e/8518065838/il_570xN.8518065838_iylg.jpg"
+    "heroImg": "https://image.made-in-china.com/2f0j00MKzlhpaCEyqB/White-Retro-Ceramic-Pot-Flower-Arrangement-Ceramic-Vase-Modern-Minimalist-Hydroponic-Flower-Vase-Succulent-Plants-Rough-Pottery-Ornaments.jpg"
   },
   {
     "slug": "decoration-items",
     "name": "Decoration Items",
     "code": "DI",
     "shortDesc": "Sculptural porcelain vases, amphoras, and centerpiece urns crafted for luxury interiors, lobbies, and gifting houses.",
-    "heroImg": "https://openaccess-cdn.clevelandart.org/1944.190/1944.190_web.jpg"
+    "heroImg": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsCSoGCWO0yIFbDgHA2AtT5_8xrRrZptw_1Eo6naUkvYy3AVY-QzESiaLq&s=10"
   },
   {
     "slug": "others",
     "name": "Others",
     "code": "OT",
     "shortDesc": "Specialty ceramic ewers, lidded jars, pitchers, tureens, bottles, and decorative utility vessels for complete interior programs.",
-    "heroImg": "https://openaccess-cdn.clevelandart.org/1953.363/1953.363_web.jpg"
+    "heroImg": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1V2-_DrJ-0gloQVBhYreC4IdepH_ajbbtLKhErBFxGQ&s"
   }
 ];
 

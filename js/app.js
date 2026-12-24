@@ -147,6 +147,7 @@ function applyRoute() {
   }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
+  refreshRevealObserver();
 }
 
 /* --------------------------------------------------------------------------
@@ -816,6 +817,7 @@ function init() {
   renderCollectionsCategoryGrid();
   renderAboutMachines();
   initContactForm();
+  initLuxuryEffects();
 
   // Route clicks on any link with [data-route]
   document.addEventListener("click", (e) => {
@@ -839,10 +841,12 @@ function init() {
   document.getElementById("industrySearch")?.addEventListener("input", (e) => {
     industryQuery = e.target.value;
     renderIndustryGrid();
+    refreshRevealObserver();
   });
   document.getElementById("catSearch")?.addEventListener("input", (e) => {
     categoryQuery = e.target.value;
     renderCategoryGrid(activeCategorySlug);
+    refreshRevealObserver();
   });
 
   // Product modal controls
@@ -893,6 +897,263 @@ function init() {
 
   // Initial route
   applyRoute();
+}
+
+/* --------------------------------------------------------------------------
+   LUXURY ANIMATIONS & INTERACTIVE EFFECTS
+   Scroll progress · Header depth · Reveal stagger · Card spotlight · Counter
+   -------------------------------------------------------------------------- */
+let revealObserver = null;
+
+function refreshRevealObserver() {
+  const activeView = document.querySelector(".view-section.is-active");
+  if (!activeView) return;
+
+  const targets = activeView.querySelectorAll(
+    ".band-header, .split-media, .split-copy, .exterior-frame, .map-frame, .category-card, .product-card, .gallery-card, .pillar-card, .contact-info-card, .contact-form-card"
+  );
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("reveal", "is-visible"));
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -28px 0px" }
+    );
+  }
+
+  const vh = window.innerHeight || 800;
+  targets.forEach((el) => {
+    if (el.classList.contains("is-visible")) return;
+    el.classList.add("reveal");
+
+    // Subtle sibling stagger inside card grids (capped so cards appear swiftly)
+    const parent = el.parentElement;
+    if (
+      parent &&
+      (parent.classList.contains("product-grid") ||
+        parent.classList.contains("category-grid") ||
+        parent.classList.contains("machines-grid") ||
+        parent.classList.contains("pillars-grid") ||
+        parent.classList.contains("gallery-grid"))
+    ) {
+      const idx = Array.prototype.indexOf.call(parent.children, el);
+      const delay = (idx % 4) * 55;
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+    } else {
+      el.style.setProperty("--reveal-delay", "0ms");
+    }
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.96) {
+      requestAnimationFrame(() => el.classList.add("is-visible"));
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
+function animateHeroCounter() {
+  const el = document.getElementById("heroProductCount");
+  if (!el) return;
+  const target = getAllProducts().length;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = `${target}+`;
+    return;
+  }
+  const duration = 1100;
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const val = Math.round(eased * target);
+    el.textContent = `${val}+`;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function initLuxuryEffects() {
+  const progressBar = document.getElementById("scrollProgress");
+  const header = document.querySelector(".site-header");
+  const topBtn = document.getElementById("backToTopBtn");
+  const parallaxWrap = document.getElementById("heroParallaxWrap");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll progress bar + header shadow + back-to-top visibility + subtle hero parallax
+  let scrollTicking = false;
+  const onScroll = () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
+      if (header) header.classList.toggle("is-scrolled", scrollTop > 24);
+      if (topBtn) topBtn.classList.toggle("is-visible", scrollTop > 420);
+      if (parallaxWrap && !reducedMotion && scrollTop < 1100) {
+        parallaxWrap.style.setProperty("--hero-parallax", `${(scrollTop * 0.2).toFixed(1)}px`);
+      }
+      scrollTicking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  topBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Smooth hero scroll-down cue
+  document.getElementById("heroScrollCue")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const target = document.getElementById("homeCategoryGrid")?.closest(".band");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Ambient floating champagne-gold dust motes inside the hero
+  const particleHost = document.getElementById("heroParticles");
+  if (particleHost && !reducedMotion) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 24; i += 1) {
+      const mote = document.createElement("span");
+      mote.className = "gold-mote";
+      const size = (2 + Math.random() * 4).toFixed(1);
+      mote.style.width = `${size}px`;
+      mote.style.height = `${size}px`;
+      mote.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      mote.style.setProperty("--dur", `${(10 + Math.random() * 12).toFixed(1)}s`);
+      mote.style.setProperty("--delay", `${(-Math.random() * 18).toFixed(1)}s`);
+      mote.style.setProperty("--drift", `${((Math.random() - 0.5) * 70).toFixed(0)}px`);
+      mote.style.setProperty("--alpha", (0.28 + Math.random() * 0.45).toFixed(2));
+      frag.appendChild(mote);
+    }
+    particleHost.appendChild(frag);
+  }
+
+  // Delegated cursor-tracking radial gold spotlight + deep 3D tilt + ambient cursor aura (desktop)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion) {
+    const aura = document.createElement("div");
+    aura.className = "luxury-cursor-aura";
+    aura.setAttribute("aria-hidden", "true");
+    document.body.appendChild(aura);
+
+    let auraX = -999;
+    let auraY = -999;
+    let targetX = -999;
+    let targetY = -999;
+    let auraActive = false;
+
+    const tickAura = () => {
+      auraX += (targetX - auraX) * 0.12;
+      auraY += (targetY - auraY) * 0.12;
+      aura.style.transform = `translate3d(${auraX.toFixed(1)}px, ${auraY.toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - auraX) > 0.25 || Math.abs(targetY - auraY) > 0.25) {
+        requestAnimationFrame(tickAura);
+      } else {
+        auraActive = false;
+      }
+    };
+
+    let activeTiltCard = null;
+    const TILT_SELECTOR =
+      ".product-card, .category-card, .gallery-card, .pillar-card, .hero-chip, .exterior-frame, .split-media, .contact-info-card";
+
+    const clearTilt = (card) => {
+      if (!card) return;
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    };
+
+    const heroEl = document.querySelector(".hero");
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!auraActive) {
+          auraActive = true;
+          requestAnimationFrame(tickAura);
+        }
+
+        // Subtle 3D mouse depth inside the Hero background
+        if (heroEl && parallaxWrap && e.target.closest(".hero")) {
+          const hr = heroEl.getBoundingClientRect();
+          const hx = ((e.clientX - hr.left) / hr.width - 0.5) * -14;
+          const hy = ((e.clientY - hr.top) / hr.height - 0.5) * -10;
+          const baseScroll = (window.scrollY || 0) * 0.2;
+          parallaxWrap.style.setProperty("--hero-parallax", `${(baseScroll + hy).toFixed(1)}px`);
+          parallaxWrap.style.transform = `translate3d(${hx.toFixed(1)}px, ${(baseScroll + hy).toFixed(1)}px, 0)`;
+        }
+
+        const card = e.target.closest(TILT_SELECTOR);
+        if (activeTiltCard && activeTiltCard !== card) {
+          clearTilt(activeTiltCard);
+          activeTiltCard = null;
+        }
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty("--mx", `${px * 100}%`);
+        card.style.setProperty("--my", `${py * 100}%`);
+
+        const isLarge = card.matches(".exterior-frame, .split-media, .contact-info-card");
+        const maxDeg = isLarge ? 4.5 : 10;
+        const rx = (0.5 - py) * maxDeg;
+        const ry = (px - 0.5) * maxDeg;
+        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        card.classList.add("is-tilting");
+        activeTiltCard = card;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerleave", () => {
+      clearTilt(activeTiltCard);
+      activeTiltCard = null;
+    });
+  }
+
+  // Luxury expanding gold ripple on button clicks
+  if (!reducedMotion) {
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn");
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "btn-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+    });
+  }
+
+  // Re-trigger staggered reveals whenever industry filter tab buttons are clicked
+  document.getElementById("industryFilterTabs")?.addEventListener("click", () => {
+    setTimeout(refreshRevealObserver, 16);
+  });
+
+  animateHeroCounter();
 }
 
 init();

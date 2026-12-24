@@ -48,8 +48,10 @@
   --container-max: 1300px;
   --container-pad: clamp(1.25rem, 4vw, 3.25rem);
   --header-h: 78px;
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 20px;
+  --radius-md: 26px;
+  --radius-inner: 14px;
+  --radius-pill: 999px;
   --ease-royal: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-luxury: 0 26px 58px -24px rgba(0, 0, 0, 0.85);
   --shadow-gold-glow: 0 0 0 1px rgba(238, 210, 145, 0.32), 0 22px 48px -20px rgba(0, 0, 0, 0.9);
@@ -215,7 +217,7 @@ h1, h2, h3, h4, .font-display {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   flex-shrink: 0;
   transition: transform 200ms var(--ease-royal), background-color 200ms var(--ease-royal), border-color 200ms var(--ease-royal), color 200ms var(--ease-royal), filter 200ms var(--ease-royal);
@@ -325,42 +327,45 @@ h1, h2, h3, h4, .font-display {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 2.15rem;
+  gap: 0.7rem;
 }
 
 .nav-link {
   position: relative;
-  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 1.2rem;
+  font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--ivory-muted);
+  color: var(--ivory-soft);
+  background: rgba(11, 38, 28, 0.58);
+  border: 1px solid rgba(216, 180, 108, 0.34);
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   flex-shrink: 0;
-  padding-block: 0.4rem;
-  transition: color 180ms var(--ease-royal);
+  transition: color 200ms var(--ease-royal), background 200ms var(--ease-royal), border-color 200ms var(--ease-royal), transform 200ms var(--ease-royal), box-shadow 200ms var(--ease-royal);
 }
 
 .nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--gold-gradient);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 220ms var(--ease-royal);
+  display: none;
 }
 
-.nav-link:hover,
-.nav-link.is-active {
+.nav-link:hover {
   color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  background: rgba(20, 62, 46, 0.82);
+  transform: translateY(-1px);
 }
 
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  transform: scaleX(1);
+.nav-link.is-active {
+  background: var(--gold-gradient);
+  color: var(--obsidian);
+  border-color: var(--gold-bright);
+  font-weight: 600;
+  box-shadow: 0 6px 20px -6px rgba(241, 215, 154, 0.45);
 }
 
 .header-actions {
@@ -378,7 +383,7 @@ h1, h2, h3, h4, .font-display {
   justify-content: center;
   color: var(--gold-bright);
   border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 }
 
 /* Mobile Drawer */
@@ -439,24 +444,30 @@ h1, h2, h3, h4, .font-display {
   display: flex;
   flex-direction: column;
   margin-top: 1.5rem;
-  gap: 0.25rem;
+  gap: 0.55rem;
 }
 
 .mobile-nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
-  padding: 0.65rem 0.25rem;
+  min-height: 46px;
+  padding: 0.55rem 1.2rem;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   letter-spacing: 0.08em;
   color: var(--ivory);
-  border-bottom: 1px solid var(--bronze-hairline);
+  background: rgba(14, 48, 35, 0.55);
+  border: 1px solid var(--bronze-hairline);
+  border-radius: var(--radius-pill);
+  transition: background 200ms var(--ease-royal), border-color 200ms var(--ease-royal), color 200ms var(--ease-royal);
 }
 
 .mobile-nav-link.is-active {
-  color: var(--gold-bright);
+  background: var(--gold-gradient);
+  color: var(--obsidian);
+  border-color: var(--gold-bright);
+  font-weight: 600;
 }
 
 .mobile-nav-cats {
@@ -475,20 +486,28 @@ h1, h2, h3, h4, .font-display {
 .mobile-cat-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .mobile-cat-link {
-  font-size: 0.85rem;
-  color: var(--ivory-muted);
-  padding: 0.5rem 0;
-  min-height: 40px;
+  font-size: 0.78rem;
+  color: var(--ivory-soft);
+  padding: 0.45rem 0.85rem;
+  min-height: 36px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(14, 48, 35, 0.48);
+  border: 1px solid var(--bronze-hairline);
+  border-radius: var(--radius-pill);
+  transition: border-color 180ms var(--ease-royal), color 180ms var(--ease-royal), background-color 180ms var(--ease-royal);
 }
 
 .mobile-cat-link:hover {
   color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  background: rgba(20, 62, 46, 0.78);
 }
 
 .mobile-nav-cta {
@@ -497,7 +516,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   VIEWS & LUXURY BANDS (Alternating Obsidian, Velvet Charcoal, Oxblood & Emerald)
+   VIEWS & LUXURY BANDS (Alternating Royal Dark Green Tones)
    ========================================================================== */
 .view-section {
   display: none;
@@ -733,7 +752,7 @@ h1, h2, h3, h4, .font-display {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--gold-hairline-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
   transition: transform 220ms var(--ease-royal), background-color 220ms var(--ease-royal), border-color 220ms var(--ease-royal);
 }
@@ -748,7 +767,7 @@ h1, h2, h3, h4, .font-display {
   width: 60px;
   height: 60px;
   flex-shrink: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-inner);
   overflow: hidden;
   border: 1px solid var(--gold-hairline);
   background: rgba(20, 42, 33, 0.7);
@@ -810,7 +829,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   PAGE BANNER (Oxblood & Emerald Velvet Headers)
+   PAGE BANNER (Royal Dark Green Headers)
    ========================================================================== */
 .page-banner {
   background:
@@ -838,9 +857,23 @@ h1, h2, h3, h4, .font-display {
   margin-bottom: 1.2rem;
 }
 
+.breadcrumbs a,
+.breadcrumbs button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bronze-hairline);
+  background: rgba(11, 38, 28, 0.52);
+  color: var(--ivory-soft);
+  transition: color 180ms var(--ease-royal), border-color 180ms var(--ease-royal), background-color 180ms var(--ease-royal);
+}
+
 .breadcrumbs button:hover,
 .breadcrumbs a:hover {
   color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  background: rgba(20, 62, 46, 0.8);
 }
 
 .breadcrumb-sep {
@@ -871,8 +904,8 @@ h1, h2, h3, h4, .font-display {
 }
 
 .category-grid--wide {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.85rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.65rem;
 }
 
 .category-card {
@@ -894,7 +927,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .category-card--featured {
-  grid-column: span 2;
+  grid-column: span 1;
 }
 
 .category-card-media {
@@ -905,10 +938,11 @@ h1, h2, h3, h4, .font-display {
   display: block;
   overflow: hidden;
   border: 1px solid var(--bronze-hairline);
+  border-radius: var(--radius-inner);
 }
 
 .category-card--featured .category-card-media {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1 / 1;
 }
 
 .category-card-media img {
@@ -957,19 +991,27 @@ h1, h2, h3, h4, .font-display {
 .category-card-link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 0.45rem;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--gold-bright);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-hairline);
+  background: rgba(8, 28, 21, 0.55);
+  transition: color 200ms var(--ease-royal), border-color 200ms var(--ease-royal), background-color 200ms var(--ease-royal);
 }
 
 .category-card:hover .category-card-link {
-  color: var(--ivory);
+  color: var(--obsidian);
+  background: var(--gold-gradient);
+  border-color: var(--gold-bright);
 }
 
 /* ==========================================================================
-   PRODUCT TOOLBAR (Dark Velvet Tabs & Engraved Search)
+   PRODUCT TOOLBAR (Royal Dark Green Tabs & Engraved Search)
    ========================================================================== */
 .catalog-toolbar {
   display: flex;
@@ -995,7 +1037,7 @@ h1, h2, h3, h4, .font-display {
   color: var(--ivory-soft);
   background-color: var(--charcoal);
   border: 1px solid var(--bronze-hairline);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color 180ms var(--ease-royal), color 180ms var(--ease-royal), border-color 180ms var(--ease-royal);
@@ -1033,7 +1075,7 @@ h1, h2, h3, h4, .font-display {
   padding: 0.65rem 1rem 0.65rem 2.75rem;
   background-color: var(--charcoal);
   border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
   color: var(--ivory);
 }
@@ -1072,7 +1114,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   PRODUCT CARD GRID — Obsidian Framed Gallery Niches (No Prices · No Cart)
+   PRODUCT CARD GRID — Royal Framed Gallery Niches (No Prices · No Cart)
    ========================================================================== */
 .product-grid {
   display: grid;
@@ -1081,7 +1123,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .product-grid--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .product-card {
@@ -1108,6 +1150,7 @@ h1, h2, h3, h4, .font-display {
   padding: 0;
   background-color: var(--charcoal-soft);
   border: 1px solid var(--bronze-hairline);
+  border-radius: var(--radius-inner);
   overflow: hidden;
 }
 
@@ -1215,16 +1258,22 @@ h1, h2, h3, h4, .font-display {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--gold-bright);
-  min-height: 36px;
-  transition: color 180ms var(--ease-royal);
+  min-height: 34px;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-hairline);
+  background: rgba(8, 28, 21, 0.55);
+  transition: color 200ms var(--ease-royal), border-color 200ms var(--ease-royal), background 200ms var(--ease-royal);
 }
 
 .view-product-btn:hover {
-  color: var(--ivory);
+  color: var(--obsidian);
+  background: var(--gold-gradient);
+  border-color: var(--gold-bright);
 }
 
 .product-sku {
@@ -1368,42 +1417,35 @@ h1, h2, h3, h4, .font-display {
    ========================================================================== */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
 }
 
 .machines-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
 }
 
 .machine-card--featured {
-  grid-column: span 2;
+  grid-column: span 1;
 }
 
 .machine-card--featured .machine-media {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .machines-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .machine-card--featured {
-    grid-column: span 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
   }
 }
 
 @media (max-width: 640px) {
   .machines-grid {
-    grid-template-columns: 1fr;
-  }
-  .machine-card--featured {
-    grid-column: span 1;
-  }
-  .machine-card--featured .machine-media {
-    aspect-ratio: 4 / 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
   }
 }
 
@@ -1425,6 +1467,7 @@ h1, h2, h3, h4, .font-display {
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--bronze-hairline);
+  border-radius: var(--radius-inner);
   background-color: var(--charcoal-soft);
 }
 
@@ -1510,6 +1553,7 @@ h1, h2, h3, h4, .font-display {
   overflow: hidden;
   background-color: var(--charcoal-soft);
   border: 1px solid var(--bronze-hairline);
+  border-radius: var(--radius-inner);
 }
 
 .gallery-media img {
@@ -1648,7 +1692,7 @@ h1, h2, h3, h4, .font-display {
   padding: 0.68rem 0.95rem;
   background-color: rgba(14, 38, 29, 0.72);
   border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-size: 0.92rem;
   color: var(--ivory);
   transition: border-color 180ms var(--ease-royal), background-color 180ms var(--ease-royal);
@@ -1666,6 +1710,7 @@ h1, h2, h3, h4, .font-display {
 
 .form-textarea {
   min-height: 122px;
+  border-radius: var(--radius-sm);
   resize: vertical;
   line-height: 1.6;
 }
@@ -1942,7 +1987,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   FOOTER — Obsidian Velvet & Champagne Gold
+   FOOTER — Royal Dark Green & Champagne Gold
    ========================================================================== */
 .site-footer {
   background:
@@ -1993,21 +2038,29 @@ h1, h2, h3, h4, .font-display {
 .footer-links {
   list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .footer-links button,
 .footer-links a {
-  font-size: 0.86rem;
-  color: var(--ivory-muted);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--ivory-soft);
   text-align: left;
-  transition: color 180ms var(--ease-royal);
+  padding: 0.36rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bronze-hairline);
+  background: rgba(14, 48, 35, 0.45);
+  transition: color 180ms var(--ease-royal), border-color 180ms var(--ease-royal), background-color 180ms var(--ease-royal);
 }
 
 .footer-links button:hover,
 .footer-links a:hover {
   color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  background: rgba(20, 62, 46, 0.78);
 }
 
 .footer-contact-line {
@@ -2029,18 +2082,18 @@ h1, h2, h3, h4, .font-display {
   color: var(--ivory-subtle);
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS
-   ========================================================================== */
-@media (max-width: 1120px) {
-  .category-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Tablet: 3 photos per row */
+@media (max-width: 1024px) {
+  .category-grid,
+  .category-grid--wide,
+  .product-grid,
+  .product-grid--3,
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
   }
   .category-card--featured {
-    grid-column: span 2;
-  }
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: span 1;
   }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2088,9 +2141,7 @@ h1, h2, h3, h4, .font-display {
   .wholesale-actions {
     justify-content: flex-start;
   }
-  .category-grid--wide,
-  .pillars-grid,
-  .gallery-grid {
+  .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .metrics-strip {
@@ -2114,6 +2165,7 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
+/* Phone: 2 photos per row */
 @media (max-width: 640px) {
   :root {
     --header-h: 64px;
@@ -2132,7 +2184,10 @@ h1, h2, h3, h4, .font-display {
   .category-grid--wide,
   .product-grid,
   .product-grid--3,
-  .gallery-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
   .pillars-grid,
   .feature-list,
   .form-grid,
@@ -2145,6 +2200,58 @@ h1, h2, h3, h4, .font-display {
   .category-card--featured .category-card-media {
     aspect-ratio: 1 / 1;
   }
+  /* Compact luxury card spacing for crisp 2-up phone display */
+  .product-card,
+  .category-card,
+  .gallery-card {
+    padding: 0.4rem;
+  }
+  .product-body,
+  .category-card-body,
+  .gallery-body {
+    padding: 0.65rem 0.3rem 0.4rem;
+  }
+  .product-meta,
+  .category-card-meta,
+  .gallery-stage {
+    font-size: 0.62rem;
+    gap: 0.22rem;
+    margin-bottom: 0.28rem;
+  }
+  .product-name,
+  .category-card-title,
+  .gallery-title {
+    font-size: 0.86rem;
+    line-height: 1.24;
+    margin-bottom: 0.3rem;
+  }
+  .product-desc,
+  .category-card-desc,
+  .gallery-desc {
+    font-size: 0.72rem;
+    line-height: 1.42;
+    margin-bottom: 0.6rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18rem;
+    padding-top: 0.48rem;
+  }
+  .view-product-btn,
+  .category-card-link {
+    font-size: 0.66rem;
+    min-height: 28px;
+    padding: 0.28rem 0.68rem;
+    gap: 0.26rem;
+  }
+  .product-sku {
+    font-size: 0.62rem;
+  }
   .filter-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -2156,6 +2263,793 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
+@media (max-width: 1120px) and (min-width: 961px) {
+  .desktop-nav {
+    gap: 0.45rem;
+  }
+  .nav-link {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   LUXURY ANIMATIONS & INTERACTIVE EFFECTS
+   ========================================================================== */
+
+/* 1. Royal Gold Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  z-index: 250;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 10px rgba(241, 215, 154, 0.55);
+  pointer-events: none;
+  transition: width 80ms linear;
+}
+
+/* 2. Sticky Header Depth on Scroll */
+.site-header {
+  transition: background-color 260ms var(--ease-royal), box-shadow 260ms var(--ease-royal), border-color 260ms var(--ease-royal);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48);
+  border-bottom-color: var(--gold-hairline-strong);
+}
+
+/* 3. Subtle Champagne Gold Wordmark Shimmer */
+.brand-wordmark {
+  background: linear-gradient(110deg, #BA944B 0%, #F1D79A 38%, #FFF6DC 50%, #F1D79A 62%, #BA944B 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* 4. Slow Cinematic Hero Ken-Burns Drift & Staggered Entrance */
+.hero-bg-img {
+  animation: heroKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroKenBurns {
+  0% { transform: scale(1.01) translate3d(0, 0, 0); }
+  100% { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
+}
+
+.hero-content > * {
+  opacity: 0;
+  animation: heroRise 780ms var(--ease-royal) forwards;
+}
+
+.hero-content > :nth-child(1) { animation-delay: 80ms; }
+.hero-content > :nth-child(2) { animation-delay: 190ms; }
+.hero-content > :nth-child(3) { animation-delay: 300ms; }
+.hero-content > :nth-child(4) { animation-delay: 410ms; }
+.hero-content > :nth-child(5) { animation-delay: 520ms; }
+
+.hero-chip {
+  opacity: 0;
+  animation: heroChipIn 740ms var(--ease-royal) forwards;
+}
+
+.hero-chip:nth-child(1) { animation-delay: 360ms; }
+.hero-chip:nth-child(2) { animation-delay: 490ms; }
+.hero-chip:nth-child(3) { animation-delay: 620ms; }
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroChipIn {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 5. Diagonal Gold Foil Sheen Sweep on Primary & Gold Buttons */
+.btn--gold,
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--gold::after,
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 246, 220, 0.42) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  transition: left 620ms var(--ease-royal);
+  pointer-events: none;
+}
+
+.btn--gold:hover::after,
+.btn--primary:hover::after {
+  left: 155%;
+}
+
+/* 6. Interactive Cursor-Following Royal Gold Spotlight on Cards */
+.product-card,
+.category-card,
+.gallery-card,
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::before,
+.category-card::before,
+.gallery-card::before,
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(241, 215, 154, 0.14),
+    transparent 65%
+  );
+  transition: opacity 280ms var(--ease-royal);
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover::before,
+  .category-card:hover::before,
+  .gallery-card:hover::before,
+  .pillar-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* 7. Product Thumbnail Shimmer Skeleton While Loading */
+.product-media-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(16, 53, 39, 0.0) 25%,
+    rgba(241, 215, 154, 0.1) 48%,
+    rgba(16, 53, 39, 0.0) 70%
+  );
+  background-size: 220% 100%;
+  animation: cardShimmer 1.8s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-royal);
+}
+
+.product-media-btn:has(img.is-loaded)::after,
+.product-media-btn:has(.img-fallback)::after {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes cardShimmer {
+  0% { background-position: 130% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* 8. Scroll-Triggered Staggered Reveal Choreography */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 620ms var(--ease-royal), transform 620ms var(--ease-royal);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 9. Subtle Border Glow Hover on Exterior & Map Frames */
+.exterior-frame,
+.map-frame {
+  transition: border-color 320ms var(--ease-royal), box-shadow 320ms var(--ease-royal);
+}
+
+.exterior-frame:hover,
+.map-frame:hover {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 1px rgba(241, 215, 154, 0.3), 0 30px 64px -22px rgba(0, 0, 0, 0.9);
+}
+
+/* 10. Floating Royal Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 120;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #164C38 0%, #0A251B 100%);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-hairline-strong);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity 260ms var(--ease-royal), transform 260ms var(--ease-royal), visibility 260ms, border-color 200ms, filter 200ms;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--gold-bright);
+  filter: brightness(1.12);
+}
+
+/* 11. Subtle Animated Gold Rule Expand */
+.gold-rule {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 820ms var(--ease-royal) 180ms;
+}
+
+.gold-rule--center {
+  transform-origin: center;
+}
+
+.is-visible .gold-rule,
+.gold-rule.is-visible {
+  transform: scaleX(1);
+}
+
+/* 12. Hero Parallax Wrapper */
+.hero-bg-wrap {
+  position: absolute;
+  inset: -6% 0;
+  z-index: 0;
+  will-change: transform;
+  transform: translate3d(0, var(--hero-parallax, 0px), 0);
+}
+
+/* 13. Floating Champagne-Gold Dust Motes in Hero */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gold-mote {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF5DA 0%, #E7C77E 55%, rgba(216, 180, 104, 0) 100%);
+  opacity: 0;
+  animation: moteFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes moteFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--alpha, 0.55);
+  }
+  78% {
+    opacity: var(--alpha, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--drift, 28px), -88vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* 14. Gentle Idle Floating Wave on Hero Highlight Cards */
+.hero-chip {
+  animation:
+    heroChipIn 740ms var(--ease-royal) forwards,
+    heroChipFloat 5.6s ease-in-out infinite;
+}
+
+.hero-chip:nth-child(1) { animation-delay: 360ms, 1.1s; }
+.hero-chip:nth-child(2) { animation-delay: 490ms, 1.9s; }
+.hero-chip:nth-child(3) { animation-delay: 620ms, 2.7s; }
+
+@keyframes heroChipFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-chip:hover {
+  animation-play-state: paused;
+}
+
+/* 15. Hero Scroll-Down Cue */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.05rem;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--gold-bright);
+  opacity: 0.82;
+  transition: opacity 200ms var(--ease-royal), transform 200ms var(--ease-royal);
+}
+
+.hero-scroll-cue:hover {
+  opacity: 1;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(to bottom, transparent, var(--gold-bright));
+  animation: scrollLinePulse 2.1s ease-in-out infinite;
+}
+
+.hero-scroll-cue svg {
+  animation: scrollArrowBob 2.1s ease-in-out infinite;
+}
+
+@keyframes scrollLinePulse {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes scrollArrowBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@media (max-width: 960px) {
+  .hero-scroll-cue {
+    display: none;
+  }
+}
+
+/* 16. Infinite Royal Gold Marquee Ribbon */
+.royal-marquee {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #061811 0%, #0D3023 50%, #061811 100%);
+  border-top: 1px solid var(--gold-hairline);
+  border-bottom: 1px solid var(--gold-hairline-strong);
+  padding-block: 0.9rem;
+}
+
+.royal-marquee::before,
+.royal-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(2rem, 8vw, 6rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.royal-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #061811 0%, transparent 100%);
+}
+
+.royal-marquee::after {
+  right: 0;
+  background: linear-gradient(-90deg, #061811 0%, transparent 100%);
+}
+
+.royal-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+.royal-marquee:hover .royal-marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-gem {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold-gradient);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(241, 215, 154, 0.55);
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 17. Deep Layered 3D Magnetic Tilt & Specular Glass Glare on Cards (Desktop) */
+.product-card,
+.category-card,
+.gallery-card,
+.pillar-card,
+.contact-info-card,
+.contact-form-card,
+.exterior-frame,
+.map-frame,
+.modal-dialog {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 24px 52px -22px rgba(0, 0, 0, 0.85);
+}
+
+.product-card::after,
+.category-card::after,
+.gallery-card::after,
+.pillar-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 20%,
+    rgba(255, 246, 220, 0.14) 48%,
+    rgba(216, 180, 104, 0.08) 54%,
+    transparent 76%
+  );
+  background-size: 220% 220%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  transition: opacity 260ms var(--ease-royal);
+  z-index: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-grid,
+  .category-grid,
+  .machines-grid,
+  .pillars-grid,
+  .gallery-grid,
+  .hero-visual {
+    perspective: 1200px;
+  }
+
+  .product-card,
+  .category-card,
+  .gallery-card,
+  .pillar-card,
+  .hero-chip,
+  .exterior-frame,
+  .map-frame,
+  .split-media,
+  .contact-info-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .product-card.is-tilting,
+  .category-card.is-tilting,
+  .gallery-card.is-tilting,
+  .pillar-card.is-tilting,
+  .hero-chip.is-tilting,
+  .exterior-frame.is-tilting,
+  .map-frame.is-tilting,
+  .split-media.is-tilting,
+  .contact-info-card.is-tilting {
+    transition: border-color 220ms var(--ease-royal), box-shadow 220ms var(--ease-royal);
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) translateZ(14px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 220, 0.28),
+      0 0 0 1px rgba(241, 215, 154, 0.42),
+      0 34px 66px -22px rgba(0, 0, 0, 0.92),
+      0 10px 28px -12px rgba(241, 215, 154, 0.22);
+  }
+
+  .product-card.is-tilting::after,
+  .category-card.is-tilting::after,
+  .gallery-card.is-tilting::after,
+  .pillar-card.is-tilting::after {
+    opacity: 1;
+  }
+
+  /* Layered inner Z-axis depth pop-out on hovered cards */
+  .product-media-btn,
+  .category-card-media,
+  .gallery-media,
+  .product-body,
+  .category-card-body,
+  .gallery-body,
+  .view-product-btn,
+  .category-card-link,
+  .pillar-num,
+  .pillar-title,
+  .hero-chip-thumb,
+  .hero-chip-copy {
+    transition: transform 320ms var(--ease-royal), box-shadow 320ms var(--ease-royal), color 220ms var(--ease-royal), text-shadow 220ms var(--ease-royal);
+  }
+
+  .product-card:hover .product-media-btn,
+  .category-card:hover .category-card-media,
+  .gallery-card:hover .gallery-media {
+    transform: translateZ(26px);
+    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.72);
+    border-color: rgba(241, 215, 154, 0.55);
+  }
+
+  .product-card:hover .product-body,
+  .category-card:hover .category-card-body,
+  .gallery-card:hover .gallery-body {
+    transform: translateZ(16px);
+  }
+
+  .product-card:hover .view-product-btn,
+  .category-card:hover .category-card-link {
+    transform: translateZ(30px);
+    box-shadow: 0 8px 20px -6px rgba(241, 215, 154, 0.48);
+  }
+
+  .pillar-card:hover .pillar-num {
+    transform: translateZ(28px) scale(1.06);
+    color: var(--gold-bright);
+    text-shadow: 0 0 16px rgba(241, 215, 154, 0.5);
+  }
+
+  .pillar-card:hover .pillar-title {
+    transform: translateZ(18px);
+    color: var(--gold-bright);
+  }
+
+  .hero-chip:hover .hero-chip-thumb {
+    transform: translateZ(24px) scale(1.08);
+    border-color: var(--gold-bright);
+    box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.65);
+  }
+
+  .hero-chip:hover .hero-chip-copy {
+    transform: translateZ(14px);
+  }
+}
+
+/* 18. Luxury Click Ripple on Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.34),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.28),
+    0 10px 24px -10px rgba(0, 0, 0, 0.72);
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.025);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.48),
+    0 14px 32px -10px rgba(241, 215, 154, 0.35),
+    0 14px 28px -10px rgba(0, 0, 0, 0.78);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: radial-gradient(circle, rgba(255, 246, 220, 0.55) 0%, rgba(216, 180, 104, 0.18) 65%, transparent 100%);
+  pointer-events: none;
+  animation: rippleExpand 620ms var(--ease-royal) forwards;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+/* 19. Tactile 3D Oval Lift on All Nav / Tab / Breadcrumb / Footer Pills */
+.nav-link:hover,
+.filter-tab:hover,
+.breadcrumbs a:hover,
+.footer-links a:hover,
+.mobile-cat-link:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 220, 0.32),
+    0 8px 20px -6px rgba(241, 215, 154, 0.32);
+}
+
+.nav-link.is-active,
+.filter-tab.is-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.55),
+    0 8px 24px -6px rgba(241, 215, 154, 0.48);
+}
+
+/* 20. Hero Stats 3D Hover Lift & Gold Halo */
+.hero-meta-strip > div {
+  transition: transform 280ms var(--ease-royal);
+}
+
+.hero-meta-strip > div:hover {
+  transform: translateY(-4px);
+}
+
+.hero-meta-strip > div:hover .hero-stat-num {
+  text-shadow: 0 0 24px rgba(241, 215, 154, 0.65), 0 4px 16px rgba(0, 0, 0, 0.72);
+}
+
+/* 21. Breathing Royal Gold Aurora Border on Showcase Frames */
+.exterior-frame,
+.map-frame,
+.contact-info-card {
+  animation: borderAurora 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes borderAurora {
+  0% {
+    border-color: rgba(216, 180, 108, 0.42);
+  }
+  100% {
+    border-color: rgba(241, 215, 154, 0.78);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 246, 220, 0.24),
+      0 0 32px -12px rgba(241, 215, 154, 0.22),
+      0 26px 56px -22px rgba(0, 0, 0, 0.9);
+  }
+}
+
+/* 22. Split Media Luxury Zoom & Gold Gleam */
+.split-media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-hairline-strong);
+}
+
+.split-media img {
+  transition: transform 720ms var(--ease-royal), filter 500ms var(--ease-royal);
+}
+
+.split-media:hover img {
+  transform: scale(1.06);
+  filter: contrast(1.06) brightness(1.04);
+}
+
+/* 23. Arrow Hover Micro-Nudge */
+.btn svg,
+.category-card-link svg,
+.view-product-btn svg {
+  transition: transform 240ms var(--ease-royal);
+}
+
+.btn:hover svg,
+.category-card:hover .category-card-link svg,
+.view-product-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-2px);
+}
+
+/* 24. Subtle Ambient Pulse Halo on Back-to-Top Button */
+.back-to-top.is-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 215, 154, 0.42);
+  animation: haloPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes haloPulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+/* 25. Dramatic 3D Modal Swing-In, Image Zoom & Staggered Spec Rows */
+.modal-backdrop {
+  perspective: 1200px;
+}
+
+.modal-dialog {
+  transform: perspective(1200px) rotateX(6deg) translateY(22px) scale(0.94);
+  transition: transform 420ms var(--ease-royal), opacity 320ms var(--ease-royal);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+}
+
+.modal-backdrop.is-open .modal-media img {
+  animation: modalPhotoIn 460ms var(--ease-royal) both;
+}
+
+.modal-backdrop.is-open .spec-row {
+  animation: specRowIn 420ms var(--ease-royal) both;
+}
+
+.modal-backdrop.is-open .spec-row:nth-child(1) { animation-delay: 80ms; }
+.modal-backdrop.is-open .spec-row:nth-child(2) { animation-delay: 130ms; }
+.modal-backdrop.is-open .spec-row:nth-child(3) { animation-delay: 180ms; }
+.modal-backdrop.is-open .spec-row:nth-child(4) { animation-delay: 230ms; }
+.modal-backdrop.is-open .spec-row:nth-child(5) { animation-delay: 280ms; }
+
+@keyframes modalPhotoIn {
+  from { opacity: 0.4; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes specRowIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 26. Subtle Atmospheric Gold Cursor Aura (Desktop Fine Pointer) */
+.luxury-cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(241, 215, 154, 0.085) 0%, rgba(24, 78, 58, 0.06) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: 4;
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -2163,5 +3057,18 @@ h1, h2, h3, h4, .font-display {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .hero-content > *,
+  .hero-chip,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .gold-rule {
+    transform: scaleX(1) !important;
+  }
+  .hero-particles,
+  .luxury-cursor-aura {
+    display: none !important;
   }
 }
