@@ -16,7 +16,7 @@ export const BRIJ_CATEGORIES = [
     "name": "Cups & Mugs",
     "code": "CM",
     "shortDesc": "Fine porcelain and glazed stoneware cups crafted for hospitality suites, boutique cafes, and wholesale collections.",
-    "heroImg": "https://i.etsystatic.com/19238805/r/il/0e0cc5/1779655278/il_fullxfull.1779655278_lf6d.jpg"
+    "heroImg": "https://m.media-amazon.com/images/I/61l04suxggL._AC_UF894,1000_QL80_.jpg"
   },
   {
     "slug": "tea-sets",
