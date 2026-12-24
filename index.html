@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRIJ CERAMIC</title>
+    <meta
+      name="description"
+      content="Premium luxury ceramic manufacturing showcase from Khurja, Arniya Mojpur, Bulandshahr, Uttar Pradesh, India featuring 147+ ceramic designs across seven collections."
+    />
+    <meta property="og:title" content="BRIJ CERAMIC" />
+    <meta
+      property="og:description"
+      content="Premium luxury ceramic manufacturing showcase from Khurja, Arniya Mojpur, Bulandshahr, Uttar Pradesh, India featuring 147+ ceramic designs across seven collections."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#082017" />
+
+    <!-- Luxury Typography: Cinzel (Imperial Display) + Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <!-- =====================================================================
+         TOP BAR — Strict 3-Zone Contract
+         Zone 1: Brand Wordmark | Zone 2: 4 Single-Line Nav Links | Zone 3: 1 Primary CTA
+         ===================================================================== -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="#home" class="brand-wordmark" data-route="home" aria-label="BRIJ CERAMIC Home">
+          BRIJ CERAMIC
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link is-active" data-route="home">Home</a>
+          <a href="#industry-products" class="nav-link" data-route="industry-products">Industry</a>
+          <a href="#collections" class="nav-link" data-route="collections">Collections</a>
+          <a href="#about" class="nav-link" data-route="about">About Us</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn--primary btn--sm header-desktop-cta" data-route="contact">
+            Contact Us
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuOpen"
+            aria-label="Open Navigation Menu"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <aside class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Site Navigation">
+        <div class="mobile-nav-head">
+          <span class="brand-wordmark">BRIJ CERAMIC</span>
+          <button type="button" class="mobile-nav-close" id="mobileMenuClose" aria-label="Close Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link" data-route="home">Home</a>
+          <a href="#industry-products" class="mobile-nav-link" data-route="industry-products">Industry Products</a>
+          <a href="#collections" class="mobile-nav-link" data-route="collections">Product Collections</a>
+          <a href="#about" class="mobile-nav-link" data-route="about">About Us</a>
+          <a href="#contact" class="mobile-nav-link" data-route="contact">Contact Us</a>
+        </nav>
+
+        <div class="mobile-nav-cats">
+          <div class="mobile-nav-cats-title">Seven Collections</div>
+          <div class="mobile-cat-grid" id="mobileCatLinks"></div>
+        </div>
+
+        <div class="mobile-nav-cta">
+          <a href="#contact" class="btn btn--gold btn--full" data-route="contact">
+            Wholesale Enquiry
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- =====================================================================
+         MAIN APPLICATION VIEWS
+         ===================================================================== -->
+    <main id="mainContent">
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section class="view-section is-active" id="view-home" aria-label="Home">
+        <!-- Royal Hero Section -->
+        <div class="hero">
+          <img
+            class="hero-bg-img"
+            src="/src/assets/images/luxury_ceramics_hero_bg_1798109001386.jpg"
+            alt="Luxury curated fine ceramics collection featuring emerald celadon vases, ivory and gold tea set, cobalt royal plates, stoneware bowls, artisan mugs, and decorative urns"
+            decoding="async"
+          />
+          <div class="hero-bg-overlay" aria-hidden="true"></div>
+          <div class="container hero-grid">
+            <div class="hero-content">
+              <div class="hero-kicker">Khurja · Arniya Mojpur · Bulandshahr · India</div>
+              <h1 class="hero-title">
+                Royal Craftsmanship in <em>Fine Ceramics</em>
+              </h1>
+              <p class="hero-subtitle">
+                BRIJ CERAMIC manufactures refined porcelain, stoneware, and architectural ceramic collections
+                designed for wholesalers, luxury hospitality, retail dealers, and international trade partners.
+              </p>
+              <div class="hero-actions">
+                <a href="#collections" class="btn btn--gold" data-route="collections">
+                  Explore Collections
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href="#contact" class="btn btn--outline-light" data-route="contact">
+                  Dealer &amp; Wholesale Enquiry
+                </a>
+              </div>
+
+              <div class="hero-meta-strip">
+                <div>
+                  <div class="hero-stat-num tabular-nums" id="heroProductCount">147+</div>
+                  <div class="hero-stat-label">Unique Catalog Designs</div>
+                </div>
+                <div>
+                  <div class="hero-stat-num tabular-nums">7</div>
+                  <div class="hero-stat-label">Dedicated Categories</div>
+                </div>
+                <div>
+                  <div class="hero-stat-num tabular-nums">B2B</div>
+                  <div class="hero-stat-label">Factory-Direct Supply</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual" id="heroVisualGrid" aria-label="Featured ceramic craftsmanship"></div>
+          </div>
+        </div>
+
+        <!-- Featured 7 Product Categories -->
+        <div class="band band--cream">
+          <div class="container">
+            <div class="band-header">
+              <div>
+                <div class="eyebrow">Signature Catalog</div>
+                <h2 class="section-heading">Seven Royal Ceramic Categories</h2>
+                <p class="section-lead">
+                  Each collection hosts over twenty distinct ceramic silhouettes crafted with kiln-hardened glazes,
+                  consistent finishing, and export-ready packaging for trade buyers.
+                </p>
+              </div>
+              <a href="#industry-products" class="btn btn--outline-dark" data-route="industry-products">
+                Browse All Industry Products
+              </a>
+            </div>
+
+            <div class="category-grid" id="homeCategoryGrid"></div>
+          </div>
+        </div>
+
+        <!-- Factory & Manufacturing Introduction -->
+        <div class="band band--dark">
+          <div class="container">
+            <div class="split-grid">
+              <div class="split-media">
+                <img
+                  id="homeFactoryFeatureImg"
+                  src=""
+                  alt="Master artisan shaping ceramic clay on a traditional wheel at Khurja craft workshop"
+                  loading="lazy"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="split-copy">
+                <div class="eyebrow eyebrow--gold">Manufacturing Heritage</div>
+                <h2 class="section-heading section-heading--light">
+                  Rooted in Khurja’s Historic Ceramic Belt
+                </h2>
+                <div class="gold-rule"></div>
+                <p class="section-lead section-lead--light">
+                  Situated in Arniya Mojpur, Khurja — celebrated across India and abroad for ceramic mastery —
+                  BRIJ CERAMIC unites wheel-thrown artistry with disciplined kiln firing, strict glaze inspection,
+                  and dependable bulk supply.
+                </p>
+
+                <ul class="feature-list">
+                  <li>
+                    <div class="feature-item-num tabular-nums">01.</div>
+                    <div class="feature-item-title">Refined Raw Clay</div>
+                    <div class="feature-item-desc">Screened porcelain and dense stoneware bodies balanced for strength and thermal stability.</div>
+                  </li>
+                  <li>
+                    <div class="feature-item-num tabular-nums">02.</div>
+                    <div class="feature-item-title">Food-Safe Glazing</div>
+                    <div class="feature-item-desc">Smooth satin, celadon, ivory, cobalt, and gold-accented finishes tested for daily luster.</div>
+                  </li>
+                  <li>
+                    <div class="feature-item-num tabular-nums">03.</div>
+                    <div class="feature-item-title">Controlled Kiln Firing</div>
+                    <div class="feature-item-desc">High-temperature vitrification delivers chip-resistant edges and enduring color fidelity.</div>
+                  </li>
+                  <li>
+                    <div class="feature-item-num tabular-nums">04.</div>
+                    <div class="feature-item-title">Pan-India &amp; Global Dispatch</div>
+                    <div class="feature-item-desc">Protective multi-layer carton packing built for wholesalers, resorts, and distributors.</div>
+                  </li>
+                </ul>
+
+                <div style="margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.9rem;">
+                  <a href="#about" class="btn btn--gold" data-route="about">
+                    Our Story
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Product Gallery Showcase -->
+        <div class="band band--soft">
+          <div class="container">
+            <div class="band-header">
+              <div>
+                <div class="eyebrow eyebrow--green">Curated Highlights</div>
+                <h2 class="section-heading">Featured Product Gallery</h2>
+                <p class="section-lead">
+                  A curated preview drawn across all seven BRIJ CERAMIC lines. Select any piece to inspect
+                  its silhouette, glaze notes, and wholesale specifications.
+                </p>
+              </div>
+              <a href="#collections" class="btn btn--primary" data-route="collections">
+                View All <span class="tabular-nums" id="homeAllCount">147</span> Products
+              </a>
+            </div>
+
+            <div class="product-grid" id="homeFeaturedGrid"></div>
+          </div>
+        </div>
+
+        <!-- Wholesale & Dealership Enquiry Band (Dark Green Royal Accent) -->
+        <div class="band band--green">
+          <div class="container wholesale-grid">
+            <div>
+              <div class="eyebrow eyebrow--gold">Wholesale &amp; Dealership</div>
+              <h2 class="section-heading section-heading--light">
+                Partner Directly with Our Khurja Manufacturing House
+              </h2>
+              <p class="section-lead section-lead--light">
+                We welcome regional dealers, home-decor showrooms, hospitality procurement teams,
+                corporate gifting houses, and export distributors seeking consistent quality and reliable production volume.
+              </p>
+            </div>
+            <div class="wholesale-actions">
+              <a
+                href="https://wa.me/919800000000?text=Hello%20BRIJ%20CERAMIC%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20and%20dealership%20opportunities."
+                class="btn btn--gold"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Enquiry
+              </a>
+              <a href="#contact" class="btn btn--outline-light" data-route="contact">
+                Submit Business Enquiry
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Contact Details Strip -->
+        <div class="band band--cream">
+          <div class="container">
+            <div class="band-header band-header--center" style="margin-bottom: 2.5rem;">
+              <div class="eyebrow">Direct Trade Desk</div>
+              <h2 class="section-heading">Connect with BRIJ CERAMIC</h2>
+              <div class="gold-rule gold-rule--center"></div>
+            </div>
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-num">Factory Location</div>
+                <div class="pillar-title">Khurja Manufacturing Unit</div>
+                <p class="pillar-desc">Arniya Mojpur, Junction Road, near Chunni Laal Industry, Khurja, Uttar Pradesh 203132</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">Trade Enquiries</div>
+                <div class="pillar-title">Wholesale &amp; Dealership</div>
+                <p class="pillar-desc">Phone: +91 98XXX XXXXX<br />Email: info@brijceramic.com</p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">Visiting Hours</div>
+                <div class="pillar-title">Showroom &amp; Dispatch</div>
+                <p class="pillar-desc">Monday – Saturday · 9:30 AM – 6:30 PM IST<br />By prior appointment for bulk buyers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Bottom: Interactive Google Maps Location Band -->
+        <div class="band band--dark map-band" aria-label="Factory Location Map">
+          <div class="container">
+            <div class="band-header">
+              <div>
+                <div class="eyebrow eyebrow--gold">Find Our Factory</div>
+                <h2 class="section-heading">Visit BRIJ CERAMIC on Google Maps</h2>
+                <p class="section-lead">
+                  Arniya Mojpur, Junction Road, near Chunni Laal Industry, Khurja, Bulandshahr, Uttar Pradesh 203132, India.
+                </p>
+              </div>
+              <div class="map-actions">
+                <a
+                  href="https://maps.app.goo.gl/9CxVRxHNdhWy4JFs5?g_st=iw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--gold"
+                >
+                  Open in Google Maps
+                </a>
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=brij+ceramic,+Arniya+Mojpur,+Junction+road,+near+chunni+Laal+industry,+Uttar+Pradesh+203132"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline-light"
+                >
+                  Get Directions
+                </a>
+              </div>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                class="map-embed"
+                title="BRIJ CERAMIC Location — Arniya Mojpur, Khurja, Uttar Pradesh"
+                src="https://www.google.com/maps?q=brij+ceramic,+Arniya+Mojpur,+Junction+road,+near+chunni+Laal+industry,+Uttar+Pradesh+203132&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: INDUSTRY PRODUCTS ==================== -->
+      <section class="view-section" id="view-industry-products" aria-label="Industry Products">
+        <div class="page-banner">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#home" data-route="home">Home</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>Industry Products</span>
+            </nav>
+            <h1 class="page-banner-title">Industry Products &amp; Wholesale Lines</h1>
+            <p class="page-banner-desc">
+              Explore every commercial ceramic silhouette manufactured by BRIJ CERAMIC for hotels, cafes,
+              retail chains, garden centers, gifting houses, and home-decor distributors across all seven categories.
+            </p>
+          </div>
+        </div>
+
+        <div class="band band--dark" style="padding-block: 0;">
+          <div class="container">
+            <div class="metrics-strip">
+              <div>
+                <div class="metric-val tabular-nums" id="indTotalCount">147</div>
+                <div class="metric-label">Verified Catalog Items</div>
+              </div>
+              <div>
+                <div class="metric-val tabular-nums">7</div>
+                <div class="metric-label">Product Categories</div>
+              </div>
+              <div>
+                <div class="metric-val tabular-nums">21+</div>
+                <div class="metric-label">Designs per Category</div>
+              </div>
+              <div>
+                <div class="metric-val">Export Grade</div>
+                <div class="metric-label">Multi-Layer Bulk Packing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="band band--cream">
+          <div class="container">
+            <div class="catalog-toolbar">
+              <div class="filter-tabs" id="industryFilterTabs" role="tablist" aria-label="Filter industry products by category"></div>
+              <div class="toolbar-controls">
+                <div class="search-box">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="search" id="industrySearch" placeholder="Search by name, finish, material, or SKU..." aria-label="Search industry products" />
+                </div>
+                <div class="toolbar-right">
+                  <span class="result-count tabular-nums" id="industryResultCount">Showing 147 products</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-grid" id="industryProductGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: PRODUCT COLLECTIONS ==================== -->
+      <section class="view-section" id="view-collections" aria-label="Product Collections">
+        <div class="page-banner page-banner--green">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#home" data-route="home">Home</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>Product Collections</span>
+            </nav>
+            <h1 class="page-banner-title">Product Collections</h1>
+            <p class="page-banner-desc">
+              Seven dedicated ceramic galleries organized category-wise with curated photography.
+              Select any collection to explore all 21+ designs.
+            </p>
+          </div>
+        </div>
+
+        <div class="band band--cream">
+          <div class="container">
+            <div class="band-header">
+              <div>
+                <div class="eyebrow">Signature Collections</div>
+                <h2 class="section-heading">Choose a Dedicated Category Gallery</h2>
+              </div>
+            </div>
+
+            <div class="category-grid category-grid--wide" id="collectionsCategoryGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: DEDICATED CATEGORY GALLERY ==================== -->
+      <section class="view-section" id="view-category" aria-label="Category Gallery">
+        <div class="page-banner">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#home" data-route="home">Home</a>
+              <span class="breadcrumb-sep">/</span>
+              <a href="#collections" data-route="collections">Collections</a>
+              <span class="breadcrumb-sep">/</span>
+              <span id="catBreadcrumbName">Category</span>
+            </nav>
+            <h1 class="page-banner-title" id="catBannerTitle">Category Name</h1>
+            <p class="page-banner-desc" id="catBannerDesc"></p>
+          </div>
+        </div>
+
+        <div class="band band--cream">
+          <div class="container">
+            <div class="catalog-toolbar">
+              <div class="filter-tabs" id="catQuickTabs" role="navigation" aria-label="Switch category gallery"></div>
+              <div class="toolbar-controls">
+                <div class="search-box">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="search" id="catSearch" placeholder="Filter designs within this category..." aria-label="Search within category" />
+                </div>
+                <div class="toolbar-right">
+                  <span class="result-count tabular-nums" id="catResultCount">21 designs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-grid" id="categoryProductGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: ABOUT US ==================== -->
+      <section class="view-section" id="view-about" aria-label="About Us">
+        <div class="page-banner">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#home" data-route="home">Home</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>About Us</span>
+            </nav>
+            <h1 class="page-banner-title">About BRIJ CERAMIC</h1>
+            <p class="page-banner-desc">
+              A distinguished ceramic manufacturing company from Khurja, Arniya Mojpur, Bulandshahr, Uttar Pradesh,
+              dedicated to timeless aesthetics, disciplined finishing, and lasting trade partnerships.
+            </p>
+          </div>
+        </div>
+
+        <div class="band band--dark exterior-band" aria-label="BRIJ CERAMICS Factory Exterior">
+          <div class="container">
+            <figure class="exterior-frame">
+              <div class="exterior-media">
+                <img
+                  src="/src/assets/images/brij_ceramics_exterior_1798105315558.jpg"
+                  alt="Grand exterior view of the BRIJ CERAMICS manufacturing campus with illuminated gold facade signage"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="exterior-caption">
+                <div>
+                  <div class="gallery-stage">Manufacturing Campus</div>
+                  <h2 class="exterior-caption-title">BRIJ CERAMICS Industrial Headquarters</h2>
+                </div>
+                <p class="exterior-caption-loc">Khurja · Arniya Mojpur · Bulandshahr · Uttar Pradesh, India</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="band band--cream">
+          <div class="container split-grid">
+            <div class="split-copy">
+              <div class="eyebrow">Who We Are</div>
+              <h2 class="section-heading">Tradition Refined for Modern Global Markets</h2>
+              <div class="gold-rule"></div>
+              <p class="section-lead" style="margin-bottom: 1rem;">
+                Operating from the heart of Khurja’s famed ceramic manufacturing corridor in Arniya Mojpur,
+                Bulandshahr, BRIJ CERAMIC designs and produces refined tableware, tea services, indoor planters,
+                and architectural decor pieces for commercial and residential interiors.
+              </p>
+              <p class="section-lead">
+                Our production blends skilled wheel-throwing and mold precision with carefully formulated mineral
+                glazes—delivering royal red, matte black, celadon green, ivory cream, and metallic gold accents
+                tailored to luxury retail stores, hospitality buyers, and nationwide distributors.
+              </p>
+              <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.9rem;">
+                <a href="#collections" class="btn btn--primary" data-route="collections">Explore 7 Collections</a>
+                <a href="#contact" class="btn btn--outline-dark" data-route="contact">Partner With Us</a>
+              </div>
+            </div>
+            <div class="split-media">
+              <img
+                id="aboutFeatureImg"
+                src=""
+                alt="Modern BRIJ CERAMIC manufacturing hall with stainless steel glaze tanks and porcelain shelves"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="band band--dark" aria-label="Ceramic Manufacturing Machinery">
+          <div class="container">
+            <div class="band-header">
+              <div>
+                <div class="eyebrow eyebrow--gold">Industrial Plant &amp; Equipment</div>
+                <h2 class="section-heading">Ceramic Industry Machinery</h2>
+                <p class="section-lead">
+                  Dedicated ceramic production machines covering automatic spray glazing, heavy-duty clay mixing drums,
+                  automated fancy mug forming, high-temperature heating chamber kilns, and hydraulic plate pressing.
+                </p>
+              </div>
+            </div>
+            <div class="machines-grid" id="aboutMachinesGrid"></div>
+          </div>
+        </div>
+
+        <div class="band band--soft">
+          <div class="container">
+            <div class="band-header band-header--center">
+              <div class="eyebrow eyebrow--green">Manufacturing Pillars</div>
+              <h2 class="section-heading">Our Standard of Ceramic Excellence</h2>
+              <div class="gold-rule gold-rule--center"></div>
+            </div>
+            <div class="pillars-grid">
+              <article class="pillar-card">
+                <div class="pillar-num tabular-nums">01.</div>
+                <h3 class="pillar-title">Manufacturing Expertise</h3>
+                <p class="pillar-desc">
+                  Deep regional mastery across clay blending, slip casting, hand wheel-throwing, precision trimming,
+                  and high-temperature kiln vitrification ensures repeatable structural integrity across every batch.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-num tabular-nums">02.</div>
+                <h3 class="pillar-title">Product Quality &amp; Finishing</h3>
+                <p class="pillar-desc">
+                  Every cup, teapot, dinner plate, bowl, planter, and decorative vessel undergoes visual rim,
+                  glaze smoothness, color consistency, and stability inspection prior to protective packing.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-num tabular-nums">03.</div>
+                <h3 class="pillar-title">Wide Product Collection</h3>
+                <p class="pillar-desc">
+                  Seven distinct product lines—Cups &amp; Mugs, Tea Sets, Plates, Bowls, Flower Pots, Decoration Items,
+                  and specialty utility vessels—give retail buyers a unified luxury sourcing partner.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-num tabular-nums">04.</div>
+                <h3 class="pillar-title">Wholesale &amp; Dealership</h3>
+                <p class="pillar-desc">
+                  Dedicated support for regional dealers, showroom owners, hotel procurement managers, and bulk
+                  distributors with reliable repeat production runs and clear dispatch timelines.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-num tabular-nums">05.</div>
+                <h3 class="pillar-title">Safe Bulk Packaging</h3>
+                <p class="pillar-desc">
+                  Cushioned multi-layer carton systems engineered specifically for fragile ceramic geometry help
+                  minimize transit breakage across domestic road freight and export shipments.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <div class="pillar-num tabular-nums">06.</div>
+                <h3 class="pillar-title">Customer Satisfaction</h3>
+                <p class="pillar-desc">
+                  Transparent communication, direct factory accountability, and long-term partnership commitment
+                  guide every order from initial sample review through final delivery.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: CONTACT US ==================== -->
+      <section class="view-section" id="view-contact" aria-label="Contact Us">
+        <div class="page-banner page-banner--green">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <a href="#home" data-route="home">Home</a>
+              <span class="breadcrumb-sep">/</span>
+              <span>Contact Us</span>
+            </nav>
+            <h1 class="page-banner-title">Contact &amp; Dealership Desk</h1>
+            <p class="page-banner-desc">
+              Connect directly with BRIJ CERAMIC for wholesale catalogs, showroom dealership partnerships,
+              hospitality supply inquiries, and bulk ceramic orders from Khurja, Uttar Pradesh.
+            </p>
+          </div>
+        </div>
+
+        <div class="band band--cream">
+          <div class="container contact-grid">
+            <div class="contact-info-card">
+              <div class="eyebrow eyebrow--gold">Direct Factory Contact</div>
+              <h2 class="section-heading section-heading--light" style="font-size: 2.2rem;">BRIJ CERAMIC</h2>
+              <p class="section-lead section-lead--light" style="margin-bottom: 1.5rem; font-size: 0.92rem;">
+                Direct manufacturing enquiries for wholesalers, dealers, distributors, interior designers, and hotels.
+              </p>
+
+              <div class="contact-row">
+                <div class="contact-label">Factory Location</div>
+                <div class="contact-val">Khurja, Arniya Mojpur,<br />Bulandshahr, Uttar Pradesh, India</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-label">Telephone (Placeholder)</div>
+                <div class="contact-val tabular-nums">+91 98XXX XXXXX</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-label">Trade Email (Placeholder)</div>
+                <div class="contact-val">info@brijceramic.com</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-label">Business Hours</div>
+                <div class="contact-val">Monday – Saturday · 9:30 AM – 6:30 PM IST</div>
+              </div>
+
+              <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                <a
+                  href="https://wa.me/919800000000?text=Hello%20BRIJ%20CERAMIC%2C%20I%20am%20interested%20in%20your%20ceramic%20products%20for%20wholesale%20%2F%20dealership."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--green btn--full"
+                  id="contactWhatsAppLink"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  Enquire on WhatsApp
+                </a>
+                <a
+                  href="https://maps.app.goo.gl/9CxVRxHNdhWy4JFs5?g_st=iw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline-light btn--full"
+                >
+                  Open Factory Location on Google Maps
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-form-card">
+              <div class="eyebrow">Business Enquiry Form</div>
+              <h2 class="section-heading" style="font-size: 2.1rem;">Wholesale, Dealer &amp; Distributor Enquiry</h2>
+              <p class="section-lead" style="font-size: 0.92rem; margin-bottom: 1.75rem;">
+                Share your requirements below. Submitting prepares a structured trade enquiry summary and a direct
+                WhatsApp handoff link (pure frontend website — no data is stored on any server).
+              </p>
+
+              <form id="contactForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="cfName">Full Name *</label>
+                    <input type="text" id="cfName" class="form-input" placeholder="Your full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cfCompany">Company / Showroom Name</label>
+                    <input type="text" id="cfCompany" class="form-input" placeholder="Business name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cfPhone">Phone / WhatsApp Number *</label>
+                    <input type="tel" id="cfPhone" class="form-input" placeholder="+91 ..." required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cfEmail">Email Address</label>
+                    <input type="email" id="cfEmail" class="form-input" placeholder="name@company.com" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cfType">Enquiry Type *</label>
+                    <select id="cfType" class="form-select" required>
+                      <option value="Wholesale Order">Wholesale Order</option>
+                      <option value="Dealership Partnership">Dealership Partnership</option>
+                      <option value="Distributor Enquiry">Distributor Enquiry</option>
+                      <option value="Hospitality / Hotel Supply">Hospitality / Hotel Supply</option>
+                      <option value="Export & Bulk Sourcing">Export &amp; Bulk Sourcing</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cfCategory">Primary Product Interest</label>
+                    <select id="cfCategory" class="form-select"></select>
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label class="form-label" for="cfCity">City &amp; State</label>
+                    <input type="text" id="cfCity" class="form-input" placeholder="e.g., New Delhi, Delhi" />
+                  </div>
+                  <div class="form-group form-group--full">
+                    <label class="form-label" for="cfMessage">Requirements &amp; Message *</label>
+                    <textarea
+                      id="cfMessage"
+                      class="form-textarea"
+                      placeholder="Specify desired ceramic categories, design styles, approximate order quantities, or dealership territory..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center;">
+                  <button type="submit" class="btn btn--primary">Send Business Enquiry</button>
+                  <button type="reset" class="btn btn--outline-dark">Clear Form</button>
+                </div>
+
+                <div class="form-feedback" id="contactFeedback" role="status"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dealer & Distributor Program Overview -->
+        <div class="band band--soft">
+          <div class="container">
+            <div class="band-header band-header--center">
+              <div class="eyebrow eyebrow--green">Partner Program</div>
+              <h2 class="section-heading">Dealer &amp; Distributor Opportunities</h2>
+              <div class="gold-rule gold-rule--center"></div>
+            </div>
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <div class="pillar-num">Regional Dealers</div>
+                <div class="pillar-title">Showroom Collections</div>
+                <p class="pillar-desc">
+                  Source coordinated displays across mugs, tea sets, plates, bowls, flower pots, and decor items
+                  with consistent repeat-batch availability.
+                </p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">Wholesalers</div>
+                <div class="pillar-title">Bulk Carton Supply</div>
+                <p class="pillar-desc">
+                  Reliable kiln output and protective multi-layer carton packaging designed for seamless
+                  regional warehouse replenishment across India.
+                </p>
+              </div>
+              <div class="pillar-card">
+                <div class="pillar-num">Hospitality &amp; Gifting</div>
+                <div class="pillar-title">Curated Product Lines</div>
+                <p class="pillar-desc">
+                  Cohesive royal finishes suitable for boutique hotels, banquet tables, corporate gift hampers,
+                  and residential villa furnishing projects.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER — Royal Matte Black & Metallic Gold
+         ===================================================================== -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#home" class="footer-brand" data-route="home">BRIJ CERAMIC</a>
+            <p class="footer-about">
+              Premium ceramic manufacturing house based in Khurja, Arniya Mojpur, Bulandshahr,
+              Uttar Pradesh, India. Supplying timeless porcelain, stoneware, and decorative ceramics to
+              wholesalers, dealers, and global partners.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="#home" data-route="home">Home</a></li>
+              <li><a href="#industry-products" data-route="industry-products">Industry Products</a></li>
+              <li><a href="#collections" data-route="collections">Product Collections</a></li>
+              <li><a href="#about" data-route="about">About Us</a></li>
+              <li><a href="#contact" data-route="contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Product Categories</h3>
+            <ul class="footer-links" id="footerCatLinks"></ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Contact Details</h3>
+            <p class="footer-contact-line">
+              Khurja, Arniya Mojpur,<br />
+              Bulandshahr, Uttar Pradesh, India
+            </p>
+            <p class="footer-contact-line tabular-nums">Phone: +91 98XXX XXXXX</p>
+            <p class="footer-contact-line">Email: info@brijceramic.com</p>
+            <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+              <a
+                href="https://wa.me/919800000000?text=Hello%20BRIJ%20CERAMIC%2C%20I%20would%20like%20to%20enquire%20about%20your%20ceramic%20collections."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-light btn--sm"
+              >
+                WhatsApp Enquiry
+              </a>
+              <a
+                href="https://maps.app.goo.gl/9CxVRxHNdhWy4JFs5?g_st=iw"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--gold btn--sm"
+              >
+                Google Map
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>&copy; <span id="footerYear">2026</span> BRIJ CERAMIC. All rights reserved.</div>
+          <div>Khurja · Arniya Mojpur · Bulandshahr · Uttar Pradesh</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         PRODUCT PREVIEW LIGHTBOX MODAL (No Prices · No Cart)
+         ===================================================================== -->
+    <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="pmClose" aria-label="Close Product Preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="modal-media" id="pmMediaWrap">
+          <button type="button" class="modal-nav-btn modal-nav-btn--prev" id="pmPrev" aria-label="Previous Product">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <img id="pmImg" src="" alt="" referrerpolicy="no-referrer" />
+          <button type="button" class="modal-nav-btn modal-nav-btn--next" id="pmNext" aria-label="Next Product">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-details">
+          <div class="modal-kicker" id="pmKicker">Category · SKU</div>
+          <h2 class="modal-title" id="pmTitle">Product Name</h2>
+          <p class="modal-desc" id="pmDesc"></p>
+
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="spec-key">Category</span>
+              <span class="spec-val" id="pmCategory"></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Reference Code</span>
+              <span class="spec-val tabular-nums" id="pmSku"></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Surface Finish</span>
+              <span class="spec-val" id="pmFinish"></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Material Body</span>
+              <span class="spec-val" id="pmMaterial"></span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Approx. Dimensions</span>
+              <span class="spec-val tabular-nums" id="pmDimensions"></span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <a id="pmWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--green btn--full">
+              Enquire on WhatsApp
+            </a>
+            <button type="button" id="pmContactBtn" class="btn btn--primary btn--full">
+              Request Wholesale Enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         FACTORY GALLERY LIGHTBOX MODAL
+         ===================================================================== -->
+    <div class="modal-backdrop" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+      <div class="modal-dialog modal-dialog--gallery">
+        <button type="button" class="modal-close" id="gmClose" aria-label="Close Gallery Preview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="modal-media modal-media--full" id="gmMediaWrap">
+          <button type="button" class="modal-nav-btn modal-nav-btn--prev" id="gmPrev" aria-label="Previous Photograph">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <img id="gmImg" src="" alt="" referrerpolicy="no-referrer" />
+          <button type="button" class="modal-nav-btn modal-nav-btn--next" id="gmNext" aria-label="Next Photograph">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-gallery-caption">
+          <div class="gallery-stage" id="gmStage">Stage</div>
+          <h3 id="gmTitle">Title</h3>
+          <p id="gmDesc"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
