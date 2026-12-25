@@ -1965,9 +1965,9 @@ export const BRIJ_MACHINES = [
 export const BRIJ_CONTACT = {
   companyName: "BRIJ CERAMIC",
   location: "Khurja, Arniya Mojpur, Bulandshahr, Uttar Pradesh, India",
-  phone: "+91 98XXX XXXXX",
+  phone: "+91 7819041802",
   email: "info@brijceramic.com",
-  whatsappNumber: "919800000000",
+  whatsappNumber: "917819041802",
   hours: "Monday – Saturday · 9:30 AM – 6:30 PM IST",
   supplyNote: "Direct factory supply for wholesalers, dealers, distributors, hospitality buyers, and export houses."
 };
