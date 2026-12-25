@@ -398,7 +398,7 @@ function renderCollectionsCategoryGrid() {
 }
 
 /* --------------------------------------------------------------------------
-   INDUSTRY PRODUCTS VIEW (All 147+ items + Filter Tabs + Live Search)
+   INDUSTRY PRODUCTS VIEW (All 294+ items + Filter Tabs + Live Search)
    -------------------------------------------------------------------------- */
 function renderIndustryView() {
   const tabsWrap = document.getElementById("industryFilterTabs");
