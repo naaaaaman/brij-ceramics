@@ -929,16 +929,18 @@ function refreshRevealObserver() {
           }
         });
       },
-      { threshold: 0.06, rootMargin: "0px 0px -28px 0px" }
+      { threshold: 0.01, rootMargin: "220px 0px 260px 0px" }
     );
   }
 
   const vh = window.innerHeight || 800;
+  let lastParent = null;
+  let siblingIdx = 0;
   targets.forEach((el) => {
     if (el.classList.contains("is-visible")) return;
     el.classList.add("reveal");
 
-    // Subtle sibling stagger inside card grids (capped so cards appear swiftly)
+    // Fast O(1) sibling stagger capped for snappy scrolling
     const parent = el.parentElement;
     if (
       parent &&
@@ -948,16 +950,21 @@ function refreshRevealObserver() {
         parent.classList.contains("pillars-grid") ||
         parent.classList.contains("gallery-grid"))
     ) {
-      const idx = Array.prototype.indexOf.call(parent.children, el);
-      const delay = (idx % 4) * 55;
+      if (parent !== lastParent) {
+        lastParent = parent;
+        siblingIdx = 0;
+      } else {
+        siblingIdx++;
+      }
+      const delay = (siblingIdx % 4) * 32;
       el.style.setProperty("--reveal-delay", `${delay}ms`);
     } else {
       el.style.setProperty("--reveal-delay", "0ms");
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < vh * 0.96) {
-      requestAnimationFrame(() => el.classList.add("is-visible"));
+    if (rect.top < vh * 1.15 && rect.bottom > -200) {
+      el.classList.add("is-visible");
     } else {
       revealObserver.observe(el);
     }
@@ -985,13 +992,137 @@ function animateHeroCounter() {
 }
 
 function initLuxuryEffects() {
+  // Inject 3D scroll-driven 12-scene ceramic-industry backgrounds (machines, factory lines, craft & products)
+  const BG_SCENES = [
+    { src: "/src/assets/images/hero_red_sculpture_stage_1798269019454.jpg", tone: "studio" },
+    { src: "/src/assets/images/bg_ceramic_glaze_pour_1798342714734.jpg", tone: "studio" },
+    { src: "/src/assets/images/machine_mixing_drum_1798105162465.jpg", tone: "machine" },
+    { src: "/src/assets/images/bg_ceramic_bisque_shelves_1798342716144.jpg", tone: "studio" },
+    { src: "/src/assets/images/machine_hydraulic_press_1798105164781.jpg", tone: "machine" },
+    { src: "/src/assets/images/bg_ceramic_hand_painting_1798342715336.jpg", tone: "studio" },
+    { src: "/src/assets/images/machine_mug_maker_1798105162931.jpg", tone: "machine" },
+    { src: "/src/assets/images/bg_ceramic_conveyor_line_1798342716467.jpg", tone: "studio" },
+    { src: "/src/assets/images/machine_glaze_booth_1798105162713.jpg", tone: "machine" },
+    { src: "/src/assets/images/bg_ceramic_planter_gallery_1798342715051.jpg", tone: "studio" },
+    { src: "/src/assets/images/machine_heating_chamber_1798105165786.jpg", tone: "machine-warm" },
+    { src: "/src/assets/images/bg_red_kiln_artisan_1798269021673.jpg", tone: "studio" },
+  ];
+  let bg3dNodes = [];
+  let bg3dImgs = [];
+  if (!document.getElementById("scrollBg3D")) {
+    const bg3d = document.createElement("div");
+    bg3d.id = "scrollBg3D";
+    bg3d.className = "scroll-bg-3d";
+    bg3d.setAttribute("aria-hidden", "true");
+    bg3d.innerHTML =
+      BG_SCENES.map(
+        (scene, i) =>
+          `<div class="bg3d-layer${i === 0 ? " is-active" : ""}" data-scene="${i}" data-tone="${scene.tone}"><img src="${scene.src}" alt="" decoding="async" referrerpolicy="no-referrer" loading="${i < 3 ? "eager" : "lazy"}" /></div>`
+      ).join("") + `<div class="bg3d-scrim"></div>`;
+    document.body.prepend(bg3d);
+    bg3dNodes = Array.from(bg3d.querySelectorAll(".bg3d-layer"));
+    bg3dImgs = Array.from(bg3d.querySelectorAll(".bg3d-layer img"));
+  } else {
+    bg3dNodes = Array.from(document.querySelectorAll("#scrollBg3D .bg3d-layer"));
+    bg3dImgs = Array.from(document.querySelectorAll("#scrollBg3D .bg3d-layer img"));
+  }
+
+  // Keep a very lightweight subtle red silk sheen over the 3D scenes (zero SVG blur filters)
+  if (!document.getElementById("emeraldSilkBg")) {
+    const silk = document.createElement("div");
+    silk.id = "emeraldSilkBg";
+    silk.className = "emerald-silk-bg";
+    silk.setAttribute("aria-hidden", "true");
+    silk.innerHTML = `
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="85%">
+            <stop offset="0%" stop-color="#ff8599" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#d9213e" stop-opacity="0.34"/>
+            <stop offset="52%" stop-color="#ffe5ea" stop-opacity="0.48"/>
+            <stop offset="72%" stop-color="#8f0f24" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#2b040a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M-120,690 C220,520 420,860 820,610 C1120,420 1280,540 1560,310" fill="none" stroke="url(#ribbonMain)" stroke-width="24" opacity="0.1"/>
+        <path d="M-120,690 C220,520 420,860 820,610 C1120,420 1280,540 1560,310" fill="none" stroke="url(#ribbonMain)" stroke-width="2" opacity="0.42"/>
+      </svg>
+    `;
+    document.body.prepend(silk);
+  }
+
   const progressBar = document.getElementById("scrollProgress");
   const header = document.querySelector(".site-header");
   const topBtn = document.getElementById("backToTopBtn");
   const parallaxWrap = document.getElementById("heroParallaxWrap");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Scroll progress bar + header shadow + back-to-top visibility + subtle hero parallax
+  let mouseTiltX = 0;
+  let mouseTiltY = 0;
+  let lastProgress = 0;
+
+  const getViewSceneOffset = () => {
+    const hash = window.location.hash || "#home";
+    if (hash.startsWith("#contact")) return 0.82;
+    if (hash.startsWith("#about")) return 0.91;
+    if (hash.startsWith("#collections") || hash.startsWith("#category")) return 0.45;
+    if (hash.startsWith("#industry")) return 0.18;
+    return 0;
+  };
+
+  const preloadNearbyScenes = (activeIndex) => {
+    const start = Math.max(0, activeIndex - 1);
+    const end = Math.min(bg3dImgs.length - 1, activeIndex + 2);
+    for (let i = start; i <= end; i++) {
+      const img = bg3dImgs[i];
+      if (img && img.loading === "lazy") {
+        img.loading = "eager";
+      }
+    }
+  };
+
+  const applyBg3D = (scrollPct) => {
+    if (!bg3dNodes.length) return;
+    const count = bg3dNodes.length;
+    const offset = getViewSceneOffset();
+    const mapped = Math.min(1, Math.max(0, scrollPct * (1 - offset * 0.5) + offset));
+    const exact = mapped * (count - 1);
+    const isDesktop = window.innerWidth > 640;
+
+    preloadNearbyScenes(Math.round(exact));
+
+    for (let i = 0; i < count; i++) {
+      const dist = i - exact;
+      const absDist = Math.abs(dist);
+      // Crisp cinematic cross-fade so each of the 12 ceramic scenes stands out clearly on scroll
+      const opacity = absDist >= 0.9 ? 0 : Math.max(0, 1 - absDist / 0.9);
+      const node = bg3dNodes[i];
+      if (opacity <= 0.005) {
+        if (node.style.opacity !== "0") {
+          node.style.opacity = "0";
+          node.style.visibility = "hidden";
+        }
+        continue;
+      }
+      node.style.visibility = "visible";
+      node.style.opacity = opacity.toFixed(3);
+      if (!reducedMotion) {
+        // 3D depth zoom & subtle architectural tilt on desktop; gentle framing-safe parallax on mobile phones
+        const scale = isDesktop ? 1.04 + absDist * 0.1 + 0.03 : 1.01 + absDist * 0.02;
+        const ty = dist * (isDesktop ? 36 : 10);
+        const rx = isDesktop ? Math.max(-4, Math.min(4, dist * 3.4 + mouseTiltY)) : 0;
+        const ry = isDesktop ? mouseTiltX : 0;
+        node.style.transform = isDesktop
+          ? `translate3d(${(ry * -3.2).toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
+          : `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      } else {
+        node.style.transform = "none";
+      }
+    }
+  };
+
+  // Scroll progress bar + header shadow + back-to-top + subtle hero parallax + 3D background crossfade
   let scrollTicking = false;
   const onScroll = () => {
     if (scrollTicking) return;
@@ -999,18 +1130,44 @@ function initLuxuryEffects() {
     requestAnimationFrame(() => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-      if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
+      const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      lastProgress = pct;
+      if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(2)}%`;
       if (header) header.classList.toggle("is-scrolled", scrollTop > 24);
       if (topBtn) topBtn.classList.toggle("is-visible", scrollTop > 420);
-      if (parallaxWrap && !reducedMotion && scrollTop < 1100) {
+      if (parallaxWrap && !reducedMotion && scrollTop < 1100 && window.innerWidth > 640) {
         parallaxWrap.style.setProperty("--hero-parallax", `${(scrollTop * 0.2).toFixed(1)}px`);
+      } else if (parallaxWrap && window.innerWidth <= 640) {
+        parallaxWrap.style.setProperty("--hero-parallax", "0px");
       }
+      applyBg3D(pct);
       scrollTicking = false;
     });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("hashchange", () => requestAnimationFrame(() => applyBg3D(lastProgress)));
   onScroll();
+
+  // Subtle 3D mouse depth shift on desktop (lightweight, zero layout cost)
+  if (finePointer && !reducedMotion) {
+    let mouseRaf = false;
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        if (mouseRaf) return;
+        mouseRaf = true;
+        requestAnimationFrame(() => {
+          const nx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+          const ny = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+          mouseTiltX = nx * 2.8;
+          mouseTiltY = -ny * 2.2;
+          applyBg3D(lastProgress);
+          mouseRaf = false;
+        });
+      },
+      { passive: true }
+    );
+  }
 
   topBtn?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1130,21 +1287,159 @@ function initLuxuryEffects() {
     });
   }
 
-  // Luxury expanding gold ripple on button clicks
+  // Luxury crystalline glass shatter effect on clicking any option
   if (!reducedMotion) {
+    let shatterLayer = document.getElementById("glassShatterLayer");
+    if (!shatterLayer) {
+      shatterLayer = document.createElement("div");
+      shatterLayer.id = "glassShatterLayer";
+      shatterLayer.className = "glass-shatter-layer";
+      shatterLayer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(shatterLayer);
+    }
+
+    const SHARD_CLIPS = [
+      "polygon(50% 0%, 100% 70%, 12% 100%)",
+      "polygon(0% 18%, 92% 0%, 100% 88%, 22% 100%)",
+      "polygon(50% 0%, 96% 42%, 56% 100%, 4% 48%)",
+      "polygon(12% 0%, 100% 24%, 64% 100%, 0% 76%)",
+      "polygon(0% 0%, 100% 38%, 34% 100%)",
+      "polygon(30% 0%, 100% 14%, 84% 100%, 0% 62%)",
+    ];
+
+    const SHARD_GRADIENTS = [
+      "linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(235,58,86,0.58) 48%, rgba(44,6,12,0.5) 100%)",
+      "linear-gradient(145deg, rgba(255,235,240,0.88) 0%, rgba(196,26,52,0.56) 52%, rgba(20,4,7,0.44) 100%)",
+      "linear-gradient(125deg, rgba(255,250,248,0.94) 0%, rgba(226,184,122,0.58) 46%, rgba(255,255,255,0.2) 100%)",
+      "linear-gradient(160deg, rgba(255,255,255,0.86) 0%, rgba(255,154,172,0.46) 55%, rgba(132,16,36,0.42) 100%)",
+    ];
+
+    const OPTION_SELECTOR = [
+      "button",
+      "a",
+      ".nav-link",
+      ".filter-tab",
+      ".mobile-nav-link",
+      ".mobile-cat-link",
+      ".category-card",
+      ".product-card",
+      ".gallery-card",
+      ".hero-chip",
+      ".btn",
+      ".footer-links a",
+      ".footer-links button",
+      ".breadcrumbs a",
+      ".back-to-top",
+      ".modal-close",
+      ".modal-nav-btn",
+      ".mobile-menu-btn",
+      ".mobile-nav-close",
+    ].join(", ");
+
+    const triggerGlassShatter = (x, y, targetEl) => {
+      const burst = document.createElement("div");
+      burst.className = "glass-shatter-burst";
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+
+      // Crisp crystalline impact flash
+      const flash = document.createElement("span");
+      flash.className = "shatter-flash";
+      burst.appendChild(flash);
+
+      // Radial hairline glass-crack SVG
+      const svgNS = "http://www.w3.org/2000/svg";
+      const crack = document.createElementNS(svgNS, "svg");
+      crack.setAttribute("viewBox", "0 0 100 100");
+      crack.setAttribute("class", "shatter-crack");
+      const crackCount = 7;
+      for (let i = 0; i < crackCount; i++) {
+        const angle = (Math.PI * 2 * i) / crackCount + (Math.random() - 0.5) * 0.45;
+        const midR = 14 + Math.random() * 14;
+        const midA = angle + (Math.random() - 0.5) * 0.35;
+        const endR = 34 + Math.random() * 16;
+        const mx = 50 + Math.cos(midA) * midR;
+        const my = 50 + Math.sin(midA) * midR;
+        const ex = 50 + Math.cos(angle) * endR;
+        const ey = 50 + Math.sin(angle) * endR;
+        const line = document.createElementNS(svgNS, "path");
+        line.setAttribute("d", `M50 50 L${mx.toFixed(1)} ${my.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`);
+        line.setAttribute("stroke", i % 2 === 0 ? "rgba(255,252,240,0.9)" : "rgba(241,215,154,0.82)");
+        line.setAttribute("stroke-width", i % 3 === 0 ? "1.35" : "0.85");
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke-linecap", "round");
+        crack.appendChild(line);
+      }
+      burst.appendChild(crack);
+
+      // Polygonal crystalline shards flying outward with 3D spin
+      const shardCount = window.innerWidth <= 640 ? 11 : 15;
+      for (let i = 0; i < shardCount; i++) {
+        const shard = document.createElement("span");
+        shard.className = "shatter-shard";
+        const angle = (Math.PI * 2 * i) / shardCount + (Math.random() - 0.5) * 0.42;
+        const dist = (window.innerWidth <= 640 ? 48 : 66) + Math.random() * 68;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist + 24 + Math.random() * 26;
+        const w = 8 + Math.random() * 14;
+        const h = 8 + Math.random() * 14;
+        const dur = 480 + Math.random() * 280;
+        const deg = (Math.random() > 0.5 ? 1 : -1) * (160 + Math.random() * 260);
+        const clip = SHARD_CLIPS[i % SHARD_CLIPS.length];
+        const bg = SHARD_GRADIENTS[Math.floor(Math.random() * SHARD_GRADIENTS.length)];
+
+        shard.style.setProperty("--s-w", `${w.toFixed(1)}px`);
+        shard.style.setProperty("--s-h", `${h.toFixed(1)}px`);
+        shard.style.setProperty("--s-tx", `${tx.toFixed(1)}px`);
+        shard.style.setProperty("--s-ty", `${ty.toFixed(1)}px`);
+        shard.style.setProperty("--s-rot0", `${(Math.random() * 360).toFixed(0)}deg`);
+        shard.style.setProperty("--s-deg", `${deg.toFixed(0)}deg`);
+        shard.style.setProperty("--s-ax", (Math.random() - 0.5).toFixed(2));
+        shard.style.setProperty("--s-ay", (Math.random() - 0.5).toFixed(2));
+        shard.style.setProperty("--s-az", (Math.random() * 0.9 + 0.1).toFixed(2));
+        shard.style.setProperty("--s-sc", (0.18 + Math.random() * 0.25).toFixed(2));
+        shard.style.setProperty("--s-dur", `${dur.toFixed(0)}ms`);
+        shard.style.setProperty("--s-clip", clip);
+        shard.style.setProperty("--s-bg", bg);
+        burst.appendChild(shard);
+      }
+
+      shatterLayer.appendChild(burst);
+      setTimeout(() => burst.remove(), 820);
+
+      // Brief tactile crystal-impact flare on the clicked option
+      if (targetEl && !targetEl.classList.contains("is-glass-hit")) {
+        targetEl.classList.add("is-glass-hit");
+        setTimeout(() => targetEl.classList.remove("is-glass-hit"), 340);
+      }
+    };
+
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest(".btn");
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const ripple = document.createElement("span");
-      ripple.className = "btn-ripple";
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
-      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
-      btn.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      const target = e.target.closest?.(OPTION_SELECTOR);
+      if (!target) return;
+      let x = e.clientX;
+      let y = e.clientY;
+      if (x === 0 && y === 0) {
+        const rect = target.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+      triggerGlassShatter(x, y, target);
+
+      // Keep subtle expanding gold ripple inside pill buttons
+      const btn = e.target.closest?.(".btn");
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+        ripple.className = "btn-ripple";
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${x - rect.left - size / 2}px`;
+        ripple.style.top = `${y - rect.top - size / 2}px`;
+        btn.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      }
     });
   }
 
