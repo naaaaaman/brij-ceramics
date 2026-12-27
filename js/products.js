@@ -1885,8 +1885,8 @@ export const BRIJ_PRODUCTS = [
     "finish": "Obsidian Gloss",
     "material": "Porcelain",
     "dimensions": "8.5 × 9.2 cm · 280 ml",
-    "description": "Inspired by hollyhock-shaped cup with a refined obsidian gloss glaze, kiln-hardened for boutique hospitality, dealers, and wholesale supply.",
-    "imageUrl": "https://openaccess-cdn.clevelandart.org/1969.85/1969.85_web.jpg"
+    "description": "Sleek obsidian-black glazed porcelain demitasse cup with curved handle, delicate champagne gold rim, and matching saucer, kiln-hardened for boutique hospitality, dealers, and wholesale supply.",
+    "imageUrl": "/src/assets/images/cup_deccan_demitasse_ii_1798343001566.jpg"
   },
   {
     "id": "bc-cm-027",
