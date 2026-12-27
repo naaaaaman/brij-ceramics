@@ -4,41 +4,41 @@
    ========================================================================== */
 
 :root {
-  /* Pure Royal Dark Green Luxury Palette */
-  --obsidian: #071A13;
-  --obsidian-elev: #0C261C;
-  --charcoal: #0E2B20;
-  --charcoal-soft: #123528;
-  --dark-cream: #153D2E;
-  --dark-cream-deep: #092017;
-  --bronze-hairline: rgba(216, 180, 108, 0.28);
-  --gold-hairline: rgba(220, 186, 114, 0.38);
-  --gold-hairline-strong: rgba(238, 206, 138, 0.65);
+  /* Luxury Obsidian Black & Royal Crimson Red Palette */
+  --obsidian: #070304;
+  --obsidian-elev: #140609;
+  --charcoal: #17070A;
+  --charcoal-soft: #210A0E;
+  --dark-cream: #2B0D13;
+  --dark-cream-deep: #0B0406;
+  --bronze-hairline: rgba(224, 92, 112, 0.28);
+  --gold-hairline: rgba(232, 198, 134, 0.34);
+  --gold-hairline-strong: rgba(242, 212, 154, 0.62);
 
-  /* Burnished Champagne Gold */
+  /* Burnished Champagne Gold Typography Accents on Red & Black */
   --gold: #D8B468;
-  --gold-bright: #F1D79A;
-  --gold-deep: #AA843F;
-  --gold-gradient: linear-gradient(125deg, #BA944B 0%, #F1D79A 48%, #CAA255 100%);
+  --gold-bright: #F3D99F;
+  --gold-deep: #A67E38;
+  --gold-gradient: linear-gradient(125deg, #B81933 0%, #E02C48 48%, #8E1025 100%);
 
-  /* Royal Emerald Tonal Accents */
-  --oxblood: #0E3426;
-  --oxblood-bright: #184C39;
-  --oxblood-deep: #082017;
-  --emerald: #0B281D;
-  --emerald-bright: #164635;
-  --emerald-deep: #061811;
+  /* Royal Crimson & Velvet Black Accents */
+  --oxblood: #520A16;
+  --oxblood-bright: #9E182D;
+  --oxblood-deep: #1E0408;
+  --emerald: #3D0811;
+  --emerald-bright: #7A1022;
+  --emerald-deep: #0B0305;
 
-  /* Typography Ink (Crisp high contrast on Royal Dark Green) */
-  --ivory: #F6EFE2;
-  --ivory-soft: #E1D6C2;
-  --ivory-muted: #C2B69F;
-  --ivory-subtle: #A3967E;
+  /* Typography Ink (Crisp high contrast on Red & Black) */
+  --ivory: #FAF4F0;
+  --ivory-soft: #E8DCD6;
+  --ivory-muted: #C8B8B2;
+  --ivory-subtle: #A8948E;
 
   /* Warm Framed Art Mat (blends seamlessly with studio ceramic photography) */
-  --mat-bg: #EFE9DD;
-  --mat-bg-deep: #DFD6C5;
-  --mat-border: rgba(212, 174, 99, 0.42);
+  --mat-bg: #F3EEE8;
+  --mat-bg-deep: #E4DDD4;
+  --mat-border: rgba(228, 190, 126, 0.38);
 
   /* Display & Body Font Pairing (2-family rule) */
   --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
@@ -53,9 +53,9 @@
   --radius-inner: 14px;
   --radius-pill: 999px;
   --ease-royal: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-luxury: 0 26px 58px -24px rgba(0, 0, 0, 0.85);
-  --shadow-gold-glow: 0 0 0 1px rgba(238, 210, 145, 0.32), 0 22px 48px -20px rgba(0, 0, 0, 0.9);
-  --shadow-modal: 0 40px 100px -24px rgba(0, 0, 0, 0.92);
+  --shadow-luxury: 0 26px 58px -24px rgba(0, 0, 0, 0.9);
+  --shadow-gold-glow: 0 0 0 1px rgba(235, 92, 114, 0.36), 0 22px 48px -20px rgba(0, 0, 0, 0.92);
+  --shadow-modal: 0 40px 100px -24px rgba(0, 0, 0, 0.95);
 }
 
 /* Reset & Base */
@@ -80,7 +80,7 @@ body {
     radial-gradient(ellipse 75% 48% at 14% 8%, rgba(22, 70, 53, 0.55) 0%, transparent 66%),
     radial-gradient(ellipse 70% 50% at 88% 32%, rgba(18, 58, 43, 0.65) 0%, transparent 68%),
     linear-gradient(160deg, #071A13 0%, #0D2B20 40%, #103527 72%, #081F16 100%);
-  background-attachment: fixed;
+  background-attachment: scroll;
   color: var(--ivory);
   line-height: 1.68;
   overflow-x: hidden;
@@ -2632,10 +2632,9 @@ h1, h2, h3, h4, .font-display {
 /* 8. Scroll-Triggered Staggered Reveal Choreography */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 620ms var(--ease-royal), transform 620ms var(--ease-royal);
+  transform: translateY(14px);
+  transition: opacity 320ms var(--ease-royal), transform 320ms var(--ease-royal);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal.is-visible {
@@ -2939,7 +2938,6 @@ h1, h2, h3, h4, .font-display {
   .split-media,
   .contact-info-card {
     transform-style: preserve-3d;
-    will-change: transform;
   }
 
   .product-card.is-tilting,
@@ -3220,7 +3218,1748 @@ h1, h2, h3, h4, .font-display {
   mix-blend-mode: screen;
 }
 
-/* Reduced Motion Accessibility */
+/* ==========================================================================
+   27. GLOBAL ROYAL EMERALD GLASSMORPHISM — Frosted Crystal Across Whole Site
+   (Preserves Royal Dark Green & Burnished Champagne Gold Palette)
+   ========================================================================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 36% at 12% 18%, rgba(168, 22, 46, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 34% at 86% 24%, rgba(224, 42, 72, 0.16) 0%, transparent 68%),
+    radial-gradient(ellipse 50% 40% at 72% 78%, rgba(124, 14, 34, 0.26) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 30% at 22% 84%, rgba(232, 184, 118, 0.08) 0%, transparent 70%);
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Softly translucent section bands so emerald & gold ambient light refracts through every glass surface */
+.band--cream {
+  background:
+    radial-gradient(ellipse 68% 58% at 88% 12%, rgba(36, 114, 84, 0.3) 0%, transparent 68%),
+    linear-gradient(145deg, rgba(11, 37, 27, 0.42) 0%, rgba(16, 51, 37, 0.34) 52%, rgba(8, 30, 22, 0.46) 100%);
+}
+
+.band--soft {
+  background:
+    radial-gradient(ellipse 62% 52% at 15% 22%, rgba(30, 98, 72, 0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 42% at 84% 76%, rgba(241, 215, 154, 0.08) 0%, transparent 68%),
+    linear-gradient(135deg, rgba(15, 50, 37, 0.38) 0%, rgba(13, 43, 32, 0.32) 48%, rgba(9, 33, 24, 0.44) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.band--dark {
+  background:
+    radial-gradient(ellipse 58% 58% at 82% 72%, rgba(28, 92, 68, 0.34) 0%, transparent 68%),
+    linear-gradient(155deg, rgba(6, 24, 17, 0.48) 0%, rgba(11, 38, 28, 0.38) 56%, rgba(14, 48, 35, 0.44) 100%);
+}
+
+.band--charcoal {
+  background:
+    radial-gradient(ellipse 55% 50% at 20% 25%, rgba(241, 215, 154, 0.08) 0%, transparent 68%),
+    linear-gradient(145deg, rgba(10, 35, 25, 0.42) 0%, rgba(17, 53, 39, 0.36) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.band--green {
+  background:
+    radial-gradient(ellipse 55% 80% at 88% 50%, rgba(241, 215, 154, 0.16) 0%, transparent 70%),
+    linear-gradient(135deg, rgba(7, 28, 20, 0.46) 0%, rgba(18, 61, 45, 0.38) 52%, rgba(11, 40, 29, 0.48) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.band--royal-red {
+  background: linear-gradient(135deg, rgba(8, 30, 22, 0.48) 0%, rgba(19, 60, 44, 0.38) 100%);
+}
+
+/* Frosted crystal header, drawer, marquee & footer */
+.site-header {
+  background: linear-gradient(
+    115deg,
+    rgba(9, 32, 24, 0.68) 0%,
+    rgba(16, 54, 40, 0.56) 50%,
+    rgba(8, 28, 20, 0.7) 100%
+  );
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border-bottom: 1px solid rgba(241, 215, 154, 0.34);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 246, 220, 0.12),
+    0 12px 34px -18px rgba(0, 0, 0, 0.75);
+}
+
+.mobile-nav-panel {
+  background: linear-gradient(
+    165deg,
+    rgba(10, 38, 27, 0.78) 0%,
+    rgba(16, 52, 38, 0.68) 54%,
+    rgba(7, 24, 18, 0.84) 100%
+  );
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border-left: 1px solid rgba(241, 215, 154, 0.38);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 248, 224, 0.18),
+    -24px 0 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+.royal-marquee {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 29, 21, 0.6) 0%,
+    rgba(18, 60, 44, 0.52) 50%,
+    rgba(8, 29, 21, 0.6) 100%
+  );
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-top: 1px solid rgba(241, 215, 154, 0.22);
+  border-bottom: 1px solid rgba(241, 215, 154, 0.32);
+}
+
+.site-footer {
+  background: linear-gradient(
+    170deg,
+    rgba(7, 26, 19, 0.72) 0%,
+    rgba(12, 42, 31, 0.62) 55%,
+    rgba(5, 19, 14, 0.8) 100%
+  );
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border-top: 1px solid rgba(241, 215, 154, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 220, 0.16);
+}
+
+/* Frosted crystal cards, showcases, banners & contact containers */
+.product-card,
+.category-card,
+.gallery-card,
+.pillar-card,
+.contact-info-card,
+.contact-form-card,
+.exterior-frame,
+.map-frame {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 68, 51, 0.42) 0%,
+    rgba(10, 34, 25, 0.36) 52%,
+    rgba(16, 52, 38, 0.46) 100%
+  );
+  backdrop-filter: blur(18px) saturate(148%);
+  -webkit-backdrop-filter: blur(18px) saturate(148%);
+  border: 1px solid rgba(241, 215, 154, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.26),
+    inset 1px 0 0 rgba(255, 248, 224, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.36),
+    0 20px 44px -20px rgba(0, 0, 0, 0.78);
+}
+
+.product-card:hover,
+.category-card:hover,
+.gallery-card:hover,
+.pillar-card:hover,
+.contact-info-card:hover,
+.contact-form-card:hover,
+.exterior-frame:hover,
+.map-frame:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 84, 62, 0.5) 0%,
+    rgba(13, 44, 32, 0.42) 52%,
+    rgba(22, 68, 50, 0.52) 100%
+  );
+  border-color: rgba(241, 215, 154, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.38),
+    inset 1px 0 0 rgba(255, 248, 224, 0.14),
+    0 24px 52px -18px rgba(0, 0, 0, 0.85),
+    0 0 28px -12px rgba(241, 215, 154, 0.24);
+}
+
+.metrics-strip {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 58, 43, 0.44) 0%,
+    rgba(9, 32, 23, 0.4) 100%
+  );
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(241, 215, 154, 0.3);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.22),
+    0 18px 40px -20px rgba(0, 0, 0, 0.72);
+}
+
+/* Frosted glass hero chips */
+.hero-chip {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 52, 38, 0.5) 0%,
+    rgba(8, 28, 20, 0.56) 100%
+  );
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(241, 215, 154, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 230, 0.3),
+    0 16px 36px -14px rgba(0, 0, 0, 0.72);
+}
+
+.hero-chip:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(24, 72, 54, 0.62) 0%,
+    rgba(12, 40, 29, 0.66) 100%
+  );
+  border-color: rgba(241, 215, 154, 0.72);
+}
+
+/* Frosted glass ovals, tabs, buttons & form controls */
+.nav-link,
+.filter-tab,
+.mobile-nav-link,
+.mobile-cat-link,
+.footer-links a,
+.footer-links button,
+.view-product-btn,
+.category-card-link,
+.breadcrumbs a {
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.22),
+    0 6px 18px -10px rgba(0, 0, 0, 0.55);
+}
+
+.nav-link:not(.is-active),
+.filter-tab:not(.is-active) {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 62, 46, 0.42) 0%,
+    rgba(9, 32, 23, 0.38) 100%
+  );
+  border-color: rgba(241, 215, 154, 0.32);
+}
+
+.btn--primary {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 92, 68, 0.68) 0%,
+    rgba(12, 44, 32, 0.62) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-color: rgba(241, 215, 154, 0.48);
+}
+
+.btn--outline-light,
+.btn--outline-dark {
+  background: linear-gradient(
+    135deg,
+    rgba(241, 215, 154, 0.14) 0%,
+    rgba(14, 46, 34, 0.34) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-color: rgba(241, 215, 154, 0.52);
+}
+
+.btn--green {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 86, 63, 0.66) 0%,
+    rgba(10, 40, 29, 0.64) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.search-box input,
+.form-input,
+.form-select,
+.form-textarea {
+  background: linear-gradient(
+    145deg,
+    rgba(12, 40, 29, 0.52) 0%,
+    rgba(7, 26, 19, 0.58) 100%
+  );
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-color: rgba(241, 215, 154, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.14);
+}
+
+.search-box input:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  background: rgba(14, 48, 35, 0.66);
+  border-color: var(--gold-bright);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.24),
+    0 0 0 3px rgba(241, 215, 154, 0.14);
+}
+
+/* Frosted crystal modals */
+.modal-backdrop {
+  background: rgba(4, 15, 11, 0.68);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+
+.modal-dialog {
+  background: linear-gradient(
+    150deg,
+    rgba(16, 54, 40, 0.78) 0%,
+    rgba(8, 28, 21, 0.84) 100%
+  );
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(241, 215, 154, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.3),
+    0 40px 100px -20px rgba(0, 0, 0, 0.92);
+}
+
+.modal-close,
+.modal-nav-btn,
+.back-to-top {
+  background: linear-gradient(
+    135deg,
+    rgba(20, 62, 46, 0.62) 0%,
+    rgba(8, 30, 22, 0.68) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(241, 215, 154, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.28);
+}
+
+/* ==========================================================================
+   28. MOBILE & TABLET HERO FIX — Compact Typography + Clear Uncropped Photo
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-bg-img {
+    object-position: 60% 72%;
+    filter: saturate(1.1) contrast(1.05) brightness(1.06);
+  }
+  .hero-bg-overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6, 20, 14, 0.56) 0%,
+        rgba(8, 26, 19, 0.42) 48%,
+        rgba(7, 22, 16, 0.84) 100%
+      );
+  }
+  .hero-content {
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border-radius: var(--radius-md);
+    background: linear-gradient(
+      145deg,
+      rgba(10, 36, 26, 0.58) 0%,
+      rgba(7, 24, 18, 0.68) 100%
+    );
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(241, 215, 154, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 224, 0.24),
+      0 20px 44px -18px rgba(0, 0, 0, 0.8);
+  }
+  .hero-title {
+    font-size: clamp(1.85rem, 4.8vw, 2.7rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 0%, rgba(140, 18, 38, 0.36) 0%, transparent 72%),
+      linear-gradient(180deg, #070304 0%, #140508 58%, #070304 100%);
+  }
+  /* Frame the 16:9 ceramics photo un-cropped in the upper hero window */
+  .hero-bg-wrap {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    inset: 0 0 auto 0;
+    height: clamp(238px, 60vw, 305px);
+    transform: none !important;
+  }
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 76%;
+    transform: none;
+    filter: saturate(1.14) contrast(1.06) brightness(1.1);
+  }
+  .hero-bg-overlay {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    inset: 0 0 auto 0;
+    height: clamp(238px, 60vw, 305px);
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6, 20, 14, 0.22) 0%,
+        rgba(6, 20, 14, 0.04) 42%,
+        rgba(7, 26, 19, 0.62) 82%,
+        rgba(7, 26, 19, 0.98) 100%
+      );
+  }
+  .hero-grid {
+    padding-top: clamp(190px, 47vw, 238px);
+    padding-bottom: 1.75rem;
+    gap: 0.85rem;
+    min-height: auto;
+  }
+  .hero-content {
+    padding: 1.05rem 1.02rem 0.98rem;
+    border-radius: 22px;
+    background: linear-gradient(
+      155deg,
+      rgba(12, 42, 31, 0.66) 0%,
+      rgba(7, 24, 18, 0.78) 100%
+    );
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid rgba(241, 215, 154, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 232, 0.32),
+      0 18px 42px -14px rgba(0, 0, 0, 0.85);
+  }
+  .hero-kicker {
+    font-size: 0.56rem;
+    letter-spacing: 0.13em;
+    line-height: 1.38;
+    margin-bottom: 0.42rem;
+  }
+  .hero-title {
+    font-size: clamp(1.32rem, 5.8vw, 1.66rem);
+    line-height: 1.16;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.52rem;
+  }
+  .hero-subtitle {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-bottom: 0.95rem;
+  }
+  .hero-actions {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-actions .btn {
+    min-height: 37px;
+    padding: 0.48rem 0.92rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    white-space: normal;
+    line-height: 1.25;
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 128px;
+  }
+  .hero-actions .btn svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+  .hero-meta-strip {
+    margin-top: 0.95rem;
+    padding-top: 0.78rem;
+    gap: 0.5rem;
+  }
+  .hero-stat-num {
+    font-size: 1.16rem;
+  }
+  .hero-stat-label {
+    font-size: 0.6rem;
+    line-height: 1.24;
+    margin-top: 0.18rem;
+  }
+  .hero-visual {
+    gap: 0.5rem;
+  }
+  .hero-chip {
+    padding: 0.42rem 0.72rem 0.42rem 0.42rem;
+    gap: 0.62rem;
+    border-radius: 18px;
+  }
+  .hero-chip-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .hero-frame-label {
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+  }
+  .hero-frame-title {
+    font-size: 0.78rem;
+  }
+  .hero-frame-sub {
+    font-size: 0.63rem;
+  }
+  .hero-scroll-cue {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   29. GLASS SHATTER CLICK EFFECT — Crystalline Burst on Every Option Click
+   ========================================================================== */
+.glass-shatter-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.glass-shatter-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.shatter-flash {
+  position: absolute;
+  left: -34px;
+  top: -34px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 253, 245, 0.92) 0%,
+    rgba(241, 215, 154, 0.56) 28%,
+    rgba(180, 238, 212, 0.28) 54%,
+    transparent 74%
+  );
+  transform: scale(0.15);
+  animation: shatterFlashPop 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shatter-crack {
+  position: absolute;
+  left: -58px;
+  top: -58px;
+  width: 116px;
+  height: 116px;
+  transform: scale(0.2);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 250, 235, 0.75));
+  animation: shatterCrackSnap 440ms cubic-bezier(0.12, 0.92, 0.24, 1) forwards;
+}
+
+.shatter-shard {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--s-w, 16px);
+  height: var(--s-h, 14px);
+  margin-left: calc(var(--s-w, 16px) / -2);
+  margin-top: calc(var(--s-h, 14px) / -2);
+  clip-path: var(--s-clip, polygon(50% 0%, 100% 62%, 18% 100%));
+  background: var(--s-bg, linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(241, 215, 154, 0.58) 52%, rgba(44, 128, 96, 0.42) 100%));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
+    0 2px 10px rgba(241, 215, 154, 0.42);
+  transform: translate3d(0, 0, 0) scale(0.9) rotate(var(--s-rot0, 0deg));
+  will-change: transform, opacity;
+  animation: shatterShardFly var(--s-dur, 640ms) cubic-bezier(0.12, 0.82, 0.26, 1) forwards;
+}
+
+/* Tactile glass tap flare on the clicked option itself */
+.is-glass-hit {
+  animation: glassHitPulse 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shatterFlashPop {
+  0% {
+    opacity: 1;
+    transform: scale(0.12);
+  }
+  40% {
+    opacity: 0.9;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes shatterCrackSnap {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.28) rotate(0deg);
+  }
+  28% {
+    opacity: 0.95;
+    transform: scale(0.96) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38) rotate(7deg);
+  }
+}
+
+@keyframes shatterShardFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.95) rotate3d(var(--s-ax, 1), var(--s-ay, 1), var(--s-az, 0.6), 0deg);
+  }
+  65% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(var(--s-tx, 60px), var(--s-ty, 60px), 0)
+      scale(var(--s-sc, 0.35))
+      rotate3d(var(--s-ax, 1), var(--s-ay, 1), var(--s-az, 0.6), var(--s-deg, 280deg));
+  }
+}
+
+@keyframes glassHitPulse {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  32% {
+    transform: scale(0.965);
+    filter: brightness(1.24);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* ==========================================================================
+   30. LUXURY RED & BLACK CRYSTAL GLASS EDITION
+   Obsidian Black + Royal Velvet Crimson · Smoked Crystal Glass · Zero Edge Shards
+   ========================================================================== */
+
+/* Deep obsidian-black + velvet-crimson base canvas behind the SVG silk ribbons */
+html,
+body {
+  background-color: #070304;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(128, 16, 36, 0.42) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 55% at 88% 35%, rgba(154, 18, 40, 0.34) 0%, transparent 68%),
+    linear-gradient(160deg, #050203 0%, #140508 42%, #1d070c 72%, #050203 100%);
+}
+
+/* Remove floating static glass shard pieces from screen if present */
+.crystal-edge-shards {
+  display: none !important;
+}
+
+/* Full-viewport luminous liquid-crimson silk light waves (SVG layer) */
+.emerald-silk-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.95;
+}
+
+.emerald-silk-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.emerald-silk-wave-a {
+  transform-origin: center;
+  animation: silkDriftA 18s ease-in-out infinite alternate;
+}
+
+.emerald-silk-wave-b {
+  transform-origin: center;
+  animation: silkDriftB 22s ease-in-out infinite alternate;
+}
+
+@keyframes silkDriftA {
+  0% { transform: translate3d(-1.5%, 0%, 0) scale(1.02); }
+  100% { transform: translate3d(2%, -1.5%, 0) scale(1.05); }
+}
+
+@keyframes silkDriftB {
+  0% { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+  100% { transform: translate3d(-2%, -1%, 0) scale(1.01); }
+}
+
+/* Pull Home hero underneath floating glass capsule navbar */
+.hero {
+  margin-top: calc(-1 * (var(--header-h) + 14px));
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 210, 218, 0.24);
+}
+
+.hero-grid {
+  padding-top: calc(var(--header-h) + 14px + clamp(2.5rem, 5vw, 4.25rem));
+}
+
+/* Rich obsidian-black & velvet-crimson glass wash over hero ceramic photo */
+.hero-bg-overlay {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(8, 2, 4, 0.84) 0%,
+      rgba(28, 6, 11, 0.62) 44%,
+      rgba(48, 8, 16, 0.26) 76%,
+      rgba(10, 3, 5, 0.44) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(7, 2, 4, 0.84) 0%,
+      rgba(7, 2, 4, 0.1) 42%,
+      rgba(7, 2, 4, 0.36) 100%
+    );
+}
+
+.hero-title em {
+  background: linear-gradient(125deg, #F3D99F 0%, #FFEBC2 48%, #D8A65C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Floating Rounded-Pill Smoked Obsidian & Crimson Glass Navbar ---- */
+.site-header {
+  position: sticky;
+  top: 12px;
+  z-index: 100;
+  width: min(calc(100% - 28px), 1300px);
+  height: var(--header-h);
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(66, 14, 24, 0.36) 0%,
+    rgba(12, 4, 6, 0.54) 55%,
+    rgba(48, 10, 18, 0.44) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1.25px solid rgba(255, 224, 230, 0.48);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(255, 190, 204, 0.16),
+    inset 0 0 28px rgba(214, 34, 62, 0.12),
+    0 14px 36px -14px rgba(0, 0, 0, 0.86);
+  transition: background-color 260ms var(--ease-royal), box-shadow 260ms var(--ease-royal), border-color 260ms var(--ease-royal);
+}
+
+.site-header.is-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 8, 15, 0.72) 0%,
+    rgba(8, 2, 4, 0.84) 100%
+  );
+  border-color: rgba(255, 220, 228, 0.62);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(255, 190, 204, 0.18),
+    0 18px 42px -12px rgba(0, 0, 0, 0.92);
+}
+
+.site-header .header-inner {
+  padding-inline: clamp(1rem, 2.5vw, 1.85rem);
+}
+
+/* Crisp crystal nav ovals + glowing crimson-red active pill */
+.nav-link {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 222, 228, 0.34);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(48, 8, 16, 0.28) 100%
+  );
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 190, 204, 0.1);
+  color: rgba(252, 244, 244, 0.94);
+}
+
+.nav-link:not(.is-active):hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(168, 22, 46, 0.42) 100%
+  );
+  border-color: rgba(255, 232, 236, 0.7);
+  color: #ffffff;
+}
+
+.nav-link.is-active,
+.filter-tab.is-active {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 56, 82, 0.86) 0%,
+    rgba(176, 18, 42, 0.9) 54%,
+    rgba(108, 10, 26, 0.96) 100%
+  ) !important;
+  color: #ffffff !important;
+  border: 1.25px solid rgba(255, 232, 236, 0.86) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.38);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.56),
+    inset 0 -3px 8px rgba(48, 4, 12, 0.48),
+    0 8px 24px -6px rgba(224, 34, 64, 0.65) !important;
+}
+
+/* ---- Glossy Velvet Crimson Crystal Glass Buttons ---- */
+.btn--gold,
+.btn--primary,
+.btn--green {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 58, 84, 0.82) 0%,
+    rgba(168, 18, 42, 0.86) 52%,
+    rgba(96, 8, 22, 0.92) 100%
+  );
+  color: #ffffff;
+  border: 1.4px solid rgba(255, 228, 234, 0.84);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.54),
+    inset 0 -4px 10px rgba(48, 4, 12, 0.5),
+    0 10px 28px -8px rgba(214, 30, 60, 0.54),
+    0 12px 24px -14px rgba(0, 0, 0, 0.88);
+}
+
+.btn--gold:hover,
+.btn--primary:hover,
+.btn--green:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(246, 78, 102, 0.9) 0%,
+    rgba(196, 26, 52, 0.92) 52%,
+    rgba(122, 12, 30, 0.96) 100%
+  );
+  border-color: #ffffff;
+  color: #ffffff;
+  filter: none;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.68),
+    inset 0 -4px 10px rgba(48, 4, 12, 0.4),
+    0 14px 34px -6px rgba(235, 52, 82, 0.72),
+    0 16px 28px -12px rgba(0, 0, 0, 0.9);
+}
+
+.btn--outline-light,
+.btn--outline-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(56, 10, 18, 0.34) 55%,
+    rgba(14, 4, 6, 0.46) 100%
+  );
+  color: #fbf2f4;
+  border: 1.25px solid rgba(255, 224, 230, 0.64);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.3),
+    0 10px 26px -12px rgba(0, 0, 0, 0.84);
+}
+
+.btn--outline-light:hover,
+.btn--outline-dark:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(168, 22, 46, 0.44) 100%
+  );
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* ---- Signature Smoked Obsidian-Crimson Cut-Crystal Glass Cards ---- */
+.product-card,
+.category-card,
+.gallery-card,
+.pillar-card,
+.contact-info-card,
+.contact-form-card,
+.exterior-frame,
+.map-frame,
+.metrics-strip,
+.hero-chip {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(92, 16, 30, 0.26) 26%,
+    rgba(12, 4, 6, 0.46) 64%,
+    rgba(220, 74, 98, 0.12) 100%
+  );
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.2px solid rgba(255, 224, 230, 0.42);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    inset 1px 0 1px rgba(255, 232, 236, 0.18),
+    inset 0 -1px 1px rgba(255, 190, 204, 0.12),
+    inset 0 0 28px rgba(204, 34, 62, 0.08),
+    0 20px 48px -20px rgba(0, 0, 0, 0.88);
+}
+
+.product-card:hover,
+.category-card:hover,
+.gallery-card:hover,
+.pillar-card:hover,
+.contact-info-card:hover,
+.contact-form-card:hover,
+.exterior-frame:hover,
+.map-frame:hover,
+.hero-chip:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(136, 20, 40, 0.34) 28%,
+    rgba(16, 4, 8, 0.52) 64%,
+    rgba(235, 76, 102, 0.18) 100%
+  );
+  border-color: rgba(255, 232, 236, 0.78);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.56),
+    inset 1px 0 2px rgba(255, 220, 228, 0.24),
+    inset 0 0 32px rgba(224, 42, 72, 0.16),
+    0 26px 56px -18px rgba(0, 0, 0, 0.92),
+    0 0 26px -8px rgba(224, 42, 72, 0.32);
+}
+
+/* Soft curved glass top reflection across cards */
+.product-card::before,
+.category-card::before,
+.gallery-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 224, 230, 0.04) 28%,
+    transparent 52%
+  );
+  z-index: 2;
+}
+
+/* Translucent red-black section bands so flowing crimson silk waves refract through */
+.band--cream,
+.band--soft,
+.band--dark,
+.band--charcoal,
+.band--green,
+.band--royal-red {
+  border-top: 1px solid rgba(255, 210, 218, 0.18);
+  border-bottom: 1px solid rgba(255, 210, 218, 0.12);
+}
+
+.band--cream {
+  background: linear-gradient(155deg, rgba(10, 3, 5, 0.36) 0%, rgba(42, 8, 15, 0.28) 100%);
+}
+.band--soft {
+  background: linear-gradient(135deg, rgba(46, 9, 17, 0.32) 0%, rgba(8, 2, 4, 0.42) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.band--dark {
+  background: linear-gradient(155deg, rgba(6, 2, 3, 0.44) 0%, rgba(34, 7, 13, 0.34) 100%);
+}
+.band--charcoal {
+  background: linear-gradient(145deg, rgba(12, 3, 6, 0.4) 0%, rgba(52, 10, 18, 0.32) 100%);
+}
+.band--green {
+  background: linear-gradient(135deg, rgba(40, 8, 14, 0.36) 0%, rgba(92, 16, 30, 0.3) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.band--royal-red {
+  background: linear-gradient(135deg, rgba(18, 4, 7, 0.48) 0%, rgba(74, 12, 24, 0.38) 100%);
+}
+
+/* Smoked crystal pills, tabs, inputs, modal & marquee */
+.filter-tab:not(.is-active),
+.view-product-btn,
+.category-card-link,
+.footer-links a,
+.footer-links button,
+.mobile-nav-link,
+.mobile-cat-link,
+.breadcrumbs a {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(48, 8, 16, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 222, 228, 0.38);
+  color: #faf2f4;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 18px -10px rgba(0, 0, 0, 0.72);
+}
+
+.royal-marquee {
+  background: linear-gradient(
+    90deg,
+    rgba(16, 4, 7, 0.42) 0%,
+    rgba(88, 14, 28, 0.34) 50%,
+    rgba(16, 4, 7, 0.42) 100%
+  );
+  border-top: 1px solid rgba(255, 218, 226, 0.28);
+  border-bottom: 1px solid rgba(255, 218, 226, 0.32);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+}
+
+.royal-marquee::before {
+  background: linear-gradient(90deg, rgba(10, 3, 5, 0.92) 0%, transparent 100%);
+}
+
+.royal-marquee::after {
+  background: linear-gradient(-90deg, rgba(10, 3, 5, 0.92) 0%, transparent 100%);
+}
+
+.page-banner {
+  background:
+    radial-gradient(ellipse 68% 58% at 78% 20%, rgba(168, 22, 46, 0.28) 0%, transparent 70%),
+    linear-gradient(135deg, rgba(12, 3, 6, 0.48) 0%, rgba(56, 10, 18, 0.36) 54%, rgba(8, 2, 4, 0.56) 100%);
+  border-bottom: 1px solid rgba(255, 218, 226, 0.26);
+}
+
+.form-select option {
+  background-color: #160509;
+  color: #faf4f0;
+}
+
+.scroll-progress {
+  background: linear-gradient(90deg, #8e1025 0%, #e02c48 52%, #f3d99f 100%);
+}
+
+.btn-ripple {
+  background: radial-gradient(circle, rgba(255, 240, 244, 0.52) 0%, rgba(224, 42, 72, 0.22) 65%, transparent 100%);
+}
+
+.marquee-gem {
+  background: #f04462;
+  box-shadow: 0 0 10px rgba(240, 68, 98, 0.72);
+}
+
+.gold-mote {
+  background: radial-gradient(circle, #fff2f4 0%, #f26c84 48%, rgba(224, 42, 72, 0) 100%);
+}
+
+.search-box input,
+.form-input,
+.form-select,
+.form-textarea {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(28, 6, 11, 0.48) 100%
+  );
+  border: 1.15px solid rgba(255, 220, 228, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 16px rgba(214, 34, 62, 0.06);
+}
+
+.search-box input:focus,
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  background: rgba(42, 8, 16, 0.68);
+  border-color: rgba(255, 218, 226, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 0 0 3px rgba(224, 34, 64, 0.22);
+}
+
+.modal-backdrop {
+  background: rgba(5, 1, 2, 0.74);
+}
+
+.modal-dialog,
+.mobile-nav-panel {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(72, 12, 24, 0.52) 28%,
+    rgba(10, 3, 5, 0.78) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1.3px solid rgba(255, 224, 230, 0.5);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.44),
+    inset 0 0 32px rgba(214, 34, 62, 0.1),
+    0 40px 100px -20px rgba(0, 0, 0, 0.95);
+}
+
+.modal-close,
+.modal-nav-btn,
+.back-to-top {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(72, 12, 24, 0.52) 100%
+  );
+  border: 1.2px solid rgba(255, 224, 230, 0.6);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.44),
+    0 8px 24px -8px rgba(0, 0, 0, 0.8);
+}
+
+.site-footer {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 7, 13, 0.44) 0%,
+    rgba(5, 1, 2, 0.72) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-top: 1px solid rgba(255, 218, 226, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.luxury-cursor-aura {
+  background: radial-gradient(circle, rgba(224, 42, 72, 0.12) 0%, rgba(120, 14, 32, 0.08) 42%, transparent 72%);
+}
+
+/* Override breathing borderAurora to crisp crimson-silver crystal glow */
+@keyframes borderAurora {
+  0% {
+    border-color: rgba(255, 218, 226, 0.36);
+  }
+  100% {
+    border-color: rgba(255, 234, 238, 0.72);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+      0 0 28px -10px rgba(224, 42, 72, 0.34),
+      0 26px 56px -22px rgba(0, 0, 0, 0.92);
+  }
+}
+
+/* Ruby-red & crystal-white glass shatter burst on option clicks */
+.shatter-flash {
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 250, 0.94) 0%,
+    rgba(244, 88, 114, 0.56) 28%,
+    rgba(168, 18, 42, 0.32) 54%,
+    transparent 74%
+  );
+}
+
+.shatter-shard {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(235, 62, 90, 0.38) 44%,
+    rgba(255, 255, 255, 0.18) 70%,
+    rgba(128, 14, 32, 0.56) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1.25px rgba(255, 255, 255, 0.92),
+    0 2px 12px rgba(224, 42, 72, 0.48);
+}
+
+/* ---- Mobile Crystal Glass Tuning (Phones <= 640px) ---- */
+@media (max-width: 640px) {
+  .site-header {
+    top: 10px;
+    width: calc(100% - 20px);
+    height: 54px;
+    margin: 10px auto 0;
+  }
+  .site-header .header-inner {
+    padding-inline: 0.95rem 0.7rem;
+  }
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 230, 0.46);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(72, 12, 24, 0.42) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  /* Pull hero cleanly under the floating pill capsule navbar */
+  .hero {
+    margin-top: -64px;
+    background: transparent;
+  }
+  .hero-bg-wrap {
+    height: clamp(296px, 74vw, 368px);
+  }
+  .hero-bg-overlay {
+    height: clamp(296px, 74vw, 368px);
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(8, 2, 4, 0.5) 0%,
+        rgba(8, 2, 4, 0.06) 36%,
+        rgba(18, 4, 8, 0.56) 78%,
+        rgba(7, 2, 4, 0.94) 100%
+      );
+  }
+  .hero-grid {
+    padding-top: clamp(244px, 59vw, 304px);
+    padding-bottom: 1.5rem;
+  }
+  /* Smoked crimson-obsidian crystal glass hero content panel on phones */
+  .hero-content {
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(86, 14, 28, 0.36) 32%,
+      rgba(10, 3, 5, 0.62) 100%
+    );
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1.25px solid rgba(255, 224, 230, 0.52);
+    box-shadow:
+      inset 0 1.5px 1.5px rgba(255, 255, 255, 0.46),
+      inset 0 -1px 1px rgba(255, 190, 204, 0.14),
+      inset 0 0 26px rgba(214, 34, 62, 0.1),
+      0 20px 44px -16px rgba(0, 0, 0, 0.9);
+  }
+}
+
+/* ==========================================================================
+   31. ULTRA-TRANSPARENT SMOOTH CRYSTAL GLASS (120FPS Scroll Optimization)
+   Eliminates nested blurs & layer thrashing while maximizing crystal see-through
+   ========================================================================== */
+
+/* Lock silk backdrop to its own static GPU layer (zero scroll repaint) */
+.emerald-silk-bg {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: strict;
+}
+
+.emerald-silk-wave-a,
+.emerald-silk-wave-b {
+  animation: none !important;
+}
+
+/* Remove expensive blend-mode cursor aura repaint overhead */
+.luxury-cursor-aura {
+  mix-blend-mode: normal;
+  opacity: 0.7;
+}
+
+/* Eliminate stacked blurs on full-width section bands — let silk waves shine straight through */
+.band--cream,
+.band--soft,
+.band--dark,
+.band--charcoal,
+.band--green,
+.band--royal-red {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.band--cream {
+  background: linear-gradient(155deg, rgba(10, 2, 5, 0.14) 0%, rgba(42, 8, 15, 0.1) 100%) !important;
+}
+.band--soft {
+  background: linear-gradient(135deg, rgba(46, 9, 17, 0.16) 0%, rgba(8, 2, 4, 0.2) 100%) !important;
+}
+.band--dark {
+  background: linear-gradient(155deg, rgba(6, 2, 3, 0.2) 0%, rgba(34, 7, 13, 0.14) 100%) !important;
+}
+.band--charcoal {
+  background: linear-gradient(145deg, rgba(12, 3, 6, 0.18) 0%, rgba(52, 10, 18, 0.14) 100%) !important;
+}
+.band--green {
+  background: linear-gradient(135deg, rgba(40, 8, 14, 0.18) 0%, rgba(92, 16, 30, 0.16) 100%) !important;
+}
+.band--royal-red {
+  background: linear-gradient(135deg, rgba(18, 4, 7, 0.22) 0%, rgba(74, 12, 24, 0.18) 100%) !important;
+}
+
+.page-banner {
+  background:
+    radial-gradient(ellipse 68% 58% at 78% 20%, rgba(168, 22, 46, 0.22) 0%, transparent 70%),
+    linear-gradient(135deg, rgba(12, 3, 6, 0.26) 0%, rgba(56, 10, 18, 0.2) 54%, rgba(8, 2, 4, 0.3) 100%) !important;
+}
+
+/* Ultra-transparent crystal glass floating header navbar */
+.site-header {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(68, 12, 24, 0.14) 48%,
+    rgba(12, 4, 6, 0.22) 100%
+  ) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1.2px solid rgba(255, 232, 238, 0.46) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.46),
+    inset 0 -1px 0 rgba(255, 190, 204, 0.14),
+    0 10px 26px -12px rgba(0, 0, 0, 0.65) !important;
+}
+
+.site-header.is-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(42, 8, 15, 0.42) 0%,
+    rgba(10, 2, 5, 0.5) 100%
+  ) !important;
+}
+
+/* Ultra-transparent crystal glass cards — high see-through, fast crisp rendering */
+.product-card,
+.category-card,
+.gallery-card,
+.pillar-card,
+.contact-info-card,
+.contact-form-card,
+.exterior-frame,
+.map-frame,
+.metrics-strip,
+.hero-chip {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(102, 16, 32, 0.12) 30%,
+    rgba(12, 3, 6, 0.18) 68%,
+    rgba(255, 196, 208, 0.08) 100%
+  ) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 228, 234, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 rgba(255, 232, 238, 0.14),
+    0 12px 28px -16px rgba(0, 0, 0, 0.72) !important;
+  contain: layout style;
+}
+
+.product-card:hover,
+.category-card:hover,
+.gallery-card:hover,
+.pillar-card:hover,
+.contact-info-card:hover,
+.contact-form-card:hover,
+.exterior-frame:hover,
+.map-frame:hover,
+.hero-chip:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(148, 22, 44, 0.18) 30%,
+    rgba(16, 4, 8, 0.24) 68%,
+    rgba(255, 180, 196, 0.12) 100%
+  ) !important;
+  border-color: rgba(255, 240, 244, 0.72) !important;
+}
+
+/* Remove nested blur inside small pills/buttons/inputs so GPU never double-blurs */
+.nav-link,
+.filter-tab,
+.view-product-btn,
+.category-card-link,
+.footer-links a,
+.footer-links button,
+.mobile-nav-link,
+.mobile-cat-link,
+.breadcrumbs a,
+.btn,
+.search-box input,
+.form-input,
+.form-select,
+.form-textarea,
+.modal-close,
+.modal-nav-btn,
+.back-to-top {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.nav-link:not(.is-active),
+.filter-tab:not(.is-active),
+.view-product-btn,
+.category-card-link,
+.footer-links a,
+.footer-links button,
+.mobile-nav-link,
+.mobile-cat-link,
+.breadcrumbs a {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(56, 10, 18, 0.18) 100%
+  ) !important;
+  border-color: rgba(255, 228, 234, 0.38) !important;
+}
+
+.btn--gold,
+.btn--primary,
+.btn--green {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 58, 84, 0.62) 0%,
+    rgba(168, 18, 42, 0.66) 54%,
+    rgba(98, 8, 22, 0.72) 100%
+  ) !important;
+  border-color: rgba(255, 232, 238, 0.8) !important;
+}
+
+.btn--outline-light,
+.btn--outline-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(56, 10, 18, 0.18) 100%
+  ) !important;
+  border-color: rgba(255, 232, 238, 0.58) !important;
+}
+
+.search-box input,
+.form-input,
+.form-select,
+.form-textarea {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(24, 5, 10, 0.24) 100%
+  ) !important;
+}
+
+.royal-marquee {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 4, 7, 0.2) 0%,
+    rgba(88, 14, 28, 0.18) 50%,
+    rgba(16, 4, 7, 0.2) 100%
+  ) !important;
+}
+
+.site-footer {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 7, 13, 0.22) 0%,
+    rgba(5, 1, 2, 0.42) 100%
+  ) !important;
+}
+
+.modal-backdrop {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  background: rgba(5, 1, 2, 0.52) !important;
+}
+
+.modal-dialog,
+.mobile-nav-panel {
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(72, 12, 24, 0.3) 34%,
+    rgba(10, 3, 5, 0.46) 100%
+  ) !important;
+  border-color: rgba(255, 228, 234, 0.5) !important;
+}
+
+/* Disable per-card backdrop blur on mobile/tablet touchscreens for zero-lag 60/120fps scrolling */
+@media (max-width: 960px) {
+  .product-card,
+  .category-card,
+  .gallery-card,
+  .pillar-card,
+  .contact-info-card,
+  .contact-form-card,
+  .exterior-frame,
+  .map-frame,
+  .metrics-strip,
+  .hero-chip,
+  .royal-marquee,
+  .site-footer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .hero-content {
+    background: linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(86, 14, 28, 0.2) 36%,
+      rgba(10, 3, 5, 0.36) 100%
+    ) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+  .site-header {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+  .site-header.is-scrolled {
+    background: linear-gradient(
+      180deg,
+      rgba(42, 8, 15, 0.58) 0%,
+      rgba(10, 2, 5, 0.68) 100%
+    ) !important;
+  }
+}
+
+/* ==========================================================================
+   32. 3D SCROLL-DRIVEN DYNAMIC RED & BLACK BACKGROUNDS
+   Pure GPU-composited transform + opacity cross-fade (zero blur lag)
+   ========================================================================== */
+.scroll-bg-3d {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  min-height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  background-color: #060203;
+  contain: strict;
+}
+
+.bg3d-layer {
+  position: absolute;
+  inset: -6%;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.bg3d-layer.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bg3d-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  filter: saturate(0.96) contrast(1.04) brightness(0.72);
+}
+
+/* Softly harmonize bright daylight industrial machine photos with the dark luxury crimson theme */
+.bg3d-layer[data-tone="machine"] img {
+  filter: saturate(0.45) contrast(1.08) brightness(0.56) sepia(0.18) hue-rotate(-14deg);
+}
+.bg3d-layer[data-tone="machine-warm"] img {
+  filter: saturate(0.88) contrast(1.08) brightness(0.68);
+}
+
+/* Balanced crimson-obsidian scrim (softens background visibility to ~50-55% so cards & text pop effortlessly) */
+.bg3d-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 76% 66% at 50% 44%, rgba(18, 4, 8, 0.34) 0%, rgba(14, 3, 6, 0.44) 54%, rgba(6, 2, 3, 0.62) 100%),
+    linear-gradient(180deg, rgba(10, 3, 5, 0.42) 0%, rgba(12, 3, 6, 0.36) 46%, rgba(6, 2, 3, 0.56) 100%);
+}
+
+/* Keep the subtle silk sheen softly luminous above the 3D scenes */
+.emerald-silk-bg {
+  z-index: 0;
+  opacity: 0.9;
+}
+
+/* Ensure body::before doesn't cover the 3D background layers */
+body::before {
+  display: none;
+}
+
+/* Brighter hero overlay so the glossy ruby vases & black-burgundy marble glow cleanly */
+.hero-bg-overlay {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(10, 2, 5, 0.62) 0%,
+      rgba(28, 5, 10, 0.38) 42%,
+      rgba(48, 8, 16, 0.08) 74%,
+      rgba(10, 2, 5, 0.18) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(8, 2, 4, 0.56) 0%,
+      rgba(8, 2, 4, 0.04) 44%,
+      rgba(8, 2, 4, 0.16) 100%
+    ) !important;
+}
+
+.hero-bg-img {
+  object-position: 62% 52%;
+  filter: saturate(1.04) contrast(1.04) brightness(0.96);
+}
+
+/* Balanced translucent section washes so the 3D scenes stay distinct without overpowering content */
+.band--cream {
+  background: linear-gradient(155deg, rgba(8, 2, 4, 0.2) 0%, rgba(44, 6, 14, 0.18) 100%) !important;
+}
+.band--soft {
+  background: linear-gradient(135deg, rgba(46, 6, 14, 0.22) 0%, rgba(8, 2, 4, 0.24) 100%) !important;
+}
+.band--dark {
+  background: linear-gradient(155deg, rgba(6, 2, 3, 0.26) 0%, rgba(36, 5, 12, 0.2) 100%) !important;
+}
+.band--charcoal {
+  background: linear-gradient(145deg, rgba(12, 3, 6, 0.24) 0%, rgba(52, 8, 16, 0.2) 100%) !important;
+}
+.band--green {
+  background: linear-gradient(135deg, rgba(48, 8, 16, 0.24) 0%, rgba(98, 14, 28, 0.22) 100%) !important;
+}
+.band--royal-red {
+  background: linear-gradient(135deg, rgba(18, 4, 7, 0.26) 0%, rgba(74, 12, 24, 0.22) 100%) !important;
+}
+.page-banner {
+  background:
+    radial-gradient(ellipse 68% 58% at 78% 20%, rgba(224, 34, 64, 0.2) 0%, transparent 70%),
+    linear-gradient(135deg, rgba(12, 3, 6, 0.28) 0%, rgba(56, 10, 18, 0.24) 54%, rgba(8, 2, 4, 0.32) 100%) !important;
+}
+
+/* Crisp subtle legibility shadow so text pops cleanly over glowing 3D backgrounds */
+.band h1,
+.band h2,
+.band h3,
+.band .section-desc,
+.page-banner-title,
+.page-banner-desc,
+.eyebrow {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 960px) {
+  .hero-bg-img {
+    object-position: 72% 48% !important;
+  }
+  .hero-bg-overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(8, 2, 4, 0.44) 0%,
+        rgba(10, 2, 5, 0.14) 44%,
+        rgba(14, 3, 6, 0.56) 80%,
+        rgba(6, 2, 3, 0.88) 100%
+      ) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Full unclipped ceramic still-life framing above the hero glass card on mobile phones */
+  .hero-bg-wrap,
+  .hero-bg-overlay {
+    height: clamp(268px, 68vw, 336px) !important;
+    inset: 0 0 auto 0 !important;
+  }
+  .hero-bg-img {
+    object-fit: cover !important;
+    object-position: 76% 44% !important;
+    filter: saturate(1.05) contrast(1.04) brightness(0.98) !important;
+    transform: none !important;
+  }
+  .hero-bg-overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(8, 2, 4, 0.46) 0%,
+        rgba(8, 2, 4, 0.04) 30%,
+        rgba(12, 3, 6, 0.14) 64%,
+        rgba(14, 3, 6, 0.62) 86%,
+        rgba(6, 2, 3, 0.92) 100%
+      ) !important;
+  }
+  .hero-grid {
+    padding-top: clamp(222px, 56vw, 276px) !important;
+    padding-bottom: 1.45rem !important;
+  }
+  /* Minimal bleed so portrait phone screens never over-zoom the 16:9 background photos */
+  .bg3d-layer {
+    inset: -1.5%;
+  }
+  .bg3d-layer img {
+    filter: saturate(0.95) contrast(1.04) brightness(0.7);
+    object-fit: cover;
+  }
+  .bg3d-layer[data-tone="machine"] img {
+    filter: saturate(0.42) contrast(1.08) brightness(0.55) sepia(0.18) hue-rotate(-14deg);
+  }
+  .bg3d-layer[data-tone="machine-warm"] img {
+    filter: saturate(0.86) contrast(1.08) brightness(0.66);
+  }
+  /* Individually frame the focal subject of all 12 ceramic-industry scenes for portrait mobile screens */
+  .bg3d-layer[data-scene="0"] img { object-position: 76% 44%; } /* Hero ruby vase, teapot & plates */
+  .bg3d-layer[data-scene="1"] img { object-position: 50% 48%; } /* Molten crimson-gold glaze pour */
+  .bg3d-layer[data-scene="2"] img { object-position: 50% 50%; } /* Ball mill mixing drum machine */
+  .bg3d-layer[data-scene="3"] img { object-position: 50% 48%; } /* Bisque porcelain drying racks */
+  .bg3d-layer[data-scene="4"] img { object-position: 48% 52%; } /* Hydraulic plate press machine */
+  .bg3d-layer[data-scene="5"] img { object-position: 52% 50%; } /* Hand-painted 24K gold plate */
+  .bg3d-layer[data-scene="6"] img { object-position: 48% 50%; } /* Rotary mug making jigger */
+  .bg3d-layer[data-scene="7"] img { object-position: 50% 56%; } /* Automated plate conveyor line */
+  .bg3d-layer[data-scene="8"] img { object-position: 56% 52%; } /* Spray glazing tunnel booth */
+  .bg3d-layer[data-scene="9"] img { object-position: 50% 48%; } /* Fluted ceramic planters gallery */
+  .bg3d-layer[data-scene="10"] img { object-position: 56% 50%; } /* 1265°C kiln firing chamber */
+  .bg3d-layer[data-scene="11"] img { object-position: 68% 50%; } /* Master artisan kiln atelier */
+  .bg3d-scrim {
+    background:
+      radial-gradient(ellipse 86% 68% at 50% 44%, rgba(16, 4, 7, 0.36) 0%, rgba(14, 3, 6, 0.46) 54%, rgba(6, 2, 3, 0.64) 100%),
+      linear-gradient(180deg, rgba(10, 3, 5, 0.44) 0%, rgba(12, 3, 6, 0.38) 48%, rgba(6, 2, 3, 0.58) 100%);
+  }
+}
+
+/* Never leave cards stuck invisible on slow frames or reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -3238,7 +4977,12 @@ h1, h2, h3, h4, .font-display {
     transform: scaleX(1) !important;
   }
   .hero-particles,
-  .luxury-cursor-aura {
+  .luxury-cursor-aura,
+  .glass-shatter-layer {
     display: none !important;
+  }
+  .emerald-silk-wave-a,
+  .emerald-silk-wave-b {
+    animation: none !important;
   }
 }
