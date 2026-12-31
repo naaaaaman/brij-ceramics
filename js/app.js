@@ -15,9 +15,6 @@ import {
    STATE
    -------------------------------------------------------------------------- */
 let activeCategorySlug = BRIJ_CATEGORIES[0].slug;
-let industryFilterSlug = "all";
-let industryQuery = "";
-let categoryQuery = "";
 let currentModalList = [];
 let currentModalIndex = 0;
 let currentGalleryList = BRIJ_FACTORY_GALLERY;
@@ -68,6 +65,7 @@ function createFallbackPlaceholder(title, label = "BRIJ CERAMIC") {
 }
 
 function wireImageResilience(img, container, fallbackTitle, fallbackLabel) {
+  if (!img.decoding) img.decoding = "async";
   const onLoad = () => {
     img.classList.add("is-loaded");
   };
@@ -90,12 +88,11 @@ function buildWhatsAppUrl(message) {
 
 /* --------------------------------------------------------------------------
    ROUTING (Hash-based routing compatible with Vite & VS Code Live Server)
-   Routes: #home | #industry-products | #collections | #category/:slug | #about | #contact
+   Routes: #home | #collections | #category/:slug | #about | #contact
    -------------------------------------------------------------------------- */
 function parseRouteFromHash() {
   const raw = (window.location.hash || "#home").replace(/^#\/?/, "").trim();
   if (!raw || raw === "home") return { view: "home" };
-  if (raw === "industry-products") return { view: "industry-products" };
   if (raw === "collections") return { view: "collections" };
   if (raw === "about") return { view: "about" };
   if (raw === "contact") return { view: "contact" };
@@ -136,18 +133,19 @@ function applyRoute() {
 
   if (route.view === "category") {
     activeCategorySlug = route.slug;
-    categoryQuery = "";
-    const catSearch = document.getElementById("catSearch");
-    if (catSearch) catSearch.value = "";
     renderCategoryView(route.slug);
-  } else if (route.view === "industry-products") {
-    renderIndustryView();
   } else if (route.view === "collections") {
-    renderCollectionsCategoryGrid();
+    renderCollectionsShelf();
+    renderCollectionsMuseum();
   }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
   refreshRevealObserver();
+  if (typeof window.__brijOnRouteBg === "function") {
+    requestAnimationFrame(() => window.__brijOnRouteBg(route.view));
+  } else if (typeof window.__brijApplyBg3D === "function") {
+    requestAnimationFrame(() => window.__brijApplyBg3D());
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -188,6 +186,7 @@ function createProductCard(product, listRef, indexInList) {
   img.loading = "lazy";
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
+  mediaBtn.style.setProperty("--card-bg", `url("${product.imageUrl}")`);
   mediaBtn.appendChild(img);
   wireImageResilience(img, mediaBtn, product.name, product.categoryName);
 
@@ -224,10 +223,8 @@ function renderHomeHeroAndFeatures() {
   const total = getAllProducts().length;
   const heroCount = document.getElementById("heroProductCount");
   const homeAllCount = document.getElementById("homeAllCount");
-  const indTotalCount = document.getElementById("indTotalCount");
   if (heroCount) heroCount.textContent = `${total}+`;
   if (homeAllCount) homeAllCount.textContent = String(total);
-  if (indTotalCount) indTotalCount.textContent = String(total);
 
   // Hero floating highlight cards over the full-bleed luxury ceramics background photo
   const heroGrid = document.getElementById("heroVisualGrid");
@@ -282,6 +279,7 @@ function renderHomeHeroAndFeatures() {
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
+      thumb.style.setProperty("--card-bg", `url("${item.imageUrl}")`);
       thumb.appendChild(img);
       wireImageResilience(img, thumb, item.title, item.label);
 
@@ -299,6 +297,7 @@ function renderHomeHeroAndFeatures() {
   const homeFacImg = document.getElementById("homeFactoryFeatureImg");
   if (homeFacImg && BRIJ_FACTORY_GALLERY[1]) {
     homeFacImg.src = BRIJ_FACTORY_GALLERY[1].imageUrl;
+    homeFacImg.parentElement?.style.setProperty("--split-bg", `url("${BRIJ_FACTORY_GALLERY[1].imageUrl}")`);
     wireImageResilience(homeFacImg, homeFacImg.parentElement, "BRIJ CERAMIC", "Manufacturing");
   }
   const aboutFacImg = document.getElementById("aboutFeatureImg");
@@ -325,6 +324,7 @@ function renderHomeHeroAndFeatures() {
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
+      media.style.setProperty("--card-bg", `url("${cat.heroImg}")`);
       media.appendChild(img);
       wireImageResilience(img, media, cat.name, "Collection");
 
@@ -361,145 +361,956 @@ function renderHomeHeroAndFeatures() {
 }
 
 /* --------------------------------------------------------------------------
-   COLLECTIONS OVERVIEW (All 7 Categories Grid)
+   ATMOSPHERIC MUSEUM GALLERY ENGINE (Collections & All Open Gallery Tabs)
    -------------------------------------------------------------------------- */
-function renderCollectionsCategoryGrid() {
-  const grid = document.getElementById("collectionsCategoryGrid");
-  if (!grid) return;
-  grid.innerHTML = "";
-  BRIJ_CATEGORIES.forEach((cat) => {
-    const count = getProductsByCategory(cat.slug).length;
-    const card = createEl("button", "category-card");
-    card.type = "button";
-    card.addEventListener("click", () => navigateTo(`#category/${cat.slug}`));
+function createMuseumGallery(cfg) {
+  const state = {
+    items: [],
+    activeIndex: 0,
+    wired: false,
+    swapTimer: 0
+  };
 
-    const media = createEl("div", "category-card-media");
-    const img = document.createElement("img");
-    img.src = cat.heroImg;
-    img.alt = `${cat.name} by BRIJ CERAMIC`;
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.referrerPolicy = "no-referrer";
-    media.appendChild(img);
-    wireImageResilience(img, media, cat.name, "BRIJ CERAMIC");
-
-    const body = createEl("div", "category-card-body");
-    body.appendChild(createEl("div", "category-card-meta tabular-nums", `${count} Unique Products`));
-    body.appendChild(createEl("h3", "category-card-title", cat.name));
-    body.appendChild(createEl("p", "category-card-desc", cat.shortDesc));
-
-    const cta = createEl("span", "category-card-link");
-    cta.innerHTML = `Open Gallery <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
-    body.appendChild(cta);
-
-    card.append(media, body);
-    grid.appendChild(card);
+  const els = () => ({
+    stage: document.getElementById(cfg.stageId),
+    backdrop: document.getElementById(cfg.backdropId),
+    copy: document.getElementById(cfg.copyId),
+    index: document.getElementById(cfg.indexId),
+    eyebrow: document.getElementById(cfg.eyebrowId),
+    title: document.getElementById(cfg.titleId),
+    desc: document.getElementById(cfg.descId),
+    chips: document.getElementById(cfg.chipsId),
+    progress: document.getElementById(cfg.progressId),
+    ribbon: document.getElementById(cfg.ribbonId),
+    prev: document.getElementById(cfg.prevId),
+    next: document.getElementById(cfg.nextId),
+    action: document.getElementById(cfg.actionId)
   });
+
+  const update = (silentSync = false) => {
+    const dom = els();
+    if (!dom.ribbon || !state.items.length) return;
+
+    const len = state.items.length;
+    const active = ((state.activeIndex % len) + len) % len;
+    state.activeIndex = active;
+
+    const frames = Array.from(dom.ribbon.querySelectorAll(".museum-frame"));
+    const vw = window.innerWidth || 1200;
+    const isPhone = vw <= 640;
+    const isTablet = vw > 640 && vw <= 960;
+
+    frames.forEach((frame, idx) => {
+      // Shortest signed circular distance so wrapping feels infinite & smooth
+      let offset = idx - active;
+      if (len > 4) {
+        if (offset > len / 2) offset -= len;
+        if (offset < -len / 2) offset += len;
+      }
+      const abs = Math.abs(offset);
+      const culled = offset < -1 || offset > (isPhone ? 2 : 3);
+      frame.classList.toggle("is-culled", culled);
+      frame.classList.toggle("is-active", offset === 0);
+      frame.setAttribute("aria-selected", offset === 0 ? "true" : "false");
+
+      if (culled) return;
+
+      if (abs <= 2) {
+        const img = frame.querySelector("img");
+        if (img && img.loading === "lazy") img.loading = "eager";
+      }
+
+      let x = 0;
+      let y = 0;
+      let z = 0;
+      let ry = 0;
+      let scale = 1;
+      let op = 1;
+      let zi = 30;
+
+      if (offset === -1) {
+        // Departing frame glides softly left, enlarges & dissolves smoothly (pure GPU transform + opacity)
+        x = isPhone ? -175 : isTablet ? -235 : -285;
+        y = -6;
+        z = 36;
+        ry = 12;
+        scale = isPhone ? 1.04 : 1.12;
+        op = 0.22;
+        zi = 25;
+      } else if (offset === 0) {
+        x = 0;
+        y = 0;
+        z = 90;
+        ry = 0;
+        scale = 1;
+        op = 1;
+        zi = 40;
+      } else {
+        // Upcoming artworks recede smoothly right in 3D gallery depth
+        const stepX = isPhone ? 124 : isTablet ? 164 : 224;
+        x = offset * stepX;
+        y = offset * (isPhone ? 5 : 7);
+        z = -offset * 86;
+        ry = -Math.min(16, 6 + offset * 4);
+        scale = Math.max(0.54, 0.8 - (offset - 1) * 0.14);
+        op = Math.max(0.18, 0.72 - (offset - 1) * 0.24);
+        zi = 30 - offset;
+      }
+
+      frame.style.setProperty("--mf-x", `${x.toFixed(1)}px`);
+      frame.style.setProperty("--mf-y", `${y.toFixed(1)}px`);
+      frame.style.setProperty("--mf-z", `${z.toFixed(1)}px`);
+      frame.style.setProperty("--mf-ry", `${ry.toFixed(1)}deg`);
+      frame.style.setProperty("--mf-scale", scale.toFixed(3));
+      frame.style.setProperty("--mf-op", op.toFixed(3));
+      frame.style.setProperty("--mf-zi", String(zi));
+    });
+
+    const item = state.items[active];
+    if (!item) return;
+
+    if (dom.backdrop) {
+      dom.backdrop.style.backgroundImage = `url("${item.imageUrl}")`;
+    }
+    if (dom.progress) {
+      const pct = len > 1 ? (active + 1) / len : 1;
+      dom.progress.style.transform = `scaleX(${pct.toFixed(4)})`;
+    }
+
+    const pad = (n) => String(n).padStart(2, "0");
+    if (dom.index) dom.index.textContent = `${pad(active + 1)} / ${pad(len)}`;
+
+    if (dom.title && dom.title.textContent !== item.title) {
+      clearTimeout(state.swapTimer);
+      dom.copy?.classList.add("is-swapping");
+      state.swapTimer = setTimeout(() => {
+        if (dom.eyebrow) dom.eyebrow.textContent = item.eyebrow;
+        if (dom.title) dom.title.textContent = item.title;
+        if (dom.desc) dom.desc.textContent = item.desc;
+        if (dom.chips) {
+          dom.chips.innerHTML = (item.meta || [])
+            .filter(Boolean)
+            .map((m) => `<span class="museum-chip">${m}</span>`)
+            .join("");
+        }
+        dom.copy?.classList.remove("is-swapping");
+      }, 115);
+    } else {
+      if (dom.eyebrow) dom.eyebrow.textContent = item.eyebrow;
+      if (dom.desc) dom.desc.textContent = item.desc;
+      if (dom.chips) {
+        dom.chips.innerHTML = (item.meta || [])
+          .filter(Boolean)
+          .map((m) => `<span class="museum-chip">${m}</span>`)
+          .join("");
+      }
+    }
+
+    if (!silentSync && typeof cfg.onActiveChange === "function") {
+      cfg.onActiveChange(active, item, state.lastDir || 1);
+    }
+  };
+
+  const setActive = (nextIdx, silentSync = false, explicitDir = 0) => {
+    if (!state.items.length) return;
+    const len = state.items.length;
+    const prev = state.activeIndex;
+    const resolved = ((nextIdx % len) + len) % len;
+    if (explicitDir !== 0) {
+      state.lastDir = explicitDir > 0 ? 1 : -1;
+    } else if (resolved !== prev) {
+      let diff = resolved - prev;
+      if (len > 4) {
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+      }
+      state.lastDir = diff >= 0 ? 1 : -1;
+    }
+    state.activeIndex = resolved;
+    update(silentSync);
+  };
+
+  const wire = () => {
+    if (state.wired) return;
+    state.wired = true;
+    const dom = els();
+    if (!dom.stage) return;
+
+    dom.prev?.addEventListener("click", () => setActive(state.activeIndex - 1));
+    dom.next?.addEventListener("click", () => setActive(state.activeIndex + 1));
+    dom.action?.addEventListener("click", () => {
+      const item = state.items[state.activeIndex];
+      if (item && typeof cfg.onAction === "function") cfg.onAction(state.activeIndex, item);
+    });
+
+    dom.stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setActive(state.activeIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setActive(state.activeIndex + 1);
+      } else if (e.key === "Enter") {
+        const item = state.items[state.activeIndex];
+        if (item && typeof cfg.onAction === "function") cfg.onAction(state.activeIndex, item);
+      }
+    });
+
+    // Mobile horizontal swipe gliding (vertical scrolling stays 100% native)
+    let sx = 0;
+    let sy = 0;
+    let locked = false;
+    dom.stage.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!e.touches.length) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        locked = false;
+      },
+      { passive: true }
+    );
+    dom.stage.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!e.touches.length || locked) return;
+        const dx = e.touches[0].clientX - sx;
+        const dy = e.touches[0].clientY - sy;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          locked = true;
+          setActive(state.activeIndex + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => update(true), { passive: true });
+  };
+
+  const render = (items, initialIndex = 0) => {
+    const dom = els();
+    if (!dom.ribbon) return;
+    wire();
+
+    state.items = items;
+    state.activeIndex = Math.min(Math.max(0, initialIndex), Math.max(0, items.length - 1));
+    dom.ribbon.innerHTML = "";
+    const frag = document.createDocumentFragment();
+
+    items.forEach((item, idx) => {
+      const frame = createEl("button", "museum-frame");
+      frame.type = "button";
+      frame.setAttribute("role", "option");
+      frame.setAttribute("aria-label", item.title);
+
+      const inner = createEl("div", "museum-frame-inner");
+      const img = document.createElement("img");
+      img.src = item.imageUrl;
+      img.alt = `${item.title} — BRIJ CERAMIC`;
+      img.loading = Math.abs(idx - state.activeIndex) <= 2 ? "eager" : "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      inner.appendChild(img);
+      wireImageResilience(img, inner, item.title, item.eyebrow);
+      frame.appendChild(inner);
+
+      frame.addEventListener("click", () => {
+        if (state.activeIndex === idx) {
+          if (typeof cfg.onAction === "function") cfg.onAction(idx, item);
+        } else {
+          setActive(idx);
+        }
+      });
+
+      frag.appendChild(frame);
+    });
+
+    dom.ribbon.appendChild(frag);
+    update(true);
+  };
+
+  return { render, setActive };
+}
+
+const collectionsMuseum = createMuseumGallery({
+  stageId: "colMuseumStage",
+  backdropId: "colMuseumBackdrop",
+  copyId: "colMuseumCopy",
+  indexId: "colMuseumIndex",
+  eyebrowId: "colMuseumEyebrow",
+  titleId: "colMuseumTitle",
+  descId: "colMuseumDesc",
+  chipsId: "colMuseumChips",
+  progressId: "colMuseumProgress",
+  ribbonId: "colMuseumRibbon",
+  prevId: "colMuseumPrev",
+  nextId: "colMuseumNext",
+  actionId: "colMuseumAction",
+  onActiveChange: (idx, _item, dir) => {
+    if (typeof window.__brijSlideBgTo === "function") {
+      window.__brijSlideBgTo(idx, dir || 1);
+    }
+  },
+  onAction: (_idx, item) => {
+    if (item?.slug) navigateTo(`#category/${item.slug}`);
+  }
+});
+
+let categoryMuseumProductsRef = [];
+const categoryMuseum = createMuseumGallery({
+  stageId: "catMuseumStage",
+  backdropId: "catMuseumBackdrop",
+  copyId: "catMuseumCopy",
+  indexId: "catMuseumIndex",
+  eyebrowId: "catMuseumEyebrow",
+  titleId: "catMuseumTitle",
+  descId: "catMuseumDesc",
+  chipsId: "catMuseumChips",
+  progressId: "catMuseumProgress",
+  ribbonId: "catMuseumRibbon",
+  prevId: "catMuseumPrev",
+  nextId: "catMuseumNext",
+  actionId: "catMuseumAction",
+  onActiveChange: (idx, _item, dir) => {
+    if (catShelfState.activeIndex !== idx) {
+      catShelfState.activeIndex = idx;
+      updateCategoryShelfPositions(true);
+    }
+    if (typeof window.__brijSlideBgTo === "function") {
+      window.__brijSlideBgTo(idx, dir || 1);
+    }
+  },
+  onAction: (idx) => {
+    if (categoryMuseumProductsRef.length) {
+      openProductModal(categoryMuseumProductsRef, idx);
+    }
+  }
+});
+
+function renderCollectionsMuseum() {
+  const items = BRIJ_CATEGORIES.map((cat) => {
+    const count = getProductsByCategory(cat.slug).length;
+    return {
+      slug: cat.slug,
+      eyebrow: "Signature Collection",
+      title: cat.name,
+      desc: cat.shortDesc,
+      meta: [`${count} Unique Designs`, `Code ${cat.code}`, "Wholesale & Export"],
+      imageUrl: cat.heroImg
+    };
+  });
+  collectionsMuseum.render(items, 0);
 }
 
 /* --------------------------------------------------------------------------
-   INDUSTRY PRODUCTS VIEW (All 294+ items + Filter Tabs + Live Search)
+   3D INTERACTIVE COLLECTION SHELF (Bookshelf Spine Carousel & Spotlight)
    -------------------------------------------------------------------------- */
-function renderIndustryView() {
-  const tabsWrap = document.getElementById("industryFilterTabs");
-  if (tabsWrap && tabsWrap.childElementCount === 0) {
-    const allTab = createEl("button", "filter-tab is-active", `All (${getAllProducts().length})`);
-    allTab.type = "button";
-    allTab.dataset.slug = "all";
-    allTab.addEventListener("click", () => {
-      industryFilterSlug = "all";
-      updateIndustryTabs();
-      renderIndustryGrid();
-    });
-    tabsWrap.appendChild(allTab);
+let shelfState = {
+  items: [],
+  activeIndex: 6,
+  spotlightOpen: false,
+  initialized: false
+};
 
-    BRIJ_CATEGORIES.forEach((cat) => {
-      const btn = createEl("button", "filter-tab", `${cat.name} (${getProductsByCategory(cat.slug).length})`);
-      btn.type = "button";
-      btn.dataset.slug = cat.slug;
-      btn.addEventListener("click", () => {
-        industryFilterSlug = cat.slug;
-        updateIndustryTabs();
-        renderIndustryGrid();
-      });
-      tabsWrap.appendChild(btn);
-    });
-  } else {
-    updateIndustryTabCounts();
-  }
-  updateIndustryTabs();
-  renderIndustryGrid();
+function buildCollectionShelfItems() {
+  const catBySlug = (slug) => BRIJ_CATEGORIES.find((c) => c.slug === slug);
+  const prod = (slug, idx) => getProductsByCategory(slug)[idx] || getProductsByCategory(slug)[0];
+  const tones = ["espresso", "cream", "olive", "sage", "espresso", "cream", "olive", "sage", "cream", "olive", "espresso", "sage", "cream"];
+
+  const entries = [
+    { type: "product", data: prod("bowls", 1) },
+    { type: "product", data: prod("flower-pots", 0) },
+    { type: "category", data: catBySlug("cups-mugs") },
+    { type: "product", data: prod("plates", 1) },
+    { type: "category", data: catBySlug("tea-sets") },
+    { type: "product", data: prod("decoration-items", 3) },
+    { type: "category", data: catBySlug("plates") },
+    { type: "product", data: prod("cups-mugs", 0) },
+    { type: "category", data: catBySlug("bowls") },
+    { type: "product", data: prod("tea-sets", 0) },
+    { type: "category", data: catBySlug("flower-pots") },
+    { type: "category", data: catBySlug("others") },
+    { type: "category", data: catBySlug("decoration-items") }
+  ].filter((entry) => Boolean(entry.data));
+
+  return entries.map((entry, idx) => {
+    if (entry.type === "category") {
+      const cat = entry.data;
+      const count = getProductsByCategory(cat.slug).length;
+      return {
+        id: `shelf-cat-${cat.slug}`,
+        slug: cat.slug,
+        code: cat.code,
+        eyebrow: "Signature Category",
+        title: cat.name,
+        sub: `${cat.name} · ${count} Unique Designs`,
+        desc: cat.shortDesc,
+        meta: [`${count} Designs`, `Code ${cat.code}`, "Wholesale & Export"],
+        imageUrl: cat.heroImg,
+        badge: "Tap to Open",
+        tone: tones[idx % tones.length]
+      };
+    }
+    const p = entry.data;
+    const cat = catBySlug(p.category);
+    return {
+      id: `shelf-prod-${p.id}`,
+      slug: p.category,
+      code: cat ? cat.code : "BC",
+      eyebrow: `${p.categoryName} · ${p.finish}`,
+      title: p.name,
+      sub: `${p.categoryName} · ${p.finish}`,
+      desc: p.description,
+      meta: [p.finish, p.material, p.dimensions].filter(Boolean),
+      imageUrl: p.imageUrl,
+      badge: `${p.categoryName}`,
+      tone: tones[idx % tones.length]
+    };
+  });
 }
 
-function updateIndustryTabCounts() {
-  const tabs = document.querySelectorAll("#industryFilterTabs .filter-tab");
-  tabs.forEach((btn) => {
-    const slug = btn.dataset.slug;
-    if (slug === "all") btn.textContent = `All (${getAllProducts().length})`;
-    else {
-      const c = getCategoryBySlug(slug);
-      btn.textContent = `${c.name} (${getProductsByCategory(slug).length})`;
+function updateShelfPositions() {
+  const stage = document.getElementById("colShelfStage");
+  const track = document.getElementById("colShelfTrack");
+  if (!stage || !track) return;
+
+  const cards = Array.from(track.querySelectorAll(".shelf-book"));
+  const active = shelfState.activeIndex;
+  const vw = window.innerWidth || 1200;
+  const isPhone = vw <= 640;
+  const isTablet = vw > 640 && vw <= 900;
+
+  const activeHalf = isPhone ? 90 : isTablet ? 112 : 136;
+  const spineGap = isPhone ? 31 : isTablet ? 41 : 51;
+  const maxVisible = isPhone ? 4 : isTablet ? 5 : 6;
+
+  cards.forEach((card, idx) => {
+    const offset = idx - active;
+    const abs = Math.abs(offset);
+    const isActive = offset === 0;
+    const hidden = abs > maxVisible;
+
+    card.classList.toggle("is-active", isActive);
+    card.classList.toggle("is-hidden-mobile", hidden);
+    card.setAttribute("aria-selected", isActive ? "true" : "false");
+
+    let x = 0;
+    if (!isActive) {
+      x = Math.sign(offset) * (activeHalf + (abs - 1) * spineGap);
+    }
+    const y = isActive ? -8 : abs * (isPhone ? 2.5 : 3);
+    const z = isActive ? 70 : -abs * 18;
+    const ry = isActive ? 0 : Math.sign(offset) * Math.min(28, 12 + abs * 2.5);
+    const scale = isActive ? 1 : Math.max(0.58, 0.92 - (abs - 1) * (isPhone ? 0.085 : 0.068));
+    const bright = isActive ? 1.04 : Math.max(0.46, 0.96 - abs * 0.085);
+    const op = hidden ? 0 : Math.max(0.28, 1 - abs * (isPhone ? 0.14 : 0.095));
+
+    card.style.setProperty("--sb-x", `${x.toFixed(1)}px`);
+    card.style.setProperty("--sb-y", `${y.toFixed(1)}px`);
+    card.style.setProperty("--sb-z", `${z.toFixed(1)}px`);
+    card.style.setProperty("--sb-ry", `${ry.toFixed(1)}deg`);
+    card.style.setProperty("--sb-scale", scale.toFixed(3));
+    card.style.setProperty("--sb-bright", bright.toFixed(2));
+    card.style.setProperty("--sb-op", op.toFixed(3));
+    card.style.setProperty("--sb-zi", String(isActive ? 40 : 30 - abs));
+  });
+
+  const item = shelfState.items[active];
+  if (!item) return;
+
+  const capBody = document.querySelector(".col-shelf-caption-body");
+  const titleEl = document.getElementById("colShelfTitle");
+  const subEl = document.getElementById("colShelfSub");
+  if (titleEl && subEl && titleEl.textContent !== item.title) {
+    capBody?.classList.add("is-swapping");
+    setTimeout(() => {
+      titleEl.textContent = item.title;
+      subEl.textContent = item.sub;
+      capBody?.classList.remove("is-swapping");
+    }, 110);
+  }
+
+  // Sync spotlight content smoothly
+  const spotEyebrow = document.getElementById("colSpotEyebrow");
+  const spotTitle = document.getElementById("colSpotTitle");
+  const spotDesc = document.getElementById("colSpotDesc");
+  const spotMeta = document.getElementById("colSpotMeta");
+  const spotImg = document.getElementById("colSpotImg");
+  if (spotEyebrow) spotEyebrow.textContent = item.eyebrow;
+  if (spotTitle) spotTitle.textContent = item.title;
+  if (spotDesc) spotDesc.textContent = item.desc;
+  if (spotMeta) {
+    spotMeta.innerHTML = item.meta.map((m) => `<span class="col-spot-chip">${m}</span>`).join("");
+  }
+  if (spotImg) {
+    spotImg.decoding = "async";
+    spotImg.src = item.imageUrl;
+    spotImg.alt = `${item.title} — BRIJ CERAMIC`;
+    spotImg.parentElement?.style.setProperty("--spot-bg", `url("${item.imageUrl}")`);
+  }
+}
+
+function setShelfSpotlight(open) {
+  const stage = document.getElementById("colShelfStage");
+  const spot = document.getElementById("colShelfSpotlight");
+  shelfState.spotlightOpen = open;
+  if (stage) stage.classList.toggle("is-spotlight", open);
+  if (spot) spot.setAttribute("aria-hidden", open ? "false" : "true");
+}
+
+function setShelfActive(nextIndex) {
+  const len = shelfState.items.length;
+  if (!len) return;
+  const prev = shelfState.activeIndex;
+  const resolved = ((nextIndex % len) + len) % len;
+  let diff = resolved - prev;
+  if (len > 4) {
+    if (diff > len / 2) diff -= len;
+    if (diff < -len / 2) diff += len;
+  }
+  const dir = diff === 0 ? 1 : diff > 0 ? 1 : -1;
+  shelfState.activeIndex = resolved;
+  updateShelfPositions();
+  if (typeof window.__brijSlideBgTo === "function") {
+    window.__brijSlideBgTo(resolved, dir);
+  }
+}
+
+function renderCollectionsShelf() {
+  const stage = document.getElementById("colShelfStage");
+  const track = document.getElementById("colShelfTrack");
+  if (!stage || !track) return;
+
+  if (!shelfState.initialized) {
+    shelfState.items = buildCollectionShelfItems();
+    shelfState.activeIndex = Math.floor(shelfState.items.length / 2);
+    track.innerHTML = "";
+
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    shelfState.items.forEach((item, idx) => {
+      const btn = createEl("button", "shelf-book");
+      btn.type = "button";
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-label", `${item.title} — ${item.sub}`);
+
+      const spine = createEl("div", `shelf-spine shelf-spine--${item.tone}`);
+      spine.innerHTML = `<span class="shelf-spine-code">${item.code}</span><span class="shelf-spine-title">${item.title}</span><span class="shelf-spine-dot"></span>`;
+
+      const cover = createEl("div", "shelf-cover");
+      const img = document.createElement("img");
+      img.src = item.imageUrl;
+      img.alt = `${item.title} — BRIJ CERAMIC`;
+      img.loading = Math.abs(idx - shelfState.activeIndex) <= 3 ? "eager" : "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      cover.appendChild(img);
+      wireImageResilience(img, cover, item.title, "BRIJ CERAMIC");
+      cover.appendChild(createEl("div", "shelf-cover-badge", item.badge));
+
+      btn.append(spine, cover);
+
+      if (canHover) {
+        btn.addEventListener("pointerenter", () => {
+          if (!shelfState.spotlightOpen && shelfState.activeIndex !== idx) {
+            setShelfActive(idx);
+          }
+        });
+      }
+
+      btn.addEventListener("click", () => {
+        if (shelfState.activeIndex === idx) {
+          setShelfSpotlight(true);
+        } else {
+          setShelfActive(idx);
+        }
+      });
+
+      track.appendChild(btn);
+    });
+
+    // Prev / Next arrow controls
+    document.getElementById("colShelfPrev")?.addEventListener("click", () => setShelfActive(shelfState.activeIndex - 1));
+    document.getElementById("colShelfNext")?.addEventListener("click", () => setShelfActive(shelfState.activeIndex + 1));
+
+    // Spotlight controls
+    document.getElementById("colSpotBack")?.addEventListener("click", () => setShelfSpotlight(false));
+    document.getElementById("colSpotExplore")?.addEventListener("click", () => {
+      const current = shelfState.items[shelfState.activeIndex];
+      if (current?.slug) navigateTo(`#category/${current.slug}`);
+    });
+    document.getElementById("colSpotPrevNext")?.addEventListener("click", () => {
+      setShelfActive(shelfState.activeIndex + 1);
+    });
+
+    // Keyboard navigation on the stage
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setShelfActive(shelfState.activeIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setShelfActive(shelfState.activeIndex + 1);
+      } else if (e.key === "Enter" && !shelfState.spotlightOpen) {
+        e.preventDefault();
+        setShelfSpotlight(true);
+      } else if (e.key === "Escape" && shelfState.spotlightOpen) {
+        e.preventDefault();
+        setShelfSpotlight(false);
+      }
+    });
+
+    // Touch swipe left/right on mobile phones (keeps vertical page scrolling smooth)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swipeLock = false;
+    stage.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!e.touches.length || shelfState.spotlightOpen) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        swipeLock = false;
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!e.touches.length || swipeLock || shelfState.spotlightOpen) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          swipeLock = true;
+          setShelfActive(shelfState.activeIndex + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => updateShelfPositions(), { passive: true });
+    shelfState.initialized = true;
+  }
+
+  setShelfSpotlight(false);
+  updateShelfPositions();
+}
+
+/* --------------------------------------------------------------------------
+   DEDICATED CATEGORY VIEW (7 Independent Galleries + 3D Product Shelf)
+   -------------------------------------------------------------------------- */
+let catShelfState = {
+  items: [],
+  productsRef: [],
+  activeIndex: 0,
+  spotlightOpen: false,
+  wired: false,
+  swapTimer: 0
+};
+
+function updateCategoryShelfPositions(skipMuseumSync = false) {
+  const stage = document.getElementById("catShelfStage");
+  const track = document.getElementById("catShelfTrack");
+  if (!stage || !track) return;
+
+  const cards = Array.from(track.querySelectorAll(".shelf-book"));
+  const len = cards.length;
+  if (!len) return;
+
+  const active = Math.min(len - 1, Math.max(0, catShelfState.activeIndex));
+  catShelfState.activeIndex = active;
+
+  if (!skipMuseumSync && categoryMuseumProductsRef.length) {
+    categoryMuseum.setActive(active, true);
+  }
+
+  const vw = window.innerWidth || 1200;
+  const isPhone = vw <= 640;
+  const isTablet = vw > 640 && vw <= 900;
+
+  const activeHalf = isPhone ? 90 : isTablet ? 112 : 136;
+  const spineGap = isPhone ? 31 : isTablet ? 41 : 51;
+  const maxVisible = isPhone ? 4 : isTablet ? 5 : 6;
+
+  cards.forEach((card, idx) => {
+    const offset = idx - active;
+    const abs = Math.abs(offset);
+    const isActive = offset === 0;
+    const culled = abs > maxVisible + 1;
+    const hidden = abs > maxVisible;
+
+    card.classList.toggle("is-active", isActive);
+    card.classList.toggle("is-hidden-mobile", hidden);
+    card.classList.toggle("is-culled", culled);
+    card.setAttribute("aria-selected", isActive ? "true" : "false");
+
+    if (culled) return;
+
+    // Preload covers near the active index so rapid gliding never flashes empty
+    if (abs <= 3) {
+      const img = card.querySelector("img");
+      if (img && img.loading === "lazy") img.loading = "eager";
+    }
+
+    let x = 0;
+    if (!isActive) {
+      x = Math.sign(offset) * (activeHalf + (abs - 1) * spineGap);
+    }
+    const y = isActive ? -8 : abs * (isPhone ? 2.5 : 3);
+    const z = isActive ? 70 : -abs * 18;
+    const ry = isActive ? 0 : Math.sign(offset) * Math.min(28, 12 + abs * 2.5);
+    const scale = isActive ? 1 : Math.max(0.58, 0.92 - (abs - 1) * (isPhone ? 0.085 : 0.068));
+    const bright = isActive ? 1.04 : Math.max(0.46, 0.96 - abs * 0.085);
+    const op = hidden ? 0 : Math.max(0.28, 1 - abs * (isPhone ? 0.14 : 0.095));
+
+    card.style.setProperty("--sb-x", `${x.toFixed(1)}px`);
+    card.style.setProperty("--sb-y", `${y.toFixed(1)}px`);
+    card.style.setProperty("--sb-z", `${z.toFixed(1)}px`);
+    card.style.setProperty("--sb-ry", `${ry.toFixed(1)}deg`);
+    card.style.setProperty("--sb-scale", scale.toFixed(3));
+    card.style.setProperty("--sb-bright", bright.toFixed(2));
+    card.style.setProperty("--sb-op", op.toFixed(3));
+    card.style.setProperty("--sb-zi", String(isActive ? 40 : 30 - abs));
+  });
+
+  const p = catShelfState.productsRef[active];
+  if (!p) return;
+
+  // Sync live caption smoothly without overlapping timers
+  const capBody = document.getElementById("catShelfCaptionBody");
+  const titleEl = document.getElementById("catShelfTitle");
+  const subEl = document.getElementById("catShelfSub");
+  const nextSub = `${p.finish} · ${p.sku}`;
+  if (titleEl && subEl && (titleEl.textContent !== p.name || subEl.textContent !== nextSub)) {
+    clearTimeout(catShelfState.swapTimer);
+    capBody?.classList.add("is-swapping");
+    catShelfState.swapTimer = setTimeout(() => {
+      titleEl.textContent = p.name;
+      subEl.textContent = nextSub;
+      capBody?.classList.remove("is-swapping");
+    }, 95);
+  }
+
+  // Sync scrubber & counter
+  const counterEl = document.getElementById("catShelfCounter");
+  const rangeEl = document.getElementById("catShelfRange");
+  if (counterEl) counterEl.textContent = `${active + 1} / ${len}`;
+  if (rangeEl) {
+    rangeEl.max = String(Math.max(0, len - 1));
+    rangeEl.value = String(active);
+    const pct = len > 1 ? (active / (len - 1)) * 100 : 100;
+    rangeEl.style.setProperty("--scrub-pct", `${pct.toFixed(2)}%`);
+  }
+
+  // Sync split spotlight details
+  const spotEyebrow = document.getElementById("catSpotEyebrow");
+  const spotTitle = document.getElementById("catSpotTitle");
+  const spotDesc = document.getElementById("catSpotDesc");
+  const spotMeta = document.getElementById("catSpotMeta");
+  const spotImg = document.getElementById("catSpotImg");
+  if (spotEyebrow) spotEyebrow.textContent = `${p.categoryName} · ${p.finish}`;
+  if (spotTitle) spotTitle.textContent = p.name;
+  if (spotDesc) spotDesc.textContent = p.description;
+  if (spotMeta) {
+    spotMeta.innerHTML = [p.sku, p.material, p.dimensions]
+      .filter(Boolean)
+      .map((m) => `<span class="col-spot-chip">${m}</span>`)
+      .join("");
+  }
+  if (spotImg) {
+    spotImg.decoding = "async";
+    spotImg.src = p.imageUrl;
+    spotImg.alt = `${p.name} — ${p.categoryName}`;
+    spotImg.parentElement?.style.setProperty("--spot-bg", `url("${p.imageUrl}")`);
+  }
+}
+
+function setCatShelfSpotlight(open) {
+  const stage = document.getElementById("catShelfStage");
+  const spot = document.getElementById("catShelfSpotlight");
+  catShelfState.spotlightOpen = open;
+  if (stage) stage.classList.toggle("is-spotlight", open);
+  if (spot) spot.setAttribute("aria-hidden", open ? "false" : "true");
+}
+
+function setCatShelfActive(nextIndex, wrap = true) {
+  const len = catShelfState.productsRef.length;
+  if (!len) return;
+  const prev = catShelfState.activeIndex;
+  const resolved = wrap ? ((nextIndex % len) + len) % len : Math.min(len - 1, Math.max(0, nextIndex));
+  let diff = resolved - prev;
+  if (wrap && len > 4) {
+    if (diff > len / 2) diff -= len;
+    if (diff < -len / 2) diff += len;
+  }
+  const dir = diff === 0 ? 1 : diff > 0 ? 1 : -1;
+  catShelfState.activeIndex = resolved;
+  updateCategoryShelfPositions();
+  if (typeof window.__brijSlideBgTo === "function") {
+    window.__brijSlideBgTo(resolved, dir);
+  }
+}
+
+function wireCatShelfEvents() {
+  if (catShelfState.wired) return;
+  catShelfState.wired = true;
+
+  const stage = document.getElementById("catShelfStage");
+  if (!stage) return;
+
+  document.getElementById("catShelfPrev")?.addEventListener("click", () => setCatShelfActive(catShelfState.activeIndex - 1));
+  document.getElementById("catShelfNext")?.addEventListener("click", () => setCatShelfActive(catShelfState.activeIndex + 1));
+
+  document.getElementById("catShelfRange")?.addEventListener("input", (e) => {
+    const idx = parseInt(e.target.value, 10);
+    if (!Number.isNaN(idx)) setCatShelfActive(idx, false);
+  });
+
+  document.getElementById("catSpotBack")?.addEventListener("click", () => setCatShelfSpotlight(false));
+  document.getElementById("catSpotPrev")?.addEventListener("click", () => setCatShelfActive(catShelfState.activeIndex - 1));
+  document.getElementById("catSpotNext")?.addEventListener("click", () => setCatShelfActive(catShelfState.activeIndex + 1));
+
+  const openActiveModal = () => {
+    if (!catShelfState.productsRef.length) return;
+    openProductModal(catShelfState.productsRef, catShelfState.activeIndex);
+  };
+  document.getElementById("catSpotInspect")?.addEventListener("click", openActiveModal);
+  document.getElementById("catSpotCover")?.addEventListener("click", openActiveModal);
+
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setCatShelfActive(catShelfState.activeIndex - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setCatShelfActive(catShelfState.activeIndex + 1);
+    } else if (e.key === "Enter" && !catShelfState.spotlightOpen) {
+      e.preventDefault();
+      setCatShelfSpotlight(true);
+    } else if (e.key === "Escape" && catShelfState.spotlightOpen) {
+      e.preventDefault();
+      setCatShelfSpotlight(false);
     }
   });
+
+  // Responsive multi-step swipe on mobile phones (keeps vertical scrolling native & silky)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let lastStepX = 0;
+  let swipeMode = false;
+  stage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!e.touches.length || catShelfState.spotlightOpen) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      lastStepX = touchStartX;
+      swipeMode = false;
+    },
+    { passive: true }
+  );
+  stage.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!e.touches.length || catShelfState.spotlightOpen) return;
+      const cx = e.touches[0].clientX;
+      const cy = e.touches[0].clientY;
+      if (!swipeMode && Math.abs(cx - touchStartX) > 26 && Math.abs(cx - touchStartX) > Math.abs(cy - touchStartY) * 1.35) {
+        swipeMode = true;
+      }
+      if (swipeMode && Math.abs(cx - lastStepX) >= 34) {
+        const dir = cx < lastStepX ? 1 : -1;
+        lastStepX = cx;
+        setCatShelfActive(catShelfState.activeIndex + dir, false);
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", () => updateCategoryShelfPositions(), { passive: true });
 }
 
-function updateIndustryTabs() {
-  document.querySelectorAll("#industryFilterTabs .filter-tab").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.slug === industryFilterSlug);
-  });
-}
+function renderCategoryShelf(products, cat) {
+  const band = document.getElementById("catShelfBand");
+  const track = document.getElementById("catShelfTrack");
+  const scrubWrap = document.getElementById("catShelfScrubberWrap");
+  if (!band || !track) return;
 
-function renderIndustryGrid() {
-  const grid = document.getElementById("industryProductGrid");
-  const countEl = document.getElementById("industryResultCount");
-  const totalEl = document.getElementById("indTotalCount");
-  if (!grid) return;
+  wireCatShelfEvents();
 
-  const q = industryQuery.trim().toLowerCase();
-  const list = getAllProducts().filter((p) => {
-    if (industryFilterSlug !== "all" && p.category !== industryFilterSlug) return false;
-    if (!q) return true;
-    return (
-      p.name.toLowerCase().includes(q) ||
-      p.categoryName.toLowerCase().includes(q) ||
-      p.finish.toLowerCase().includes(q) ||
-      p.material.toLowerCase().includes(q) ||
-      p.sku.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q)
-    );
-  });
-
-  if (totalEl) totalEl.textContent = String(getAllProducts().length);
-  if (countEl) countEl.textContent = `Showing ${list.length} ${list.length === 1 ? "product" : "products"}`;
-  grid.innerHTML = "";
-
-  if (!list.length) {
-    const empty = createEl("div", "empty-state");
-    empty.appendChild(createEl("h3", "", "No Matching Designs Found"));
-    empty.appendChild(createEl("p", "", "Try clearing your search term or selecting another category."));
-    const resetBtn = createEl("button", "btn btn--primary", "Show All Products");
-    resetBtn.type = "button";
-    resetBtn.addEventListener("click", () => {
-      industryQuery = "";
-      industryFilterSlug = "all";
-      const s = document.getElementById("industrySearch");
-      if (s) s.value = "";
-      updateIndustryTabs();
-      renderIndustryGrid();
-    });
-    empty.appendChild(resetBtn);
-    grid.appendChild(empty);
+  if (!products.length) {
+    band.style.display = "none";
     return;
   }
+  band.style.display = "";
 
+  // Dynamic ambient flanking words matching the active category
+  const ambL = document.getElementById("catShelfAmbientL");
+  const ambR = document.getElementById("catShelfAmbientR");
+  if (cat && ambL && ambR) {
+    const words = cat.name.replace(/&/g, " ").trim().split(/\s+/).filter(Boolean);
+    ambL.textContent = (words[0] || "BRIJ").toUpperCase().slice(0, 8);
+    ambR.textContent = (words[1] || "CERAMIC").toUpperCase().slice(0, 8);
+  }
+
+  catShelfState.productsRef = products;
+  catShelfState.activeIndex = Math.min(Math.floor(products.length / 2), products.length - 1);
+  if (products.length <= 6) catShelfState.activeIndex = Math.floor(products.length / 2);
+
+  if (scrubWrap) scrubWrap.style.display = products.length > 1 ? "" : "none";
+
+  const tones = ["olive", "cream", "sage", "espresso"];
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const frag = document.createDocumentFragment();
-  list.forEach((p, idx) => frag.appendChild(createProductCard(p, list, idx)));
-  grid.appendChild(frag);
+  track.innerHTML = "";
+
+  products.forEach((p, idx) => {
+    const btn = createEl("button", "shelf-book");
+    btn.type = "button";
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-label", `${p.name} — ${p.finish}`);
+
+    const spine = createEl("div", `shelf-spine shelf-spine--${tones[idx % tones.length]}`);
+    const shortCode = (p.sku || "").split("-").pop() || String(idx + 1).padStart(2, "0");
+    spine.innerHTML = `<span class="shelf-spine-code">${shortCode}</span><span class="shelf-spine-title">${p.name}</span><span class="shelf-spine-dot"></span>`;
+
+    const cover = createEl("div", "shelf-cover");
+    const img = document.createElement("img");
+    img.src = p.imageUrl;
+    img.alt = `${p.name} — ${p.categoryName}`;
+    img.loading = Math.abs(idx - catShelfState.activeIndex) <= 3 ? "eager" : "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    cover.appendChild(img);
+    wireImageResilience(img, cover, p.name, p.categoryName);
+    cover.appendChild(createEl("div", "shelf-cover-badge", p.finish || "Tap to Open"));
+
+    btn.append(spine, cover);
+
+    if (canHover) {
+      btn.addEventListener("pointerenter", () => {
+        if (!catShelfState.spotlightOpen && catShelfState.activeIndex !== idx) {
+          setCatShelfActive(idx, false);
+        }
+      });
+    }
+
+    btn.addEventListener("click", () => {
+      if (catShelfState.activeIndex === idx) {
+        setCatShelfSpotlight(true);
+      } else {
+        setCatShelfActive(idx, false);
+      }
+    });
+
+    frag.appendChild(btn);
+  });
+
+  track.appendChild(frag);
+  setCatShelfSpotlight(false);
+  updateCategoryShelfPositions();
 }
 
-/* --------------------------------------------------------------------------
-   DEDICATED CATEGORY VIEW (7 Independent Galleries)
-   -------------------------------------------------------------------------- */
 function renderCategoryView(slug) {
   const cat = getCategoryBySlug(slug);
   document.getElementById("catBreadcrumbName").textContent = cat.name;
@@ -521,48 +1332,21 @@ function renderCategoryView(slug) {
 }
 
 function renderCategoryGrid(slug) {
-  const grid = document.getElementById("categoryProductGrid");
-  const countEl = document.getElementById("catResultCount");
-  if (!grid) return;
-
-  const q = categoryQuery.trim().toLowerCase();
+  const cat = getCategoryBySlug(slug);
   const allInCat = getProductsByCategory(slug);
-  const filtered = q
-    ? allInCat.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.finish.toLowerCase().includes(q) ||
-          p.material.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q)
-      )
-    : allInCat;
+  categoryMuseumProductsRef = allInCat;
 
-  if (countEl) {
-    countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "design" : "designs"}`;
-  }
-  grid.innerHTML = "";
-
-  if (!filtered.length) {
-    const empty = createEl("div", "empty-state");
-    empty.appendChild(createEl("h3", "", "No Designs Match Your Filter"));
-    empty.appendChild(createEl("p", "", "Clear your search filter to view all ceramic designs in this category."));
-    const clearBtn = createEl("button", "btn btn--primary", "Reset Filter");
-    clearBtn.type = "button";
-    clearBtn.addEventListener("click", () => {
-      categoryQuery = "";
-      const s = document.getElementById("catSearch");
-      if (s) s.value = "";
-      renderCategoryGrid(slug);
-    });
-    empty.appendChild(clearBtn);
-    grid.appendChild(empty);
-    return;
-  }
-
-  const frag = document.createDocumentFragment();
-  filtered.forEach((p, idx) => frag.appendChild(createProductCard(p, filtered, idx)));
-  grid.appendChild(frag);
+  renderCategoryShelf(allInCat, cat);
+  categoryMuseum.render(
+    allInCat.map((p) => ({
+      eyebrow: `${p.categoryName} · ${p.finish}`,
+      title: p.name,
+      desc: p.description,
+      meta: [p.sku, p.material, p.dimensions].filter(Boolean),
+      imageUrl: p.imageUrl
+    })),
+    Math.min(Math.floor(allInCat.length / 2), Math.max(0, allInCat.length - 1))
+  );
 }
 
 /* --------------------------------------------------------------------------
@@ -620,6 +1404,20 @@ function closeProductModal() {
   document.body.style.overflow = "";
 }
 
+function preloadAdjacentImages(list, index) {
+  if (!list || list.length <= 1) return;
+  const len = list.length;
+  [-1, 1].forEach((d) => {
+    const neighbor = list[(index + d + len) % len];
+    if (neighbor && neighbor.imageUrl) {
+      const pre = new Image();
+      pre.decoding = "async";
+      pre.referrerPolicy = "no-referrer";
+      pre.src = neighbor.imageUrl;
+    }
+  });
+}
+
 function updateProductModalContent() {
   const p = currentModalList[currentModalIndex];
   if (!p) return;
@@ -628,12 +1426,16 @@ function updateProductModalContent() {
   const existingFallback = wrap.querySelector(".img-fallback");
   if (existingFallback) existingFallback.remove();
 
+  wrap.style.setProperty("--modal-bg-url", `url("${p.imageUrl}")`);
+
   const img = document.getElementById("pmImg");
   img.style.display = "block";
+  img.decoding = "async";
   img.classList.remove("is-loaded");
   img.src = p.imageUrl;
   img.alt = `${p.name} — ${p.categoryName}`;
   wireImageResilience(img, wrap, p.name, p.categoryName);
+  preloadAdjacentImages(currentModalList, currentModalIndex);
 
   document.getElementById("pmKicker").textContent = `${p.categoryName} · ${p.sku}`;
   document.getElementById("pmTitle").textContent = p.name;
@@ -658,6 +1460,9 @@ function stepProductModal(delta) {
   if (!currentModalList.length) return;
   currentModalIndex = (currentModalIndex + delta + currentModalList.length) % currentModalList.length;
   updateProductModalContent();
+  if (typeof window.__brijSlideBgTo === "function") {
+    window.__brijSlideBgTo(currentModalIndex, delta >= 0 ? 1 : -1);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -689,15 +1494,26 @@ function updateGalleryModalContent() {
   const oldFallback = wrap.querySelector(".img-fallback");
   if (oldFallback) oldFallback.remove();
 
+  wrap.style.setProperty("--modal-bg-url", `url("${item.imageUrl}")`);
+
   const img = document.getElementById("gmImg");
   img.style.display = "block";
+  img.decoding = "async";
+  img.classList.remove("is-loaded");
   img.src = item.imageUrl;
   img.alt = item.title;
   wireImageResilience(img, wrap, item.title, item.stage);
+  preloadAdjacentImages(currentGalleryList, currentGalleryIndex);
 
   document.getElementById("gmStage").textContent = item.stage;
   document.getElementById("gmTitle").textContent = item.title;
   document.getElementById("gmDesc").textContent = item.description;
+
+  const showNav = currentGalleryList.length > 1;
+  const gPrev = document.getElementById("gmPrev");
+  const gNext = document.getElementById("gmNext");
+  if (gPrev) gPrev.style.display = showNav ? "inline-flex" : "none";
+  if (gNext) gNext.style.display = showNav ? "inline-flex" : "none";
 }
 
 function stepGalleryModal(delta) {
@@ -814,7 +1630,8 @@ function populateSharedLists() {
 function init() {
   populateSharedLists();
   renderHomeHeroAndFeatures();
-  renderCollectionsCategoryGrid();
+  renderCollectionsShelf();
+  renderCollectionsMuseum();
   renderAboutMachines();
   initContactForm();
   initLuxuryEffects();
@@ -835,18 +1652,6 @@ function init() {
   document.getElementById("mobileMenuClose")?.addEventListener("click", closeMobileDrawer);
   document.getElementById("mobileNavDrawer")?.addEventListener("click", (e) => {
     if (e.target.id === "mobileNavDrawer") closeMobileDrawer();
-  });
-
-  // Search inputs
-  document.getElementById("industrySearch")?.addEventListener("input", (e) => {
-    industryQuery = e.target.value;
-    renderIndustryGrid();
-    refreshRevealObserver();
-  });
-  document.getElementById("catSearch")?.addEventListener("input", (e) => {
-    categoryQuery = e.target.value;
-    renderCategoryGrid(activeCategorySlug);
-    refreshRevealObserver();
   });
 
   // Product modal controls
@@ -877,6 +1682,32 @@ function init() {
   document.getElementById("galleryModal")?.addEventListener("click", (e) => {
     if (e.target.id === "galleryModal") closeGalleryModal();
   });
+
+  // Smooth horizontal touch swipe inside Product & Gallery lightbox modals
+  const wireModalSwipe = (wrapId, stepFn) => {
+    const el = document.getElementById(wrapId);
+    if (!el) return;
+    let sx = 0;
+    let sy = 0;
+    let locked = false;
+    el.addEventListener("touchstart", (e) => {
+      if (!e.touches.length) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      locked = false;
+    }, { passive: true });
+    el.addEventListener("touchmove", (e) => {
+      if (!e.touches.length || locked) return;
+      const dx = e.touches[0].clientX - sx;
+      const dy = e.touches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        locked = true;
+        stepFn(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  };
+  wireModalSwipe("pmMediaWrap", stepProductModal);
+  wireModalSwipe("gmMediaWrap", stepGalleryModal);
 
   // Keyboard navigation for modals & drawer
   document.addEventListener("keydown", (e) => {
@@ -969,6 +1800,10 @@ function refreshRevealObserver() {
       revealObserver.observe(el);
     }
   });
+
+  if (typeof window.__brijRefreshPhotoZoom === "function") {
+    window.__brijRefreshPhotoZoom();
+  }
 }
 
 function animateHeroCounter() {
@@ -992,20 +1827,20 @@ function animateHeroCounter() {
 }
 
 function initLuxuryEffects() {
-  // Inject 3D scroll-driven 12-scene ceramic-industry backgrounds (machines, factory lines, craft & products)
+  // Inject 3D scroll-driven 12-scene Olive Green & Cream ceramic-industry backgrounds
   const BG_SCENES = [
-    { src: "/src/assets/images/hero_red_sculpture_stage_1798269019454.jpg", tone: "studio" },
-    { src: "/src/assets/images/bg_ceramic_glaze_pour_1798342714734.jpg", tone: "studio" },
+    { src: "/src/assets/images/hero_olive_cream_stage_1798351909638.jpg", tone: "studio" },
+    { src: "/src/assets/images/bg_olive_glaze_pour_1798351911220.jpg", tone: "studio" },
     { src: "/src/assets/images/machine_mixing_drum_1798105162465.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_ceramic_bisque_shelves_1798342716144.jpg", tone: "studio" },
+    { src: "/src/assets/images/bg_olive_bisque_shelves_1798351911064.jpg", tone: "studio" },
     { src: "/src/assets/images/machine_hydraulic_press_1798105164781.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_ceramic_hand_painting_1798342715336.jpg", tone: "studio" },
+    { src: "/src/assets/images/bg_olive_hand_painting_1798351911893.jpg", tone: "studio" },
     { src: "/src/assets/images/machine_mug_maker_1798105162931.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_ceramic_conveyor_line_1798342716467.jpg", tone: "studio" },
+    { src: "/src/assets/images/bg_olive_conveyor_line_1798351912588.jpg", tone: "studio" },
     { src: "/src/assets/images/machine_glaze_booth_1798105162713.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_ceramic_planter_gallery_1798342715051.jpg", tone: "studio" },
+    { src: "/src/assets/images/bg_olive_planter_gallery_1798351912154.jpg", tone: "studio" },
     { src: "/src/assets/images/machine_heating_chamber_1798105165786.jpg", tone: "machine-warm" },
-    { src: "/src/assets/images/bg_red_kiln_artisan_1798269021673.jpg", tone: "studio" },
+    { src: "/src/assets/images/about_ceramic_factory_hall_1798105162192.jpg", tone: "machine" },
   ];
   let bg3dNodes = [];
   let bg3dImgs = [];
@@ -1017,7 +1852,7 @@ function initLuxuryEffects() {
     bg3d.innerHTML =
       BG_SCENES.map(
         (scene, i) =>
-          `<div class="bg3d-layer${i === 0 ? " is-active" : ""}" data-scene="${i}" data-tone="${scene.tone}"><img src="${scene.src}" alt="" decoding="async" referrerpolicy="no-referrer" loading="${i < 3 ? "eager" : "lazy"}" /></div>`
+          `<div class="bg3d-layer${i === 0 ? " is-active" : ""}" data-scene="${i}" data-tone="${scene.tone}" style="background-image:url('${scene.src}');opacity:${i === 0 ? "1" : "0"};"><img src="${scene.src}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" /></div>`
       ).join("") + `<div class="bg3d-scrim"></div>`;
     document.body.prepend(bg3d);
     bg3dNodes = Array.from(bg3d.querySelectorAll(".bg3d-layer"));
@@ -1027,7 +1862,7 @@ function initLuxuryEffects() {
     bg3dImgs = Array.from(document.querySelectorAll("#scrollBg3D .bg3d-layer img"));
   }
 
-  // Keep a very lightweight subtle red silk sheen over the 3D scenes (zero SVG blur filters)
+  // Keep a very lightweight subtle olive-and-cream silk sheen softly ABOVE the 3D scenes (zero SVG blur filters)
   if (!document.getElementById("emeraldSilkBg")) {
     const silk = document.createElement("div");
     silk.id = "emeraldSilkBg";
@@ -1037,18 +1872,23 @@ function initLuxuryEffects() {
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="85%">
-            <stop offset="0%" stop-color="#ff8599" stop-opacity="0"/>
-            <stop offset="35%" stop-color="#d9213e" stop-opacity="0.34"/>
-            <stop offset="52%" stop-color="#ffe5ea" stop-opacity="0.48"/>
-            <stop offset="72%" stop-color="#8f0f24" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#2b040a" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#e5edd5" stop-opacity="0"/>
+            <stop offset="35%" stop-color="#879e58" stop-opacity="0.28"/>
+            <stop offset="52%" stop-color="#f7f1e1" stop-opacity="0.38"/>
+            <stop offset="72%" stop-color="#4e6132" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#182012" stop-opacity="0"/>
           </linearGradient>
         </defs>
         <path d="M-120,690 C220,520 420,860 820,610 C1120,420 1280,540 1560,310" fill="none" stroke="url(#ribbonMain)" stroke-width="24" opacity="0.1"/>
-        <path d="M-120,690 C220,520 420,860 820,610 C1120,420 1280,540 1560,310" fill="none" stroke="url(#ribbonMain)" stroke-width="2" opacity="0.42"/>
+        <path d="M-120,690 C220,520 420,860 820,610 C1120,420 1280,540 1560,310" fill="none" stroke="url(#ribbonMain)" stroke-width="2" opacity="0.4"/>
       </svg>
     `;
-    document.body.prepend(silk);
+    const bg3dRef = document.getElementById("scrollBg3D");
+    if (bg3dRef && bg3dRef.parentNode) {
+      bg3dRef.parentNode.insertBefore(silk, bg3dRef.nextSibling);
+    } else {
+      document.body.prepend(silk);
+    }
   }
 
   const progressBar = document.getElementById("scrollProgress");
@@ -1067,7 +1907,6 @@ function initLuxuryEffects() {
     if (hash.startsWith("#contact")) return 0.82;
     if (hash.startsWith("#about")) return 0.91;
     if (hash.startsWith("#collections") || hash.startsWith("#category")) return 0.45;
-    if (hash.startsWith("#industry")) return 0.18;
     return 0;
   };
 
@@ -1082,8 +1921,100 @@ function initLuxuryEffects() {
     }
   };
 
+  let slideSceneMode = false;
+  let slideSceneIndex = -1;
+  let slideCleanupTimer = 0;
+  const bg3dHost = document.getElementById("scrollBg3D");
+
+  const slideBgTo = (targetIdx, dir = 1) => {
+    if (!bg3dNodes.length || !bg3dHost) return;
+    const count = bg3dNodes.length;
+    const nextIdx = ((targetIdx % count) + count) % count;
+    if (nextIdx === slideSceneIndex && slideSceneMode) return;
+
+    const prevIdx = slideSceneIndex >= 0 ? slideSceneIndex : 0;
+    const stepDir = dir >= 0 ? 1 : -1;
+    slideSceneMode = true;
+    slideSceneIndex = nextIdx;
+    preloadNearbyScenes(nextIdx);
+
+    const incoming = bg3dNodes[nextIdx];
+    const outgoing = prevIdx !== nextIdx ? bg3dNodes[prevIdx] : null;
+    if (!incoming) return;
+
+    clearTimeout(slideCleanupTimer);
+
+    if (reducedMotion) {
+      bg3dNodes.forEach((n, i) => {
+        n.classList.toggle("is-active", i === nextIdx);
+        n.style.opacity = i === nextIdx ? "1" : "0";
+        n.style.transform = "translate3d(0, 0, 0)";
+        n.style.zIndex = i === nextIdx ? "1" : "0";
+      });
+      return;
+    }
+
+    // Clear unrelated layers cleanly without interrupting incoming/outgoing glide
+    bg3dNodes.forEach((n, i) => {
+      if (i !== nextIdx && i !== prevIdx) {
+        n.classList.remove("is-active");
+        n.style.opacity = "0";
+        n.style.zIndex = "0";
+        n.style.transform = "translate3d(0, 0, 0) scale(1.04)";
+      }
+    });
+
+    // Stage incoming off-axis in slide direction with transitions paused for 1 crisp paint
+    bg3dHost.classList.remove("is-sliding");
+    incoming.style.zIndex = "2";
+    incoming.style.visibility = "visible";
+    incoming.style.opacity = "0.18";
+    incoming.style.transform = `translate3d(${stepDir * 12}%, 0, 0) scale(1.08)`;
+    if (outgoing) {
+      outgoing.style.zIndex = "1";
+      outgoing.style.visibility = "visible";
+      outgoing.style.opacity = "1";
+      outgoing.style.transform = "translate3d(0, 0, 0) scale(1.04)";
+    }
+
+    // Commit reflow once so the horizontal slide animates smoothly at 60/120fps
+    void incoming.offsetWidth;
+    bg3dHost.classList.add("is-sliding");
+
+    incoming.classList.add("is-active");
+    incoming.style.opacity = "1";
+    incoming.style.transform = "translate3d(0, 0, 0) scale(1.04)";
+
+    if (outgoing) {
+      outgoing.classList.remove("is-active");
+      outgoing.style.opacity = "0";
+      outgoing.style.transform = `translate3d(${stepDir * -10}%, 0, 0) scale(1.08)`;
+    }
+
+    slideCleanupTimer = setTimeout(() => {
+      if (outgoing && slideSceneIndex !== prevIdx) {
+        outgoing.style.zIndex = "0";
+        outgoing.style.transform = "translate3d(0, 0, 0) scale(1.04)";
+      }
+      bg3dHost.classList.remove("is-sliding");
+    }, 880);
+  };
+
   const applyBg3D = (scrollPct) => {
     if (!bg3dNodes.length) return;
+    if (slideSceneMode) {
+      const hash = window.location.hash || "#home";
+      if (hash.startsWith("#collections") || hash.startsWith("#category")) {
+        return; // Keep the slid background scene pinned while exploring the collection
+      }
+      slideSceneMode = false;
+      slideSceneIndex = -1;
+      bg3dHost?.classList.remove("is-sliding");
+      bg3dNodes.forEach((n) => {
+        n.style.zIndex = "";
+      });
+    }
+
     const count = bg3dNodes.length;
     const offset = getViewSceneOffset();
     const mapped = Math.min(1, Math.max(0, scrollPct * (1 - offset * 0.5) + offset));
@@ -1096,56 +2027,216 @@ function initLuxuryEffects() {
       const dist = i - exact;
       const absDist = Math.abs(dist);
       // Crisp cinematic cross-fade so each of the 12 ceramic scenes stands out clearly on scroll
-      const opacity = absDist >= 0.9 ? 0 : Math.max(0, 1 - absDist / 0.9);
+      const opacity = absDist >= 0.92 ? 0 : Math.max(0, 1 - absDist / 0.92);
       const node = bg3dNodes[i];
       if (opacity <= 0.005) {
         if (node.style.opacity !== "0") {
           node.style.opacity = "0";
-          node.style.visibility = "hidden";
         }
+        node.style.pointerEvents = "none";
+        node.classList.remove("is-active");
         continue;
       }
+      node.classList.add("is-active");
       node.style.visibility = "visible";
       node.style.opacity = opacity.toFixed(3);
       if (!reducedMotion) {
-        // 3D depth zoom & subtle architectural tilt on desktop; gentle framing-safe parallax on mobile phones
-        const scale = isDesktop ? 1.04 + absDist * 0.1 + 0.03 : 1.01 + absDist * 0.02;
-        const ty = dist * (isDesktop ? 36 : 10);
-        const rx = isDesktop ? Math.max(-4, Math.min(4, dist * 3.4 + mouseTiltY)) : 0;
-        const ry = isDesktop ? mouseTiltX : 0;
-        node.style.transform = isDesktop
-          ? `translate3d(${(ry * -3.2).toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
-          : `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        // Smooth GPU parallax & scale (no preserve-3d/rotateX clipping bugs on iOS Safari)
+        const scale = isDesktop ? 1.04 + absDist * 0.07 : 1.02 + absDist * 0.025;
+        const tx = isDesktop ? mouseTiltX * -4.2 : 0;
+        const ty = dist * (isDesktop ? 28 : 10) + (isDesktop ? mouseTiltY * 3.0 : 0);
+        node.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       } else {
-        node.style.transform = "none";
+        node.style.transform = "translate3d(0, 0, 0)";
       }
     }
   };
+  window.__brijApplyBg3D = () => applyBg3D(lastProgress);
+  window.__brijSlideBgTo = slideBgTo;
+  window.__brijOnRouteBg = (view) => {
+    if (view !== "collections" && view !== "category") {
+      slideSceneMode = false;
+      slideSceneIndex = -1;
+      bg3dHost?.classList.remove("is-sliding");
+      bg3dNodes.forEach((n) => {
+        n.style.zIndex = "";
+      });
+    } else if (!slideSceneMode) {
+      // Seed starting scene index on first entry to Collections / Category
+      const count = bg3dNodes.length || 12;
+      slideSceneIndex = Math.round(getViewSceneOffset() * (count - 1));
+    }
+    applyBg3D(lastProgress);
+  };
 
-  // Scroll progress bar + header shadow + back-to-top + subtle hero parallax + 3D background crossfade
+
+
+  // Inject floating olive-green & warm-cream glossy bubbles across the whole site (pure CSS GPU animation)
+  if (!document.getElementById("floatingBubbles") && !reducedMotion) {
+    const bubblesWrap = document.createElement("div");
+    bubblesWrap.id = "floatingBubbles";
+    bubblesWrap.className = "floating-bubbles";
+    bubblesWrap.setAttribute("aria-hidden", "true");
+
+    // Evenly distributed horizontal slots with varied sizes, sway, durations & negative delays for instant presence
+    const bubbleSpecs = [
+      { left: 5, size: 14, dur: 17, delay: -3, sway: 14, tone: "cream", mob: true },
+      { left: 11, size: 9, dur: 14, delay: -10, sway: -12, tone: "olive", mob: true },
+      { left: 16, size: 22, dur: 22, delay: -7, sway: 18, tone: "sage", mob: false },
+      { left: 22, size: 11, dur: 16, delay: -12, sway: -10, tone: "cream", mob: true },
+      { left: 27, size: 7, dur: 13, delay: -5, sway: 12, tone: "olive", mob: false },
+      { left: 32, size: 16, dur: 19, delay: -15, sway: -16, tone: "olive", mob: true },
+      { left: 38, size: 10, dur: 15, delay: -2, sway: 10, tone: "cream", mob: true },
+      { left: 43, size: 24, dur: 24, delay: -18, sway: -14, tone: "sage", mob: false },
+      { left: 48, size: 8, dur: 14, delay: -8, sway: 14, tone: "olive", mob: true },
+      { left: 54, size: 13, dur: 18, delay: -13, sway: -12, tone: "cream", mob: true },
+      { left: 59, size: 19, dur: 21, delay: -4, sway: 16, tone: "olive", mob: false },
+      { left: 64, size: 10, dur: 15, delay: -11, sway: -10, tone: "sage", mob: true },
+      { left: 69, size: 26, dur: 25, delay: -16, sway: 14, tone: "cream", mob: false },
+      { left: 74, size: 12, dur: 17, delay: -6, sway: -16, tone: "olive", mob: true },
+      { left: 79, size: 8, dur: 13, delay: -9, sway: 12, tone: "cream", mob: true },
+      { left: 84, size: 18, dur: 20, delay: -14, sway: -14, tone: "sage", mob: false },
+      { left: 89, size: 11, dur: 16, delay: -1, sway: 10, tone: "cream", mob: true },
+      { left: 94, size: 15, dur: 19, delay: -11, sway: -12, tone: "olive", mob: true },
+      { left: 8, size: 12, dur: 20, delay: -17, sway: 12, tone: "sage", mob: false },
+      { left: 46, size: 13, dur: 18, delay: -6, sway: 14, tone: "cream", mob: true },
+      { left: 71, size: 9, dur: 15, delay: -3, sway: -10, tone: "olive", mob: true },
+      { left: 92, size: 20, dur: 23, delay: -19, sway: 16, tone: "cream", mob: false },
+    ];
+
+    bubblesWrap.innerHTML = bubbleSpecs
+      .map(
+        (b) =>
+          `<span class="float-bubble float-bubble--${b.tone}${b.mob ? "" : " is-desktop-only"}" style="left:${b.left}%;--b-size:${b.size}px;--b-dur:${b.dur}s;--b-delay:${b.delay}s;--b-sway:${b.sway}px;"></span>`
+      )
+      .join("");
+    document.body.appendChild(bubblesWrap);
+  }
+
+  // Universal scroll-zoom engine: only animates photos currently intersecting the viewport (silky 60/120fps)
+  const PHOTO_ZOOM_SELECTOR =
+    ".product-media-btn img, .category-card-media img, .gallery-media img, .split-media img, .exterior-media img, .hero-chip-thumb img";
+  const heroBgImgEl = document.querySelector(".hero-bg-img");
+  const activeZoomImgs = new Set();
+  const observedZoomImgs = new WeakSet();
+  let photoZoomObserver = null;
+
+  const updateVisiblePhotoZoom = (scrollTop) => {
+    if (reducedMotion) return;
+    const isPhone = window.innerWidth <= 640;
+    const vh = window.innerHeight || 760;
+
+    // 1. Hero background smooth scroll-linked zoom-in
+    if (heroBgImgEl) {
+      const heroEnd = isPhone ? 520 : 920;
+      if (scrollTop <= heroEnd) {
+        const hp = Math.min(1, Math.max(0, scrollTop / heroEnd));
+        const hScale = 1 + hp * (isPhone ? 0.1 : 0.15);
+        heroBgImgEl.style.setProperty("--hero-zoom", hScale.toFixed(4));
+      }
+    }
+
+    // 2. Gentle scroll-linked zoom so uncropped products stay 100% inside their rounded boxes
+    const zoomRange = isPhone ? 0.05 : 0.075;
+    const baseScale = 1.0;
+    activeZoomImgs.forEach((img) => {
+      if (!img.isConnected) {
+        activeZoomImgs.delete(img);
+        return;
+      }
+      const rect = img.getBoundingClientRect();
+      const total = vh + rect.height;
+      const t = total > 0 ? Math.min(1, Math.max(0, (vh - rect.top) / total)) : 0.5;
+      const scale = baseScale + t * zoomRange;
+      img.style.setProperty("--pz-scale", scale.toFixed(4));
+    });
+  };
+
+  const refreshPhotoZoomObserver = () => {
+    if (reducedMotion || !("IntersectionObserver" in window)) return;
+    if (!photoZoomObserver) {
+      photoZoomObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const img = entry.target;
+            if (entry.isIntersecting) {
+              activeZoomImgs.add(img);
+              img.classList.add("is-pz-active");
+            } else {
+              activeZoomImgs.delete(img);
+              img.classList.remove("is-pz-active");
+            }
+          });
+          updateVisiblePhotoZoom(window.scrollY || document.documentElement.scrollTop || 0);
+        },
+        { threshold: 0, rootMargin: "120px 0px 120px 0px" }
+      );
+    }
+
+    const activeView = document.querySelector(".view-section.is-active") || document;
+    const imgs = activeView.querySelectorAll(PHOTO_ZOOM_SELECTOR);
+    imgs.forEach((img) => {
+      if (!observedZoomImgs.has(img)) {
+        observedZoomImgs.add(img);
+        photoZoomObserver.observe(img);
+      }
+    });
+    updateVisiblePhotoZoom(window.scrollY || document.documentElement.scrollTop || 0);
+  };
+
+  window.__brijRefreshPhotoZoom = refreshPhotoZoomObserver;
+  refreshPhotoZoomObserver();
+
+  // Cache viewport & document scroll dimensions so onScroll performs zero synchronous layout thrashing
+  let cachedWinW = window.innerWidth || 1200;
+  let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const refreshScrollMetrics = () => {
+    cachedWinW = window.innerWidth || 1200;
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  };
+  if ("ResizeObserver" in window) {
+    const docRO = new ResizeObserver(refreshScrollMetrics);
+    docRO.observe(document.documentElement);
+  }
+
+  // Scroll progress bar + header shadow + back-to-top + subtle hero parallax + 3D background crossfade + photo zoom
   let scrollTicking = false;
   const onScroll = () => {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+      const pct = Math.min(1, Math.max(0, scrollTop / cachedMaxScroll));
       lastProgress = pct;
-      if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(2)}%`;
+      if (progressBar) progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
       if (header) header.classList.toggle("is-scrolled", scrollTop > 24);
       if (topBtn) topBtn.classList.toggle("is-visible", scrollTop > 420);
-      if (parallaxWrap && !reducedMotion && scrollTop < 1100 && window.innerWidth > 640) {
+      if (parallaxWrap && !reducedMotion && scrollTop < 1100 && cachedWinW > 640) {
         parallaxWrap.style.setProperty("--hero-parallax", `${(scrollTop * 0.2).toFixed(1)}px`);
-      } else if (parallaxWrap && window.innerWidth <= 640) {
+      } else if (parallaxWrap && cachedWinW <= 640) {
         parallaxWrap.style.setProperty("--hero-parallax", "0px");
       }
       applyBg3D(pct);
+      updateVisiblePhotoZoom(scrollTop);
       scrollTicking = false;
     });
   };
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("hashchange", () => requestAnimationFrame(() => applyBg3D(lastProgress)));
+  window.addEventListener(
+    "resize",
+    () => {
+      refreshScrollMetrics();
+      updateVisiblePhotoZoom(window.scrollY || document.documentElement.scrollTop || 0);
+    },
+    { passive: true }
+  );
+  window.addEventListener("hashchange", () =>
+    requestAnimationFrame(() => {
+      refreshScrollMetrics();
+      applyBg3D(lastProgress);
+      refreshPhotoZoomObserver();
+    })
+  );
   onScroll();
 
   // Subtle 3D mouse depth shift on desktop (lightweight, zero layout cost)
@@ -1442,11 +2533,6 @@ function initLuxuryEffects() {
       }
     });
   }
-
-  // Re-trigger staggered reveals whenever industry filter tab buttons are clicked
-  document.getElementById("industryFilterTabs")?.addEventListener("click", () => {
-    setTimeout(refreshRevealObserver, 16);
-  });
 
   animateHeroCounter();
 }

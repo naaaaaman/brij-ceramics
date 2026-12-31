@@ -15,7 +15,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0B0406" />
+    <meta name="theme-color" content="#182012" />
 
     <!-- Luxury Typography: Cinzel (Imperial Display) + Plus Jakarta Sans (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +40,6 @@
 
         <nav class="desktop-nav" aria-label="Primary Navigation">
           <a href="#home" class="nav-link is-active" data-route="home">Home</a>
-          <a href="#industry-products" class="nav-link" data-route="industry-products">Industry</a>
           <a href="#collections" class="nav-link" data-route="collections">Collections</a>
           <a href="#about" class="nav-link" data-route="about">About Us</a>
         </nav>
@@ -82,7 +81,6 @@
 
         <nav class="mobile-nav-links" aria-label="Mobile Navigation">
           <a href="#home" class="mobile-nav-link" data-route="home">Home</a>
-          <a href="#industry-products" class="mobile-nav-link" data-route="industry-products">Industry Products</a>
           <a href="#collections" class="mobile-nav-link" data-route="collections">Product Collections</a>
           <a href="#about" class="mobile-nav-link" data-route="about">About Us</a>
           <a href="#contact" class="mobile-nav-link" data-route="contact">Contact Us</a>
@@ -112,8 +110,8 @@
           <div class="hero-bg-wrap" id="heroParallaxWrap" aria-hidden="true">
             <img
               class="hero-bg-img"
-              src="/src/assets/images/hero_red_sculpture_stage_1798269019454.jpg"
-              alt="Ivory and gold porcelain teapot, glossy ruby red vase with white orchids, and burgundy gold-rimmed plates on veined black marble against a glowing crimson Venetian plaster wall"
+              src="/src/assets/images/hero_olive_cream_stage_1798351909638.jpg"
+              alt="Glossy warm cream porcelain teapot with gold rim, deep olive green ceramic vase with ivory blossoms and olive branches, and stacked olive-and-cream dinner plates on cream travertine marble against a sunlit olive plaster wall"
               decoding="async"
               referrerpolicy="no-referrer"
             />
@@ -202,9 +200,6 @@
                   consistent finishing, and export-ready packaging for trade buyers.
                 </p>
               </div>
-              <a href="#industry-products" class="btn btn--outline-dark" data-route="industry-products">
-                Browse All Industry Products
-              </a>
             </div>
 
             <div class="category-grid" id="homeCategoryGrid"></div>
@@ -219,7 +214,7 @@
                 <img
                   id="homeFactoryFeatureImg"
                   src=""
-                  alt="Master artisan shaping ceramic clay on a traditional wheel at Khurja craft workshop"
+                  alt="Automated olive-green and stainless-steel ceramic rotary jiggering and forming machine shaping porcelain bowls, cups, and plates at BRIJ CERAMIC"
                   loading="lazy"
                   decoding="async"
                   referrerpolicy="no-referrer"
@@ -393,70 +388,7 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: INDUSTRY PRODUCTS ==================== -->
-      <section class="view-section" id="view-industry-products" aria-label="Industry Products">
-        <div class="page-banner">
-          <div class="container">
-            <nav class="breadcrumbs" aria-label="Breadcrumb">
-              <a href="#home" data-route="home">Home</a>
-              <span class="breadcrumb-sep">/</span>
-              <span>Industry Products</span>
-            </nav>
-            <h1 class="page-banner-title">Industry Products &amp; Wholesale Lines</h1>
-            <p class="page-banner-desc">
-              Explore every commercial ceramic silhouette manufactured by BRIJ CERAMIC for hotels, cafes,
-              retail chains, garden centers, gifting houses, and home-decor distributors across all seven categories.
-            </p>
-          </div>
-        </div>
-
-        <div class="band band--dark" style="padding-block: 0;">
-          <div class="container">
-            <div class="metrics-strip">
-              <div>
-                <div class="metric-val tabular-nums" id="indTotalCount">294</div>
-                <div class="metric-label">Verified Catalog Items</div>
-              </div>
-              <div>
-                <div class="metric-val tabular-nums">7</div>
-                <div class="metric-label">Product Categories</div>
-              </div>
-              <div>
-                <div class="metric-val tabular-nums">42+</div>
-                <div class="metric-label">Designs per Category</div>
-              </div>
-              <div>
-                <div class="metric-val">Export Grade</div>
-                <div class="metric-label">Multi-Layer Bulk Packing</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="band band--cream">
-          <div class="container">
-            <div class="catalog-toolbar">
-              <div class="filter-tabs" id="industryFilterTabs" role="tablist" aria-label="Filter industry products by category"></div>
-              <div class="toolbar-controls">
-                <div class="search-box">
-                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                  <input type="search" id="industrySearch" placeholder="Search by name, finish, material, or SKU..." aria-label="Search industry products" />
-                </div>
-                <div class="toolbar-right">
-                  <span class="result-count tabular-nums" id="industryResultCount">Showing 294 products</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="product-grid" id="industryProductGrid"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== VIEW 3: PRODUCT COLLECTIONS ==================== -->
+      <!-- ==================== VIEW 2: PRODUCT COLLECTIONS ==================== -->
       <section class="view-section" id="view-collections" aria-label="Product Collections">
         <div class="page-banner page-banner--green">
           <div class="container">
@@ -473,16 +405,115 @@
           </div>
         </div>
 
-        <div class="band band--cream">
-          <div class="container">
-            <div class="band-header">
-              <div>
-                <div class="eyebrow">Signature Collections</div>
-                <h2 class="section-heading">Choose a Dedicated Category Gallery</h2>
+        <!-- 3D Interactive Ceramic Collection Shelf (Hover / Swipe / Tap to Open) -->
+        <div class="band band--shelf" id="collectionShelfBand">
+          <div class="shelf-ambient-type shelf-ambient-type--left" aria-hidden="true">BRIJ</div>
+          <div class="shelf-ambient-type shelf-ambient-type--right" aria-hidden="true">KHURJA</div>
+
+          <div class="container shelf-container">
+            <div class="shelf-head">
+              <div class="eyebrow eyebrow--gold">Interactive 3D Archive</div>
+              <p class="shelf-hint">Hover or swipe along the spines · Tap the open cover for details</p>
+            </div>
+
+            <div class="col-shelf-stage" id="colShelfStage" tabindex="0" aria-label="Interactive 3D ceramic collection shelf">
+              <div class="col-shelf-track" id="colShelfTrack" role="listbox" aria-label="Ceramic collections and signature pieces"></div>
+              <div class="col-shelf-floor" aria-hidden="true"></div>
+
+              <!-- Split-Screen Spotlight View (matches click-to-open transition) -->
+              <div class="col-shelf-spotlight" id="colShelfSpotlight" aria-hidden="true">
+                <div class="col-spot-copy">
+                  <button type="button" class="col-spot-back" id="colSpotBack" aria-label="Back to 3D shelf">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Back to Shelf</span>
+                  </button>
+                  <div class="eyebrow eyebrow--gold" id="colSpotEyebrow">Collection</div>
+                  <h2 class="col-spot-title" id="colSpotTitle">Ceramic Edition</h2>
+                  <div class="gold-rule"></div>
+                  <p class="col-spot-desc" id="colSpotDesc"></p>
+                  <div class="col-spot-meta" id="colSpotMeta"></div>
+                  <div class="col-spot-actions">
+                    <button type="button" class="btn btn--gold" id="colSpotExplore">
+                      <span>Explore Collection</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="btn btn--ghost-light" id="colSpotPrevNext">Next Piece</button>
+                  </div>
+                </div>
+                <div class="col-spot-media-wrap">
+                  <div class="col-spot-cover" id="colSpotCover">
+                    <img id="colSpotImg" src="" alt="" decoding="async" referrerpolicy="no-referrer" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="category-grid category-grid--wide" id="collectionsCategoryGrid"></div>
+            <div class="col-shelf-caption" id="colShelfCaption">
+              <button type="button" class="col-shelf-nav" id="colShelfPrev" aria-label="Previous piece">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="col-shelf-caption-body">
+                <div class="col-shelf-title" id="colShelfTitle">Plates</div>
+                <div class="col-shelf-sub" id="colShelfSub">Signature Category · 42 Unique Designs</div>
+              </div>
+              <button type="button" class="col-shelf-nav" id="colShelfNext" aria-label="Next piece">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atmospheric Museum Gallery Showcase (Collections Tab) -->
+        <div class="band band--museum" id="colMuseumBand" aria-label="Collections Museum Gallery">
+          <div class="museum-stage" id="colMuseumStage" tabindex="0" aria-label="Cinematic ceramic collections gallery">
+            <div class="museum-backdrop" id="colMuseumBackdrop" aria-hidden="true"></div>
+            <div class="container museum-inner">
+              <div class="museum-copy" id="colMuseumCopy">
+                <div class="museum-meta-line">
+                  <span class="museum-index tabular-nums" id="colMuseumIndex">01 / 07</span>
+                  <span class="museum-eyebrow" id="colMuseumEyebrow">Signature Collection</span>
+                </div>
+                <h2 class="museum-title" id="colMuseumTitle">Cups &amp; Mugs</h2>
+                <div class="museum-rule"></div>
+                <p class="museum-desc" id="colMuseumDesc"></p>
+                <div class="museum-chips" id="colMuseumChips"></div>
+                <div class="museum-actions">
+                  <button type="button" class="btn btn--gold" id="colMuseumAction">
+                    <span>Open Gallery</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                  <div class="museum-arrows">
+                    <button type="button" class="museum-arrow" id="colMuseumPrev" aria-label="Previous collection">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="museum-arrow" id="colMuseumNext" aria-label="Next collection">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="museum-progress" aria-hidden="true">
+                  <span class="museum-progress-fill" id="colMuseumProgress"></span>
+                </div>
+              </div>
+              <div class="museum-ribbon" id="colMuseumRibbon" role="listbox" aria-label="Ceramic collection artworks"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -503,25 +534,141 @@
           </div>
         </div>
 
-        <div class="band band--cream">
+        <!-- Minimal Collection Tab Switcher -->
+        <div class="cat-tabs-strip">
           <div class="container">
-            <div class="catalog-toolbar">
-              <div class="filter-tabs" id="catQuickTabs" role="navigation" aria-label="Switch category gallery"></div>
-              <div class="toolbar-controls">
-                <div class="search-box">
-                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  </svg>
-                  <input type="search" id="catSearch" placeholder="Filter designs within this category..." aria-label="Search within category" />
+            <div class="filter-tabs" id="catQuickTabs" role="navigation" aria-label="Switch category gallery"></div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Product Shelf for ALL Products in This Category -->
+        <div class="band band--shelf band--shelf-cat" id="catShelfBand">
+          <div class="shelf-ambient-type shelf-ambient-type--left" id="catShelfAmbientL" aria-hidden="true">BRIJ</div>
+          <div class="shelf-ambient-type shelf-ambient-type--right" id="catShelfAmbientR" aria-hidden="true">KHURJA</div>
+
+          <div class="container shelf-container">
+            <div class="shelf-head">
+              <div class="eyebrow eyebrow--gold">Interactive 3D Product Shelf</div>
+              <p class="shelf-hint">Hover, swipe, or slide to browse every product · Tap the open cover for details</p>
+            </div>
+
+            <div class="col-shelf-stage" id="catShelfStage" tabindex="0" aria-label="Interactive 3D category product shelf">
+              <div class="col-shelf-track" id="catShelfTrack" role="listbox" aria-label="Products in this category"></div>
+              <div class="col-shelf-floor" aria-hidden="true"></div>
+
+              <!-- Split-Screen Product Spotlight View -->
+              <div class="col-shelf-spotlight" id="catShelfSpotlight" aria-hidden="true">
+                <div class="col-spot-copy">
+                  <button type="button" class="col-spot-back" id="catSpotBack" aria-label="Back to 3D product shelf">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Back to Shelf</span>
+                  </button>
+                  <div class="eyebrow eyebrow--gold" id="catSpotEyebrow">Ceramic Edition</div>
+                  <h2 class="col-spot-title" id="catSpotTitle">Product Name</h2>
+                  <div class="gold-rule"></div>
+                  <p class="col-spot-desc" id="catSpotDesc"></p>
+                  <div class="col-spot-meta" id="catSpotMeta"></div>
+                  <div class="col-spot-actions">
+                    <button type="button" class="btn btn--gold" id="catSpotInspect">
+                      <span>View Full Photo</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                      </svg>
+                    </button>
+                    <button type="button" class="btn btn--ghost-light" id="catSpotPrev">Previous</button>
+                    <button type="button" class="btn btn--ghost-light" id="catSpotNext">Next</button>
+                  </div>
                 </div>
-                <div class="toolbar-right">
-                  <span class="result-count tabular-nums" id="catResultCount">21 designs</span>
+                <div class="col-spot-media-wrap">
+                  <button type="button" class="col-spot-cover" id="catSpotCover" aria-label="Open full-size product image">
+                    <img id="catSpotImg" src="" alt="" decoding="async" referrerpolicy="no-referrer" />
+                  </button>
                 </div>
               </div>
             </div>
 
-            <div class="product-grid" id="categoryProductGrid"></div>
+            <div class="col-shelf-caption" id="catShelfCaption">
+              <button type="button" class="col-shelf-nav" id="catShelfPrev" aria-label="Previous product">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <div class="col-shelf-caption-body" id="catShelfCaptionBody">
+                <div class="col-shelf-title" id="catShelfTitle">Ceramic Design</div>
+                <div class="col-shelf-sub" id="catShelfSub">BRIJ CERAMIC</div>
+              </div>
+              <button type="button" class="col-shelf-nav" id="catShelfNext" aria-label="Next product">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="col-shelf-scrubber-wrap" id="catShelfScrubberWrap">
+              <span class="col-shelf-counter tabular-nums" id="catShelfCounter">1 / 42</span>
+              <input
+                type="range"
+                id="catShelfRange"
+                class="col-shelf-scrubber"
+                min="0"
+                max="41"
+                step="1"
+                value="0"
+                aria-label="Slide through all products in this category"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Atmospheric Museum Gallery Showcase for ALL Products in This Category -->
+        <div class="band band--museum" id="catMuseumBand" aria-label="Category Museum Gallery">
+          <div class="museum-stage" id="catMuseumStage" tabindex="0" aria-label="Cinematic category product gallery">
+            <div class="museum-backdrop" id="catMuseumBackdrop" aria-hidden="true"></div>
+            <div class="container museum-inner">
+              <div class="museum-copy" id="catMuseumCopy">
+                <div class="museum-meta-line">
+                  <span class="museum-index tabular-nums" id="catMuseumIndex">01 / 42</span>
+                  <span class="museum-eyebrow" id="catMuseumEyebrow">Ceramic Edition</span>
+                </div>
+                <h2 class="museum-title" id="catMuseumTitle">Product Name</h2>
+                <div class="museum-rule"></div>
+                <p class="museum-desc" id="catMuseumDesc"></p>
+                <div class="museum-chips" id="catMuseumChips"></div>
+                <div class="museum-actions">
+                  <button type="button" class="btn btn--gold" id="catMuseumAction">
+                    <span>View Full Photo</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                  </button>
+                  <div class="museum-arrows">
+                    <button type="button" class="museum-arrow" id="catMuseumPrev" aria-label="Previous product artwork">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                    </button>
+                    <button type="button" class="museum-arrow" id="catMuseumNext" aria-label="Next product artwork">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="museum-progress" aria-hidden="true">
+                  <span class="museum-progress-fill" id="catMuseumProgress"></span>
+                </div>
+              </div>
+              <div class="museum-ribbon" id="catMuseumRibbon" role="listbox" aria-label="Products museum gallery"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -867,7 +1014,6 @@
             <h3 class="footer-col-title">Navigation</h3>
             <ul class="footer-links">
               <li><a href="#home" data-route="home">Home</a></li>
-              <li><a href="#industry-products" data-route="industry-products">Industry Products</a></li>
               <li><a href="#collections" data-route="collections">Product Collections</a></li>
               <li><a href="#about" data-route="about">About Us</a></li>
               <li><a href="#contact" data-route="contact">Contact Us</a></li>

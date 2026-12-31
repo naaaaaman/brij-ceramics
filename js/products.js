@@ -16,7 +16,7 @@ export const BRIJ_CATEGORIES = [
     "name": "Cups & Mugs",
     "code": "CM",
     "shortDesc": "Fine porcelain and glazed stoneware cups crafted for hospitality suites, boutique cafes, and wholesale collections.",
-    "heroImg": "https://i.etsystatic.com/19238805/r/il/0e0cc5/1779655278/il_fullxfull.1779655278_lf6d.jpg"
+    "heroImg": "/src/assets/images/minimalist_olive_cream_cup_1798439326244.jpg"
   },
   {
     "slug": "tea-sets",
@@ -3604,10 +3604,10 @@ export const BRIJ_FACTORY_GALLERY = [
   },
   {
     "id": "fac-02",
-    "stage": "Wheel Turning",
-    "title": "Precision Clay Centering on Wheel",
-    "description": "Precision centering and throwing on the manual wheel prior to leather-hard trimming and surface smoothing.",
-    "imageUrl": "https://live.staticflickr.com/106/283139915_c8dddd2a3c_b.jpg"
+    "stage": "Automated Forming",
+    "title": "Ceramic Rotary Jiggering & Forming Machine",
+    "description": "Multi-head automated ceramic forming line using precision plaster molds and stainless steel shaping arms to craft uniform porcelain bowls, cups, and plates.",
+    "imageUrl": "/src/assets/images/machine_ceramic_jigger_line_1798387874091.jpg"
   },
   {
     "id": "fac-03",
