@@ -35,14 +35,6 @@ function getProductsByCategory(slug) {
 /* --------------------------------------------------------------------------
    SAFE HELPERS (Avoid raw HTML injection of untrusted user input)
    -------------------------------------------------------------------------- */
-function escapeAttr(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -186,7 +178,6 @@ function createProductCard(product, listRef, indexInList) {
   img.loading = "lazy";
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
-  mediaBtn.style.setProperty("--card-bg", `url("${product.imageUrl}")`);
   mediaBtn.appendChild(img);
   wireImageResilience(img, mediaBtn, product.name, product.categoryName);
 
@@ -279,7 +270,6 @@ function renderHomeHeroAndFeatures() {
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
-      thumb.style.setProperty("--card-bg", `url("${item.imageUrl}")`);
       thumb.appendChild(img);
       wireImageResilience(img, thumb, item.title, item.label);
 
@@ -297,7 +287,6 @@ function renderHomeHeroAndFeatures() {
   const homeFacImg = document.getElementById("homeFactoryFeatureImg");
   if (homeFacImg && BRIJ_FACTORY_GALLERY[1]) {
     homeFacImg.src = BRIJ_FACTORY_GALLERY[1].imageUrl;
-    homeFacImg.parentElement?.style.setProperty("--split-bg", `url("${BRIJ_FACTORY_GALLERY[1].imageUrl}")`);
     wireImageResilience(homeFacImg, homeFacImg.parentElement, "BRIJ CERAMIC", "Manufacturing");
   }
   const aboutFacImg = document.getElementById("aboutFeatureImg");
@@ -324,7 +313,6 @@ function renderHomeHeroAndFeatures() {
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
-      media.style.setProperty("--card-bg", `url("${cat.heroImg}")`);
       media.appendChild(img);
       wireImageResilience(img, media, cat.name, "Collection");
 
@@ -1829,18 +1817,18 @@ function animateHeroCounter() {
 function initLuxuryEffects() {
   // Inject 3D scroll-driven 12-scene Olive Green & Cream ceramic-industry backgrounds
   const BG_SCENES = [
-    { src: "/src/assets/images/hero_olive_cream_stage_1798351909638.jpg", tone: "studio" },
-    { src: "/src/assets/images/bg_olive_glaze_pour_1798351911220.jpg", tone: "studio" },
-    { src: "/src/assets/images/machine_mixing_drum_1798105162465.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_olive_bisque_shelves_1798351911064.jpg", tone: "studio" },
-    { src: "/src/assets/images/machine_hydraulic_press_1798105164781.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_olive_hand_painting_1798351911893.jpg", tone: "studio" },
-    { src: "/src/assets/images/machine_mug_maker_1798105162931.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_olive_conveyor_line_1798351912588.jpg", tone: "studio" },
-    { src: "/src/assets/images/machine_glaze_booth_1798105162713.jpg", tone: "machine" },
-    { src: "/src/assets/images/bg_olive_planter_gallery_1798351912154.jpg", tone: "studio" },
-    { src: "/src/assets/images/machine_heating_chamber_1798105165786.jpg", tone: "machine-warm" },
-    { src: "/src/assets/images/about_ceramic_factory_hall_1798105162192.jpg", tone: "machine" },
+    { src: "/assets/aistudio/hero_olive_cream_stage_1798351909638_4b903b21.jpg", tone: "studio" },
+    { src: "https://images.unsplash.com/photo-1621846323386-a60faf26f962?auto=format&fit=crop&w=1280&q=78", tone: "studio" },
+    { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ball_mill_with_ceramic_beads.JPG/1280px-Ball_mill_with_ceramic_beads.JPG", tone: "machine" },
+    { src: "https://images.unsplash.com/photo-1574781388952-2489b7e87327?auto=format&fit=crop&w=1280&q=78", tone: "studio" },
+    { src: "https://images.unsplash.com/photo-1720036237334-9263cd28c3d4?auto=format&fit=crop&w=1280&q=78", tone: "machine" },
+    { src: "https://images.unsplash.com/photo-1731162694267-1e49d7911474?auto=format&fit=crop&w=1280&q=78", tone: "studio" },
+    { src: "https://tiimg.tistatic.com/fp/1/005/836/paper-cup-forming-machine-909.jpg", tone: "machine" },
+    { src: "https://images.unsplash.com/photo-1701328778019-e95dedbf5346?auto=format&fit=crop&w=1280&q=78", tone: "studio" },
+    { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx5HEOV0nyyawqz3CQ6zh1eOPRsx7a0vX92AkyAiPaG7OgY5CeE5PS-2U&s=10", tone: "machine" },
+    { src: "https://images.unsplash.com/photo-1771830938061-6571ff3567e1?auto=format&fit=crop&w=1280&q=78", tone: "studio" },
+    { src: "https://pub-36eea33d6f1540d281c285671ffb8664.r2.dev/2026/10/23/metal_parts_roller_hearth_annealing_furnace_KEf.webp", tone: "machine-warm" },
+    { src: "https://images.unsplash.com/photo-1571769562670-f1080680566b?auto=format&fit=crop&w=1280&q=78", tone: "machine" },
   ];
   let bg3dNodes = [];
   let bg3dImgs = [];
@@ -1852,7 +1840,7 @@ function initLuxuryEffects() {
     bg3d.innerHTML =
       BG_SCENES.map(
         (scene, i) =>
-          `<div class="bg3d-layer${i === 0 ? " is-active" : ""}" data-scene="${i}" data-tone="${scene.tone}" style="background-image:url('${scene.src}');opacity:${i === 0 ? "1" : "0"};"><img src="${scene.src}" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" /></div>`
+          `<div class="bg3d-layer${i === 0 ? " is-active is-composited" : ""}" data-scene="${i}" data-tone="${scene.tone}" style="opacity:${i === 0 ? "1" : "0"};visibility:${i === 0 ? "visible" : "hidden"};"><img src="${scene.src}" alt="" loading="${i <= 2 ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer" /></div>`
       ).join("") + `<div class="bg3d-scrim"></div>`;
     document.body.prepend(bg3d);
     bg3dNodes = Array.from(bg3d.querySelectorAll(".bg3d-layer"));
@@ -1917,6 +1905,7 @@ function initLuxuryEffects() {
       const img = bg3dImgs[i];
       if (img && img.loading === "lazy") {
         img.loading = "eager";
+        if (img.decode) img.decode().catch(() => {});
       }
     }
   };
@@ -1946,31 +1935,41 @@ function initLuxuryEffects() {
 
     if (reducedMotion) {
       bg3dNodes.forEach((n, i) => {
-        n.classList.toggle("is-active", i === nextIdx);
-        n.style.opacity = i === nextIdx ? "1" : "0";
+        const active = i === nextIdx;
+        n.classList.toggle("is-active", active);
+        n.classList.toggle("is-composited", active);
+        n.style.opacity = active ? "1" : "0";
+        n.style.visibility = active ? "visible" : "hidden";
         n.style.transform = "translate3d(0, 0, 0)";
-        n.style.zIndex = i === nextIdx ? "1" : "0";
+        n.style.zIndex = active ? "1" : "0";
       });
       return;
     }
 
-    // Clear unrelated layers cleanly without interrupting incoming/outgoing glide
+    // Hide unrelated layers completely so the GPU only composites incoming & outgoing
     bg3dNodes.forEach((n, i) => {
       if (i !== nextIdx && i !== prevIdx) {
-        n.classList.remove("is-active");
+        n.classList.remove("is-active", "is-composited");
         n.style.opacity = "0";
+        n.style.visibility = "hidden";
         n.style.zIndex = "0";
         n.style.transform = "translate3d(0, 0, 0) scale(1.04)";
       }
     });
 
+    // Ensure incoming image is eagerly loaded
+    const inImg = bg3dImgs[nextIdx];
+    if (inImg && inImg.loading === "lazy") inImg.loading = "eager";
+
     // Stage incoming off-axis in slide direction with transitions paused for 1 crisp paint
     bg3dHost.classList.remove("is-sliding");
+    incoming.classList.add("is-composited");
     incoming.style.zIndex = "2";
     incoming.style.visibility = "visible";
     incoming.style.opacity = "0.18";
-    incoming.style.transform = `translate3d(${stepDir * 12}%, 0, 0) scale(1.08)`;
+    incoming.style.transform = `translate3d(${stepDir * 12}%, 0, 0) scale(1.06)`;
     if (outgoing) {
+      outgoing.classList.add("is-composited");
       outgoing.style.zIndex = "1";
       outgoing.style.visibility = "visible";
       outgoing.style.opacity = "1";
@@ -1988,11 +1987,13 @@ function initLuxuryEffects() {
     if (outgoing) {
       outgoing.classList.remove("is-active");
       outgoing.style.opacity = "0";
-      outgoing.style.transform = `translate3d(${stepDir * -10}%, 0, 0) scale(1.08)`;
+      outgoing.style.transform = `translate3d(${stepDir * -10}%, 0, 0) scale(1.06)`;
     }
 
     slideCleanupTimer = setTimeout(() => {
       if (outgoing && slideSceneIndex !== prevIdx) {
+        outgoing.classList.remove("is-composited");
+        outgoing.style.visibility = "hidden";
         outgoing.style.zIndex = "0";
         outgoing.style.transform = "translate3d(0, 0, 0) scale(1.04)";
       }
@@ -2030,21 +2031,21 @@ function initLuxuryEffects() {
       const opacity = absDist >= 0.92 ? 0 : Math.max(0, 1 - absDist / 0.92);
       const node = bg3dNodes[i];
       if (opacity <= 0.005) {
-        if (node.style.opacity !== "0") {
+        if (node.style.visibility !== "hidden") {
           node.style.opacity = "0";
+          node.style.visibility = "hidden";
+          node.style.pointerEvents = "none";
+          node.classList.remove("is-active", "is-composited");
         }
-        node.style.pointerEvents = "none";
-        node.classList.remove("is-active");
         continue;
       }
-      node.classList.add("is-active");
+      node.classList.add("is-active", "is-composited");
       node.style.visibility = "visible";
       node.style.opacity = opacity.toFixed(3);
       if (!reducedMotion) {
-        // Smooth GPU parallax & scale (no preserve-3d/rotateX clipping bugs on iOS Safari)
-        const scale = isDesktop ? 1.04 + absDist * 0.07 : 1.02 + absDist * 0.025;
+        const scale = isDesktop ? 1.04 + absDist * 0.05 : 1.02;
         const tx = isDesktop ? mouseTiltX * -4.2 : 0;
-        const ty = dist * (isDesktop ? 28 : 10) + (isDesktop ? mouseTiltY * 3.0 : 0);
+        const ty = dist * (isDesktop ? 24 : 8) + (isDesktop ? mouseTiltY * 3.0 : 0);
         node.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       } else {
         node.style.transform = "translate3d(0, 0, 0)";
@@ -2126,18 +2127,19 @@ function initLuxuryEffects() {
     const isPhone = window.innerWidth <= 640;
     const vh = window.innerHeight || 760;
 
-    // 1. Hero background smooth scroll-linked zoom-in
-    if (heroBgImgEl) {
-      const heroEnd = isPhone ? 520 : 920;
-      if (scrollTop <= heroEnd) {
-        const hp = Math.min(1, Math.max(0, scrollTop / heroEnd));
-        const hScale = 1 + hp * (isPhone ? 0.1 : 0.15);
+    // 1. Hero background smooth scroll-linked zoom-in (desktop only — zero mobile scroll jank)
+    if (heroBgImgEl && !isPhone && finePointer) {
+      if (scrollTop <= 920) {
+        const hp = Math.min(1, Math.max(0, scrollTop / 920));
+        const hScale = 1 + hp * 0.14;
         heroBgImgEl.style.setProperty("--hero-zoom", hScale.toFixed(4));
       }
     }
 
-    // 2. Gentle scroll-linked zoom so uncropped products stay 100% inside their rounded boxes
-    const zoomRange = isPhone ? 0.05 : 0.075;
+    // 2. Skip per-frame getBoundingClientRect() layout reads on touch/mobile screens for locked 60/120fps scrolling
+    if (isPhone || !finePointer) return;
+
+    const zoomRange = 0.07;
     const baseScale = 1.0;
     activeZoomImgs.forEach((img) => {
       if (!img.isConnected) {

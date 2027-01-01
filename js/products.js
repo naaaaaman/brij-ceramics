@@ -16,7 +16,7 @@ export const BRIJ_CATEGORIES = [
     "name": "Cups & Mugs",
     "code": "CM",
     "shortDesc": "Fine porcelain and glazed stoneware cups crafted for hospitality suites, boutique cafes, and wholesale collections.",
-    "heroImg": "/src/assets/images/minimalist_olive_cream_cup_1798439326244.jpg"
+    "heroImg": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&h=900&q=80"
   },
   {
     "slug": "tea-sets",
@@ -1886,7 +1886,7 @@ export const BRIJ_PRODUCTS = [
     "material": "Porcelain",
     "dimensions": "8.5 × 9.2 cm · 280 ml",
     "description": "Sleek obsidian-black glazed porcelain demitasse cup with curved handle, delicate champagne gold rim, and matching saucer, kiln-hardened for boutique hospitality, dealers, and wholesale supply.",
-    "imageUrl": "/src/assets/images/cup_deccan_demitasse_ii_1798343001566.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&h=900&q=80"
   },
   {
     "id": "bc-cm-027",
@@ -3607,7 +3607,7 @@ export const BRIJ_FACTORY_GALLERY = [
     "stage": "Automated Forming",
     "title": "Ceramic Rotary Jiggering & Forming Machine",
     "description": "Multi-head automated ceramic forming line using precision plaster molds and stainless steel shaping arms to craft uniform porcelain bowls, cups, and plates.",
-    "imageUrl": "/src/assets/images/machine_ceramic_jigger_line_1798387874091.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1790567046350-882c63c615e9?auto=format&fit=crop&w=1280&q=78"
   },
   {
     "id": "fac-03",
@@ -3687,14 +3687,14 @@ export const BRIJ_MACHINES = [
     "stage": "Production Floor",
     "title": "Modern Ceramic Manufacturing Hall",
     "description": "Organized stainless steel glaze tanks, rotary forming stations, and drying racks lined with bisque porcelain cups, bowls, plates, and vases.",
-    "imageUrl": "/src/assets/images/about_ceramic_factory_hall_1798105162192.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1571769562670-f1080680566b?auto=format&fit=crop&w=1280&q=78"
   },
   {
     "id": "mac-02",
     "stage": "Glaze Application",
     "title": " Ceramic Glaze Machine",
     "description": "Enclosed stainless steel spray glazing booth with multi-nozzle brass atomizers applying smooth, uniform mineral glaze across conveyor-fed mugs and bowls.",
-    "imageUrl": "/src/assets/images/machine_glaze_booth_1798105162713.jpg"
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx5HEOV0nyyawqz3CQ6zh1eOPRsx7a0vX92AkyAiPaG7OgY5CeE5PS-2U&s=10"
   },
   {
     "id": "mac-03",
@@ -3708,21 +3708,21 @@ export const BRIJ_MACHINES = [
     "stage": "Precision Mug Forming",
     "title": "Mug Making Machine",
     "description": "Multi-head rotary jiggering turntable equipped with plaster molds and automated shaping heads to craft sculpted porcelain mugs with refined rims and handles.",
-    "imageUrl": "/src/assets/images/machine_mug_maker_1798105162931.jpg"
+    "imageUrl": "https://tiimg.tistatic.com/fp/1/005/836/paper-cup-forming-machine-909.jpg"
   },
   {
     "id": "mac-05",
     "stage": "Thermal Firing Chamber",
     "title": "High-Temperature Heating Chamber Kiln",
     "description": "Insulated electric shuttle heating chamber lined with refractory firebricks and multi-tier firing shelves vitrifying teapots, mugs, bowls, and plates at 1265°C.",
-    "imageUrl": "/src/assets/images/machine_heating_chamber_1798105165786.jpg"
+    "imageUrl": "https://pub-36eea33d6f1540d281c285671ffb8664.r2.dev/2026/10/23/metal_parts_roller_hearth_annealing_furnace_KEf.webp"
   },
   {
     "id": "mac-06",
     "stage": "Hydraulic Flatware Pressing",
     "title": "Hydraulic Plate & Bowl Forming Press",
     "description": "Heavy steel hydraulic press using high-tonnage precision molds to press dense, uniform dinner plates, chargers, and serving bowls for bulk production.",
-    "imageUrl": "/src/assets/images/machine_hydraulic_press_1798105164781.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1720036237334-9263cd28c3d4?auto=format&fit=crop&w=1280&q=78"
   }
 ];
 

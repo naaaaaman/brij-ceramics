@@ -120,18 +120,6 @@ button {
   color: var(--gold-bright);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -144,7 +132,7 @@ button {
 }
 
 /* Engraved Luxury Typography */
-h1, h2, h3, h4, .font-display {
+h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -567,13 +555,6 @@ h1, h2, h3, h4, .font-display {
   border-top: 1px solid var(--bronze-hairline);
 }
 
-.band--charcoal {
-  background: linear-gradient(145deg, #0A2319 0%, #113527 100%);
-  color: var(--ivory);
-  border-top: 1px solid var(--gold-hairline);
-  border-bottom: 1px solid var(--gold-hairline);
-}
-
 .band--green {
   background:
     radial-gradient(ellipse 55% 80% at 88% 50%, rgba(216, 180, 104, 0.14) 0%, transparent 70%),
@@ -581,11 +562,6 @@ h1, h2, h3, h4, .font-display {
   color: var(--ivory);
   border-top: 1px solid var(--gold-hairline);
   border-bottom: 1px solid var(--gold-hairline);
-}
-
-.band--royal-red {
-  background: linear-gradient(135deg, #081E16 0%, #133C2C 100%);
-  color: var(--ivory);
 }
 
 .band-header {
@@ -908,11 +884,6 @@ h1, h2, h3, h4, .font-display {
   gap: 1.65rem;
 }
 
-.category-grid--wide {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.65rem;
-}
-
 .category-card {
   position: relative;
   background: linear-gradient(160deg, #0D2E22 0%, #123B2B 100%);
@@ -1015,18 +986,6 @@ h1, h2, h3, h4, .font-display {
   border-color: var(--gold-bright);
 }
 
-/* ==========================================================================
-   PRODUCT TOOLBAR (Royal Dark Green Tabs & Engraved Search)
-   ========================================================================== */
-.catalog-toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.75rem;
-  border-bottom: 1px solid var(--gold-hairline);
-}
-
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1060,64 +1019,6 @@ h1, h2, h3, h4, .font-display {
   font-weight: 600;
 }
 
-.toolbar-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.search-box {
-  position: relative;
-  flex: 1 1 280px;
-  max-width: 440px;
-}
-
-.search-box input {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.65rem 1rem 0.65rem 2.75rem;
-  background-color: var(--charcoal);
-  border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-pill);
-  font-size: 0.9rem;
-  color: var(--ivory);
-}
-
-.search-box input::placeholder {
-  color: var(--ivory-subtle);
-}
-
-.search-box input:focus {
-  outline: none;
-  border-color: var(--gold-bright);
-}
-
-.search-icon {
-  position: absolute;
-  left: 0.95rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 17px;
-  height: 17px;
-  color: var(--gold);
-  pointer-events: none;
-}
-
-.toolbar-right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-.result-count {
-  font-size: 0.84rem;
-  color: var(--ivory-muted);
-  letter-spacing: 0.04em;
-}
-
 /* ==========================================================================
    PRODUCT CARD GRID — Royal Framed Gallery Niches (4 / 3 / 2 Responsive)
    ========================================================================== */
@@ -1125,10 +1026,6 @@ h1, h2, h3, h4, .font-display {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.6rem;
-}
-
-.product-grid--3 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .product-card {
@@ -1391,30 +1288,6 @@ h1, h2, h3, h4, .font-display {
   font-size: 0.89rem;
   color: var(--ivory-muted);
   line-height: 1.68;
-}
-
-/* Industry Specs Strip */
-.metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  padding-block: 2.75rem;
-  border-bottom: 1px solid var(--gold-hairline);
-}
-
-.metric-val {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
-  font-weight: 500;
-  color: var(--gold-bright);
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-}
-
-.metric-label {
-  font-size: 0.83rem;
-  color: var(--ivory-muted);
-  margin-top: 0.4rem;
 }
 
 /* ==========================================================================
@@ -1783,29 +1656,6 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ==========================================================================
-   EMPTY STATE
-   ========================================================================== */
-.empty-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 4.5rem 1.5rem;
-  background-color: var(--charcoal);
-  border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-sm);
-}
-
-.empty-state h3 {
-  font-size: 1.55rem;
-  color: var(--ivory);
-  margin-bottom: 0.5rem;
-}
-
-.empty-state p {
-  color: var(--ivory-muted);
-  margin-bottom: 1.35rem;
-}
-
-/* ==========================================================================
    LIGHTBOX MODAL — Royal Dark Green & Burnished Gold
    ========================================================================== */
 .modal-backdrop {
@@ -2119,9 +1969,7 @@ h1, h2, h3, h4, .font-display {
 /* Tablet: 3 photos per row */
 @media (max-width: 1024px) {
   .category-grid,
-  .category-grid--wide,
   .product-grid,
-  .product-grid--3,
   .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.15rem;
@@ -2178,9 +2026,6 @@ h1, h2, h3, h4, .font-display {
   .pillars-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .metrics-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .modal-dialog {
     max-height: 92vh;
     overflow-y: auto;
@@ -2215,9 +2060,7 @@ h1, h2, h3, h4, .font-display {
     gap: 1rem;
   }
   .category-grid,
-  .category-grid--wide,
   .product-grid,
-  .product-grid--3,
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem;
@@ -2292,10 +2135,6 @@ h1, h2, h3, h4, .font-display {
     padding-bottom: 0.35rem;
     -webkit-overflow-scrolling: touch;
   }
-  .metrics-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-
   /* ---- Compact Mobile Contact Us View ---- */
   #view-contact .page-banner {
     padding-block: 1.65rem 1.85rem;
@@ -3279,24 +3118,12 @@ main,
     linear-gradient(155deg, rgba(6, 24, 17, 0.48) 0%, rgba(11, 38, 28, 0.38) 56%, rgba(14, 48, 35, 0.44) 100%);
 }
 
-.band--charcoal {
-  background:
-    radial-gradient(ellipse 55% 50% at 20% 25%, rgba(241, 215, 154, 0.08) 0%, transparent 68%),
-    linear-gradient(145deg, rgba(10, 35, 25, 0.42) 0%, rgba(17, 53, 39, 0.36) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
 .band--green {
   background:
     radial-gradient(ellipse 55% 80% at 88% 50%, rgba(241, 215, 154, 0.16) 0%, transparent 70%),
     linear-gradient(135deg, rgba(7, 28, 20, 0.46) 0%, rgba(18, 61, 45, 0.38) 52%, rgba(11, 40, 29, 0.48) 100%);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-}
-
-.band--royal-red {
-  background: linear-gradient(135deg, rgba(8, 30, 22, 0.48) 0%, rgba(19, 60, 44, 0.38) 100%);
 }
 
 /* Frosted crystal header, drawer, marquee & footer */
@@ -3403,21 +3230,6 @@ main,
     0 0 28px -12px rgba(241, 215, 154, 0.24);
 }
 
-.metrics-strip {
-  background: linear-gradient(
-    135deg,
-    rgba(18, 58, 43, 0.44) 0%,
-    rgba(9, 32, 23, 0.4) 100%
-  );
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(241, 215, 154, 0.3);
-  border-radius: var(--radius-md);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 224, 0.22),
-    0 18px 40px -20px rgba(0, 0, 0, 0.72);
-}
-
 /* Frosted glass hero chips */
 .hero-chip {
   background: linear-gradient(
@@ -3502,7 +3314,6 @@ main,
   -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
-.search-box input,
 .form-input,
 .form-select,
 .form-textarea {
@@ -3517,7 +3328,6 @@ main,
   box-shadow: inset 0 1px 0 rgba(255, 248, 224, 0.14);
 }
 
-.search-box input:focus,
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
@@ -3887,11 +3697,6 @@ body {
     linear-gradient(160deg, #10160C 0%, #1F2A17 42%, #2B3920 72%, #11180D 100%);
 }
 
-/* Remove floating static glass shard pieces from screen if present */
-.crystal-edge-shards {
-  display: none !important;
-}
-
 /* Full-viewport luminous olive-and-cream silk light sheen (SVG layer) */
 .emerald-silk-bg {
   position: fixed;
@@ -3907,26 +3712,6 @@ body {
   height: 100%;
   display: block;
   object-fit: cover;
-}
-
-.emerald-silk-wave-a {
-  transform-origin: center;
-  animation: silkDriftA 18s ease-in-out infinite alternate;
-}
-
-.emerald-silk-wave-b {
-  transform-origin: center;
-  animation: silkDriftB 22s ease-in-out infinite alternate;
-}
-
-@keyframes silkDriftA {
-  0% { transform: translate3d(-1.5%, 0%, 0) scale(1.02); }
-  100% { transform: translate3d(2%, -1.5%, 0) scale(1.05); }
-}
-
-@keyframes silkDriftB {
-  0% { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
-  100% { transform: translate3d(-2%, -1%, 0) scale(1.01); }
 }
 
 /* Pull Home hero underneath floating glass capsule navbar */
@@ -4125,7 +3910,6 @@ body {
 .contact-form-card,
 .exterior-frame,
 .map-frame,
-.metrics-strip,
 .hero-chip {
   position: relative;
   background: linear-gradient(
@@ -4191,9 +3975,7 @@ body {
 .band--cream,
 .band--soft,
 .band--dark,
-.band--charcoal,
-.band--green,
-.band--royal-red {
+.band--green {
   border-top: 1px solid rgba(244, 236, 214, 0.2);
   border-bottom: 1px solid rgba(244, 236, 214, 0.12);
 }
@@ -4260,7 +4042,6 @@ body {
   background: radial-gradient(circle, #FFFBF0 0%, #E2D2A4 48%, rgba(180, 196, 132, 0) 100%);
 }
 
-.search-box input,
 .form-input,
 .form-select,
 .form-textarea {
@@ -4276,13 +4057,11 @@ body {
     inset 0 0 16px rgba(132, 158, 86, 0.06);
 }
 
-.search-box input::placeholder,
 .form-input::placeholder,
 .form-textarea::placeholder {
   color: rgba(232, 224, 202, 0.7);
 }
 
-.search-box input:focus,
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
@@ -4430,11 +4209,6 @@ body {
   pointer-events: none;
 }
 
-.emerald-silk-wave-a,
-.emerald-silk-wave-b {
-  animation: none !important;
-}
-
 /* Remove expensive blend-mode cursor aura repaint overhead */
 .luxury-cursor-aura {
   mix-blend-mode: normal;
@@ -4445,9 +4219,7 @@ body {
 .band--cream,
 .band--soft,
 .band--dark,
-.band--charcoal,
-.band--green,
-.band--royal-red {
+.band--green {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -4486,7 +4258,6 @@ body {
 .contact-form-card,
 .exterior-frame,
 .map-frame,
-.metrics-strip,
 .hero-chip {
   background: linear-gradient(
     145deg,
@@ -4535,7 +4306,6 @@ body {
 .mobile-cat-link,
 .breadcrumbs a,
 .btn,
-.search-box input,
 .form-input,
 .form-select,
 .form-textarea,
@@ -4585,7 +4355,6 @@ body {
   border-color: rgba(246, 238, 218, 0.62) !important;
 }
 
-.search-box input,
 .form-input,
 .form-select,
 .form-textarea {
@@ -4646,7 +4415,6 @@ body {
   .contact-form-card,
   .exterior-frame,
   .map-frame,
-  .metrics-strip,
   .hero-chip,
   .royal-marquee,
   .site-footer {
@@ -4656,22 +4424,22 @@ body {
   .hero-content {
     background: linear-gradient(
       148deg,
-      rgba(252, 246, 232, 0.14) 0%,
-      rgba(74, 94, 46, 0.24) 36%,
-      rgba(18, 25, 13, 0.42) 100%
+      rgba(38, 50, 25, 0.72) 0%,
+      rgba(28, 38, 19, 0.76) 44%,
+      rgba(16, 22, 11, 0.84) 100%
     ) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   .site-header {
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
   }
   .site-header.is-scrolled {
     background: linear-gradient(
       180deg,
-      rgba(42, 54, 28, 0.62) 0%,
-      rgba(16, 22, 12, 0.72) 100%
+      rgba(42, 54, 28, 0.72) 0%,
+      rgba(16, 22, 12, 0.82) 100%
     ) !important;
   }
 }
@@ -4700,16 +4468,16 @@ body {
   position: absolute;
   inset: -4% -10%;
   opacity: 0;
-  visibility: visible;
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+  visibility: hidden;
   transform-origin: center center;
-  will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
-.scroll-bg-3d.is-sliding .bg3d-layer {
+.bg3d-layer.is-composited {
+  will-change: transform, opacity;
+}
+
+.scroll-bg-3d.is-sliding .bg3d-layer.is-composited {
   transition:
     transform 820ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 680ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -4728,15 +4496,22 @@ body {
   display: block;
   opacity: 1;
   visibility: visible;
-  filter: saturate(0.95) contrast(1.04) brightness(0.76);
 }
 
-/* Softly harmonize bright daylight industrial machine photos with the olive green & cream theme */
-.bg3d-layer[data-tone="machine"] img {
-  filter: saturate(0.6) contrast(1.05) brightness(0.62) sepia(0.18) hue-rotate(24deg);
+/* Zero-cost olive/cream tint overlays instead of heavy per-pixel CSS filters */
+.bg3d-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(16, 23, 11, 0.22);
 }
-.bg3d-layer[data-tone="machine-warm"] img {
-  filter: saturate(0.86) contrast(1.05) brightness(0.7) sepia(0.12);
+
+.bg3d-layer[data-tone="machine"]::after {
+  background: linear-gradient(180deg, rgba(28, 38, 19, 0.38) 0%, rgba(16, 22, 11, 0.44) 100%);
+}
+.bg3d-layer[data-tone="machine-warm"]::after {
+  background: linear-gradient(180deg, rgba(36, 32, 18, 0.3) 0%, rgba(18, 22, 11, 0.38) 100%);
 }
 
 /* Balanced olive-obsidian scrim so cream text pops cleanly while background photography shines clearly */
@@ -4801,14 +4576,8 @@ body::before {
 .band--dark {
   background: linear-gradient(155deg, rgba(14, 20, 10, 0.18) 0%, rgba(36, 48, 24, 0.14) 100%) !important;
 }
-.band--charcoal {
-  background: linear-gradient(145deg, rgba(20, 28, 14, 0.16) 0%, rgba(50, 66, 34, 0.14) 100%) !important;
-}
 .band--green {
   background: linear-gradient(135deg, rgba(42, 56, 28, 0.16) 0%, rgba(78, 98, 50, 0.14) 100%) !important;
-}
-.band--royal-red {
-  background: linear-gradient(135deg, rgba(24, 34, 16, 0.18) 0%, rgba(62, 80, 40, 0.14) 100%) !important;
 }
 .page-banner {
   background:
@@ -4821,7 +4590,6 @@ body::before {
 .band h1,
 .band h2,
 .band h3,
-.band .section-desc,
 .page-banner-title,
 .page-banner-desc,
 .eyebrow {
@@ -4877,14 +4645,7 @@ body::before {
     inset: -1.5%;
   }
   .bg3d-layer img {
-    filter: saturate(0.92) contrast(1.04) brightness(0.7);
     object-fit: cover;
-  }
-  .bg3d-layer[data-tone="machine"] img {
-    filter: saturate(0.52) contrast(1.06) brightness(0.54) sepia(0.2) hue-rotate(24deg);
-  }
-  .bg3d-layer[data-tone="machine-warm"] img {
-    filter: saturate(0.82) contrast(1.06) brightness(0.64) sepia(0.14);
   }
   /* Individually frame the focal subject of all 12 Olive Green & Cream scenes on portrait phones */
   .bg3d-layer[data-scene="0"] img { object-position: 78% 46%; } /* Hero cream teapot, olive vase & plates */
@@ -4927,10 +4688,6 @@ body::before {
   .luxury-cursor-aura,
   .glass-shatter-layer {
     display: none !important;
-  }
-  .emerald-silk-wave-a,
-  .emerald-silk-wave-b {
-    animation: none !important;
   }
 }
 
@@ -6109,8 +5866,7 @@ button.col-spot-cover {
   z-index: var(--mf-zi, 1);
   transition:
     transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 640ms ease,
-    filter 640ms ease;
+    opacity 640ms ease;
   contain: layout style;
 }
 
@@ -6120,7 +5876,7 @@ button.col-spot-cover {
 }
 
 .museum-frame:not(.is-culled) {
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .museum-frame-inner {
@@ -6196,7 +5952,7 @@ button.col-spot-cover {
     font-size: 0.9rem;
   }
   .museum-backdrop {
-    filter: blur(36px) saturate(1.08) brightness(0.32);
+    filter: blur(12px) brightness(0.36);
   }
 }
 
@@ -6247,9 +6003,9 @@ button.col-spot-cover {
   background-image: var(--modal-bg-url, none);
   background-size: cover;
   background-position: center;
-  filter: blur(26px) saturate(1.12) brightness(0.42);
-  opacity: 0.68;
-  transform: translate3d(0, 0, 0) scale(1.12);
+  filter: blur(14px) brightness(0.42);
+  opacity: 0.62;
+  transform: translate3d(0, 0, 0) scale(1.08);
 }
 
 .modal-media img,
@@ -6264,7 +6020,6 @@ button.col-spot-cover {
   object-position: center;
   border-radius: 12px;
   opacity: 0;
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.52));
   transition: opacity 240ms ease, transform 360ms var(--ease-royal);
 }
 
@@ -6328,12 +6083,13 @@ button.col-spot-cover {
 
 @media (max-width: 960px) {
   .modal-backdrop {
-    backdrop-filter: blur(6px) saturate(118%);
-    -webkit-backdrop-filter: blur(6px) saturate(118%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(10, 14, 7, 0.78) !important;
   }
   .modal-dialog {
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .modal-media {
     aspect-ratio: 1 / 1;
@@ -6377,8 +6133,8 @@ button.col-spot-cover {
 
 /* --- 39b. Atmospheric Museum Gallery (uncut 1:1 frames + pure GPU smoothness) --- */
 .museum-backdrop {
-  filter: blur(28px) saturate(1.08) brightness(0.34);
-  transform: translate3d(0, 0, 0) scale(1.12);
+  filter: blur(14px) brightness(0.38);
+  transform: translate3d(0, 0, 0) scale(1.06);
   will-change: opacity;
   transition: opacity 420ms ease;
 }
@@ -6411,7 +6167,6 @@ button.col-spot-cover {
   object-fit: contain !important;
   object-position: center;
   border-radius: 6px;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
   transition: transform 420ms var(--ease-royal);
 }
 
@@ -6433,7 +6188,7 @@ button.col-spot-cover {
 
 @media (max-width: 640px) {
   .museum-backdrop {
-    filter: blur(18px) saturate(1.06) brightness(0.32);
+    filter: blur(10px) brightness(0.36);
   }
   .museum-ribbon {
     height: 256px;
@@ -6462,7 +6217,6 @@ button.col-spot-cover {
   object-fit: contain !important;
   object-position: center;
   border-radius: 9px;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
 }
 
 .shelf-book.is-active:hover .shelf-cover img {
@@ -6488,8 +6242,8 @@ button.col-spot-cover {
   background-image: var(--spot-bg, none);
   background-size: cover;
   background-position: center;
-  filter: blur(22px) saturate(1.1) brightness(0.42);
-  opacity: 0.65;
+  filter: blur(12px) brightness(0.44);
+  opacity: 0.58;
 }
 
 .col-spot-cover img {
@@ -6498,7 +6252,6 @@ button.col-spot-cover {
   object-fit: contain !important;
   object-position: center;
   border-radius: 10px;
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.48));
 }
 
 /* --- 39d. Collection Cards, Product Cards, Hero Thumbs & Gallery Cards --- */
@@ -6658,7 +6411,6 @@ button.col-spot-cover {
 .mobile-nav-link:active,
 .mobile-cat-link:active,
 .museum-arrow:active,
-.col-shelf-arrow:active,
 .modal-close:active,
 .modal-nav-btn:active {
   transform: scale(0.96) !important;
@@ -6734,7 +6486,6 @@ button.col-spot-cover {
   transition: opacity 460ms var(--ease-gentle), transform 660ms var(--ease-royal) !important;
 }
 
-.col-shelf-arrow,
 .museum-arrow {
   transition:
     transform 280ms var(--ease-royal),
