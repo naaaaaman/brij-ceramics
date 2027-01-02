@@ -3708,7 +3708,7 @@ export const BRIJ_MACHINES = [
     "stage": "Precision Mug Forming",
     "title": "Mug Making Machine",
     "description": "Multi-head rotary jiggering turntable equipped with plaster molds and automated shaping heads to craft sculpted porcelain mugs with refined rims and handles.",
-    "imageUrl": "https://tiimg.tistatic.com/fp/1/005/836/paper-cup-forming-machine-909.jpg"
+    "imageUrl": "https://image.made-in-china.com/365f3j00JsFvGDSZQUcC/Yutai-Multi-Heads-Roll-Press-Pottery-Porcelain-Cup-Forming-Production-Line-Ceramic-Mugs-Making-Machines.webp"
   },
   {
     "id": "mac-05",
